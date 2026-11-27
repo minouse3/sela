@@ -27,6 +27,8 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     LaptopInteraction laptop;
     PlayerCarry phoneOwner;
     DitaConversationShot ditaShot;
+    NPCRoutine ditaRoutine;
+    bool ditaPanelActive;
     ActivityPreview ditaPreview;
     enum LaptopPage { Home, Applications, CvBuilder, WorkMessages, Notes }
     enum PhonePage { Home, Inbox, Mother, Dita }
@@ -159,7 +161,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     {
         if (dialogue != null)
         {
-            if (ditaShot != null) ClosePanel();
+            if (ditaShot != null || ditaPanelActive) ClosePanel();
             else CancelDialogue();
         }
         else if (pendingRequest.HasValue) BackFromConfirmation();
@@ -185,7 +187,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         SyncCursorAndBlock();
     }
 
-    bool IsDedicatedStation => laptop != null || phoneOwner != null || ditaShot != null;
+    bool IsDedicatedStation => laptop != null || phoneOwner != null || ditaShot != null || ditaPanelActive;
     bool CanShowThought => thoughtTime > 0 && !panelOpen && !PlayerInteractor.Blocked;
 
     internal bool OpenPhone(PlayerCarry owner)
@@ -202,11 +204,16 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     {
         if (!CanOpenStation() || SeatInteraction.Current != null) return;
         var player = FindFirstObjectByType<FirstPersonController>();
-        if (!player || !player.TryGetComponent<PlayerInteractor>(out var interactor) ||
-            !DitaConversationShot.TryBegin(dita, player, interactor.cam, out var shot)) return;
+        if (!player || !player.TryGetComponent<PlayerInteractor>(out var interactor)) return;
+
+        ditaRoutine = dita.GetComponentInParent<NPCRoutine>();
+        if (ditaRoutine != null) ditaRoutine.SetNgobrol(true, player.transform);
+
+        DitaConversationShot.TryBegin(dita, player, interactor.cam, out var shot);
 
         ResetPage();
         ditaShot = shot;
+        ditaPanelActive = true;
         var engine = GameLoopController.Instance.Engine;
         ditaPreview = engine.GetPreview(DitaRequest);
         if (ditaPreview.Availability.IsAvailable)
@@ -269,9 +276,16 @@ public partial class CoreLoopDebugUI : MonoBehaviour
 
     void ReleaseDitaShot()
     {
+        if (ditaRoutine != null)
+        {
+            ditaRoutine.SetNgobrol(false);
+            ditaRoutine = null;
+        }
+        ditaPanelActive = false;
         ditaShot?.Restore();
         ditaShot = null;
     }
+
 
     void ClosePanel()
     {
@@ -580,7 +594,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         if (state.phase != GamePhase.FreeRoam) return false;
         if (laptop != null) DrawLaptopDevice(engine, state, width, height);
         else if (phoneOwner != null) DrawPhoneDevice(state, width, height);
-        else if (ditaShot != null) DrawDitaScene(width, height);
+        else if (ditaShot != null || ditaPanelActive) DrawDitaScene(width, height);
         else if (activeSection == "Calendar") DrawCalendarView(state, width, height);
         else if (activeSection == "EvidenceBoard") DrawEvidenceBoardView(engine, state, width, height);
         else return false;

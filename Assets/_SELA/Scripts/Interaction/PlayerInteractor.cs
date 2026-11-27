@@ -111,10 +111,12 @@ public class PlayerInteractor : MonoBehaviour
         {
             var hit = hits[n];
             if (hit.collider.transform.IsChildOf(transform) || hit.distance >= closest) continue;
+            var candidate = hit.collider.GetComponentInParent<Interactable>();
+            if (candidate == null || !candidate.canInteract) continue;
             closest = hit.distance;
-            found = hit.collider.GetComponentInParent<Interactable>();
+            found = candidate;
         }
-        return found != null && found.canInteract ? found : null;
+        return found;
     }
 
     static void AppendHint(ref string current, string hint)
