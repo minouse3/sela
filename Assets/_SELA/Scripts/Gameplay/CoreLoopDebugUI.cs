@@ -258,6 +258,9 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         ResetPage();
         panelOpen = true;
         SyncCursorAndBlock();
+
+        if (SFXManager.instance != null)
+            SFXManager.instance.PlaySFX(SFXManager.instance.keyboard);
     }
 
     internal void OnLaptopClosed(LaptopInteraction source)
@@ -532,6 +535,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
 
         Matrix4x4 prevMatrix = GUI.matrix;
         GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(uiScale, uiScale, 1f));
+        int prevHot = GUIUtility.hotControl;
         if (showLog)
         {
             DrawDialogueLog(pause, ctrl.State, vWidth, vHeight);
@@ -549,6 +553,17 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         {
             DrawGeneralPanel(ctrl.Engine, ctrl.State, vWidth, vHeight);
         }
+        
+        if (GUIUtility.hotControl != 0 && GUIUtility.hotControl != prevHot)
+        {
+            if (SFXManager.instance != null && SFXManager.instance.sfxSource != null)
+            {
+                SFXManager.instance.sfxSource.pitch = 1f;
+                SFXManager.instance.sfxSource.volume = 1f;
+                SFXManager.instance.PlaySFX(SFXManager.instance.click);
+            }
+        }
+
         GUI.matrix = prevMatrix;
     }
 

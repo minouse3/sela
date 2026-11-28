@@ -79,6 +79,9 @@ public class SeatInteraction : MonoBehaviour
         seated = true;
         lookLocked = false;
         Current = this;
+
+        if (SFXManager.instance != null)
+            SFXManager.instance.PlaySFX(SFXManager.instance.bed);
     }
 
     IEnumerator MoveToSeat(Vector3 targetPos, Quaternion targetRot)
@@ -191,6 +194,9 @@ public class SeatInteraction : MonoBehaviour
         if (moveRoutine != null) { StopCoroutine(moveRoutine); moveRoutine = null; }
         settled = false;
         standingUp = true;
+
+        if (SFXManager.instance != null)
+            SFXManager.instance.PlaySFX(SFXManager.instance.bed);
 
         if (player != null)
         {

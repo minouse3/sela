@@ -55,6 +55,15 @@ public class WorldObjectHook : MonoBehaviour
     {
         var loop = GameLoopController.Instance;
         if (loop == null) return;
+
+        if (station == StationKind.Bathroom && loop.State != null && !loop.State.showeredToday)
+        {
+            if (SFXManager.instance != null)
+            {
+                SFXManager.instance.PlaySFXTimed(SFXManager.instance.shower, 2.3f);
+            }
+        }
+
         if (station == StationKind.DitaRoom)
         {
             if (loop.TryGetComponent<CoreLoopDebugUI>(out var panel)) panel.OpenDita(transform);
@@ -62,6 +71,7 @@ public class WorldObjectHook : MonoBehaviour
         }
         loop.RequestWorldFocus(station.ToString());
     }
+
 
     void RefreshPrompt(GameState state)
     {
@@ -101,4 +111,19 @@ public class WorldObjectHook : MonoBehaviour
                 break;
         }
     }
+
+        public void PlayShowerSFX()
+    {
+        var loop = GameLoopController.Instance;
+        // Bunyikan shower HANYA jika hari ini belum mandi
+        if (loop != null && loop.State != null && !loop.State.showeredToday)
+        {
+            if (SFXManager.instance != null)
+            {
+                SFXManager.instance.PlaySFXTimed(SFXManager.instance.shower, 1.5f);
+            }
+        }
+    }
+
+
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using TMPro;
@@ -11,6 +12,9 @@ namespace SELA.UI
     {
         [Header("Scene Navigation")]
         [SerializeField] string gameplaySceneName = "Kos_Main";
+
+        [Header("Audio Mixer")]
+        [SerializeField] AudioMixer mainMixer;
 
         [Header("Primary Menu Buttons")]
         [SerializeField] UnityEngine.UI.Button newGameButton;
@@ -42,6 +46,8 @@ namespace SELA.UI
         [Header("Settings Controls")]
         [SerializeField] UnityEngine.UI.Slider masterVolumeSlider;
         [SerializeField] TMP_Text masterVolumeValue;
+        [SerializeField] UnityEngine.UI.Slider bgmVolumeSlider;   // <-- TAMBAHKAN INI
+        [SerializeField] TMP_Text bgmVolumeValue;   
         [SerializeField] UnityEngine.UI.Slider ambienceVolumeSlider;
         [SerializeField] TMP_Text ambienceVolumeValue;
         [SerializeField] UnityEngine.UI.Slider effectsVolumeSlider;
@@ -67,10 +73,12 @@ namespace SELA.UI
 
         SaveSystem saveSystem;
         bool isTransitioning;
+        float bgmVolume = 1f;
 
-        void Awake()
+                void Awake()
         {
             saveSystem = new SaveSystem();
+            bgmVolume = PlayerPrefs.GetFloat("SELA_BGMVolume", 1f);
             GameSettings.ApplyAudio();
 
             Cursor.lockState = CursorLockMode.None;
@@ -86,6 +94,7 @@ namespace SELA.UI
             CloseAllSubPanels();
             RefreshSaveStateUI();
             SyncSettingsUI();
+            ApplyMixerAudio(); // <-- Dipindah ke sini (setelah data terbaca semua)
 
             if (fadeOverlay != null)
             {
@@ -94,6 +103,7 @@ namespace SELA.UI
                 StartCoroutine(FadeTo(0f, GameSettings.ReduceMotion ? 0f : 0.3f));
             }
         }
+
 
         void Update()
         {
@@ -132,11 +142,13 @@ namespace SELA.UI
         void BindSettings()
         {
             if (masterVolumeSlider)
-                masterVolumeSlider.onValueChanged.AddListener(v => { GameSettings.MasterVolume = v; UpdateSettingsLabels(); });
+                masterVolumeSlider.onValueChanged.AddListener(v => { GameSettings.MasterVolume = v; ApplyMixerAudio(); UpdateSettingsLabels(); });
+            if (bgmVolumeSlider)
+                bgmVolumeSlider.onValueChanged.AddListener(v => { bgmVolume = v; PlayerPrefs.SetFloat("SELA_BGMVolume", v); ApplyMixerAudio(); UpdateSettingsLabels(); });
             if (ambienceVolumeSlider)
-                ambienceVolumeSlider.onValueChanged.AddListener(v => { GameSettings.AmbienceVolume = v; UpdateSettingsLabels(); });
+                ambienceVolumeSlider.onValueChanged.AddListener(v => { GameSettings.AmbienceVolume = v; ApplyMixerAudio(); UpdateSettingsLabels(); });
             if (effectsVolumeSlider)
-                effectsVolumeSlider.onValueChanged.AddListener(v => { GameSettings.EffectsVolume = v; UpdateSettingsLabels(); });
+                effectsVolumeSlider.onValueChanged.AddListener(v => { GameSettings.EffectsVolume = v; ApplyMixerAudio(); UpdateSettingsLabels(); });
             if (sensitivitySlider)
                 sensitivitySlider.onValueChanged.AddListener(v => { GameSettings.MouseSensitivity = v; UpdateSettingsLabels(); });
             if (fovSlider)
@@ -155,6 +167,23 @@ namespace SELA.UI
                     UpdateSettingsLabels();
                 });
         }
+
+        void ApplyMixerAudio()
+        {
+            if (mainMixer == null) return;
+
+            // MasterVol di Mixer dibiarkan 0 dB karena sudah diurus oleh AudioListener.volume di GameSettings
+            mainMixer.SetFloat("MasterVol", 0f);
+
+            float b = bgmVolume > 1f ? bgmVolume / 100f : bgmVolume;
+            float a = GameSettings.AmbienceVolume > 1f ? GameSettings.AmbienceVolume / 100f : GameSettings.AmbienceVolume;
+            float s = GameSettings.EffectsVolume > 1f ? GameSettings.EffectsVolume / 100f : GameSettings.EffectsVolume;
+
+            mainMixer.SetFloat("BGMVol", b <= 0.001f ? -80f : Mathf.Log10(b) * 20f);
+            mainMixer.SetFloat("AmbienceVol", a <= 0.001f ? -80f : Mathf.Log10(a) * 20f);
+            mainMixer.SetFloat("SFXVol", s <= 0.001f ? -80f : Mathf.Log10(s) * 20f);
+        }
+
 
         public void RefreshSaveStateUI()
         {
@@ -198,6 +227,7 @@ namespace SELA.UI
         void SyncSettingsUI()
         {
             if (masterVolumeSlider) masterVolumeSlider.SetValueWithoutNotify(GameSettings.MasterVolume);
+            if (bgmVolumeSlider) bgmVolumeSlider.SetValueWithoutNotify(bgmVolume);
             if (ambienceVolumeSlider) ambienceVolumeSlider.SetValueWithoutNotify(GameSettings.AmbienceVolume);
             if (effectsVolumeSlider) effectsVolumeSlider.SetValueWithoutNotify(GameSettings.EffectsVolume);
             if (sensitivitySlider) sensitivitySlider.SetValueWithoutNotify(GameSettings.MouseSensitivity);
@@ -211,6 +241,7 @@ namespace SELA.UI
         void UpdateSettingsLabels()
         {
             if (masterVolumeValue) masterVolumeValue.text = $"{Mathf.RoundToInt(GameSettings.MasterVolume * 100f)}%";
+            if (bgmVolumeValue) bgmVolumeValue.text = $"{Mathf.RoundToInt(bgmVolume * 100f)}%";
             if (ambienceVolumeValue) ambienceVolumeValue.text = $"{Mathf.RoundToInt(GameSettings.AmbienceVolume * 100f)}%";
             if (effectsVolumeValue) effectsVolumeValue.text = $"{Mathf.RoundToInt(GameSettings.EffectsVolume * 100f)}%";
             if (sensitivityValue) sensitivityValue.text = $"{GameSettings.MouseSensitivity:0.00}";
@@ -281,6 +312,7 @@ namespace SELA.UI
         public void OnCloseSettingsClicked()
         {
             PlayClick();
+            PlayerPrefs.Save();
             GameSettings.Save();
             CloseAllSubPanels();
             SetToast("Pengaturan tersimpan.");

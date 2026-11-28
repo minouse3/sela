@@ -1,75 +1,53 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(AudioSource))]
 public class FootstepAudio : MonoBehaviour
 {
-    [Header("Audio")]
-    public AudioClip[] daftarSuaraLangkah;
-    [Range(0f, 1f)] public float volume = 0.7f;
+    public AudioSource footstepSource;
+    public AudioClip walkClip;
+    public AudioClip runClip;
 
-    [Header("Pengaturan Langkah")]
-    public float jarakPerLangkah = 1.1f;
-    public float kecepatanMinimal = 0.2f;
-    public bool suara3D = true;
-    public bool klipRekamanPanjang = false;
+    private CharacterController controller;
 
-    AudioSource audioSource;
-    Vector3 posisiSebelumnya;
-    float akumulasiJarak;
-
-    void Awake()
+    void Start()
     {
-        audioSource = GetComponent<AudioSource>();
-        audioSource.playOnAwake = false;
-        audioSource.loop = klipRekamanPanjang;
-        audioSource.spatialBlend = suara3D ? 1f : 0f;
-        audioSource.minDistance = 1f;
-        audioSource.maxDistance = 12f;
-        posisiSebelumnya = transform.position;
+        controller = GetComponent<CharacterController>();
+        if (footstepSource != null)
+        {
+            footstepSource.loop = true; // Putar berulang selama tombol jalan ditahan
+        }
     }
 
     void Update()
     {
-        Vector3 selisih = transform.position - posisiSebelumnya;
-        selisih.y = 0f;
-        posisiSebelumnya = transform.position;
+        var kb = Keyboard.current;
+        if (kb == null || controller == null || footstepSource == null) return;
 
-        float jarakFrame = selisih.magnitude;
-        float kecepatan = Time.deltaTime > 0f ? jarakFrame / Time.deltaTime : 0f;
+        bool isMoving = controller.isGrounded && controller.velocity.magnitude > 0.2f;
+        bool isRunning = isMoving && kb.leftShiftKey.isPressed;
 
-        if (kecepatan < kecepatanMinimal || kecepatan > 10f)
+        if (isMoving)
         {
-            akumulasiJarak = jarakPerLangkah * 0.85f;
-            if (audioSource.isPlaying) audioSource.Stop();
-            return;
+            AudioClip targetClip = (isRunning && runClip != null) ? runClip : walkClip;
+
+            // Ganti klip jika berpindah antara jalan dan lari
+            if (footstepSource.clip != targetClip)
+            {
+                footstepSource.clip = targetClip;
+                footstepSource.Play();
+            }
+            else if (!footstepSource.isPlaying)
+            {
+                footstepSource.Play();
+            }
         }
-
-        if (klipRekamanPanjang)
+        else
         {
-            if (!audioSource.isPlaying) PutarLangkah();
-            return;
-        }
-
-        akumulasiJarak += jarakFrame;
-
-        if (akumulasiJarak >= jarakPerLangkah)
-        {
-            akumulasiJarak = 0f;
-            PutarLangkah();
-        }
-    }
-
-    void PutarLangkah()
-    {
-        if (daftarSuaraLangkah == null || daftarSuaraLangkah.Length == 0) return;
-
-        AudioClip klip = daftarSuaraLangkah[Random.Range(0, daftarSuaraLangkah.Length)];
-        if (klip != null)
-        {
-            audioSource.clip = klip;
-            audioSource.volume = volume;
-            audioSource.pitch = klipRekamanPanjang ? 1f : Random.Range(0.92f, 1.08f);
-            audioSource.Play();
+            // Langsung hentikan suara seketika pemain berhenti bergerak
+            if (footstepSource.isPlaying)
+            {
+                footstepSource.Stop();
+            }
         }
     }
 }
