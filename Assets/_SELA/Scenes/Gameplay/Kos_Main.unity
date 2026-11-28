@@ -9798,7 +9798,7 @@ PrefabInstance:
     - target: {fileID: 1694388104864216425, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 002190bf5704839438ed21078f84bd7b, type: 2}
+      objectReference: {fileID: 9100000, guid: 9d6bfc8a4d1a7004ca71e3209f7b35e4, type: 2}
     - target: {fileID: 1694388104871467657, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.422911
@@ -9898,10 +9898,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.26
+  m_Radius: 0.15
   m_Height: 1.64
   m_Direction: 1
-  m_Center: {x: 0, y: 0.82, z: 0}
+  m_Center: {x: 0, y: 0.77, z: 0}
 --- !u!114 &417408427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9927,7 +9927,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fed455e3a4103f4381efb3335ed7eab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  prompt: "Temui Dita (Kamar 06) \xB7 2 jam"
+  prompt: "Ngobrol dengan Dita (Kamar 06) \xB7 2 jam"
   singleUse: 0
   canInteract: 1
   onInteract:
@@ -9945,6 +9945,11 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!95 &417408429 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1694388104864216425, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
+  m_PrefabInstance: {fileID: 417408423}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &417408430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9969,10 +9974,10 @@ AudioSource:
   m_GameObject: {fileID: 417408425}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 8574831785212901320, guid: f529c37715d5de348bc819a3624fc965, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -9982,7 +9987,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 8
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -10017,7 +10022,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -10091,13 +10096,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84d94cca3ca14e4409d3c924a6573514, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCRoutine
-  animator: {fileID: 0}
-  pakaiNavMesh: 0
+  animator: {fileID: 417408429}
+  pakaiNavMesh: 1
   kecepatanJalan: 1.6
   kecepatanPutar: 240
   jarakTiba: 0.08
   batasWaktuJalan: 40
-  rutinitas: []
+  rutinitas:
+  - nama: Berdiri di pintu
+    aktivitas: 1
+    titik: {fileID: 1079614403}
+    durasiMin: 5
+    durasiMax: 20
+  - nama: Mengetik
+    aktivitas: 3
+    titik: {fileID: 1892809139}
+    durasiMin: 10
+    durasiMax: 20
+  - nama: Tidur
+    aktivitas: 4
+    titik: {fileID: 185193581}
+    durasiMin: 10
+    durasiMax: 20
+  - nama: Bengong Meja
+    aktivitas: 1
+    titik: {fileID: 792113446}
+    durasiMin: 5
+    durasiMax: 10
+  - nama: Melamun
+    aktivitas: 1
+    titik: {fileID: 1503470783}
+    durasiMin: 10
+    durasiMax: 20
   ulang: 1
   acak: 0
   jedaAwalAcak: 2
@@ -10107,6 +10137,10 @@ MonoBehaviour:
   waktuBangun: 2.3
   waktuAmbil: 0.9
   waktuTaruh: 2
+  npcAudioSource: {fileID: 417408431}
+  suaraJalan: {fileID: 8300000, guid: 2d175326e80bcfe458d4bb77dbb4a74b, type: 3}
+  suaraMengetik: {fileID: 8300000, guid: e3d85541296931c4da9fa16e12e10922, type: 3}
+  suaraDudukTidur: {fileID: 8300000, guid: a67671fd75ff041468add988b03223f9, type: 3}
 --- !u!1 &424424670
 GameObject:
   m_ObjectHideFlags: 0
@@ -26054,6 +26088,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8465894344432175817, guid: aabef60a7cc7b0d449b68ab7b8e1ef2e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1180842037}
+    - targetCorrespondingSourceObject: {fileID: -8465894344432175817, guid: aabef60a7cc7b0d449b68ab7b8e1ef2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1180842046}
+    - targetCorrespondingSourceObject: {fileID: -8465894344432175817, guid: aabef60a7cc7b0d449b68ab7b8e1ef2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1180842045}
     - targetCorrespondingSourceObject: {fileID: 2203262222418483928, guid: aabef60a7cc7b0d449b68ab7b8e1ef2e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1180842036}
@@ -26144,6 +26184,96 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -9196843333030437231, guid: aabef60a7cc7b0d449b68ab7b8e1ef2e, type: 3}
+--- !u!4 &1180842039 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4712193716635598840, guid: aabef60a7cc7b0d449b68ab7b8e1ef2e, type: 3}
+  m_PrefabInstance: {fileID: 1180842031}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1180842045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1180842034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f344dc9a75f4f0e4bba532c813904d17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoseToggle
+  target: {fileID: 1180842039}
+  closedPos: {x: 0.44, y: 0, z: 0}
+  closedEuler: {x: -0, y: -0, z: -0}
+  openPos: {x: 0.44, y: 0, z: 0}
+  openEuler: {x: -0, y: -0, z: -0}
+  duration: 0.6
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  startOpen: 0
+--- !u!114 &1180842046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1180842034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fed455e3a4103f4381efb3335ed7eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  prompt: Buka / tutup pintu
+  singleUse: 0
+  canInteract: 1
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1180842045}
+        m_TargetAssemblyTypeName: PoseToggle, Assembly-CSharp
+        m_MethodName: Toggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 520250303}
+        m_TargetAssemblyTypeName: SFXManager, Assembly-CSharp
+        m_MethodName: PlaySFX
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: a8eadaa8f2eb011428bb3894dc3e26f2, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1181045406
 GameObject:
   m_ObjectHideFlags: 0

@@ -47,6 +47,12 @@ public class NPCRoutine : MonoBehaviour
     public float waktuAmbil = 0.9f;
     public float waktuTaruh = 2.0f;
 
+    [Header("Audio NPC (Opsional - 3D)")]
+    public AudioSource npcAudioSource;
+    public AudioClip suaraJalan;
+    public AudioClip suaraMengetik;
+    public AudioClip suaraDudukTidur;
+
     NavMeshAgent agent;
     Vector3 lastPos;
     float speedParam;
@@ -88,6 +94,13 @@ public class NPCRoutine : MonoBehaviour
         }
 
         lastPos = transform.position;
+
+        if (npcAudioSource != null)
+        {
+            npcAudioSource.loop = true;
+            npcAudioSource.playOnAwake = false;
+        }
+
         if (rutinitas.Count == 0) { Debug.LogWarning("NPCRoutine: daftar Rutinitas kosong.", this); yield break; }
 
         yield return new WaitForSeconds(Random.Range(0f, jedaAwalAcak));
@@ -125,6 +138,28 @@ public class NPCRoutine : MonoBehaviour
         float s = (sedangNgobrol || Time.deltaTime <= 0f) ? 0f : Mathf.Min(d.magnitude / Time.deltaTime, 10f);
         speedParam = Mathf.Lerp(speedParam, s / kecepatanJalan, Time.deltaTime * 10f);
         animator.SetFloat("Speed", Mathf.Clamp(speedParam, 0f, 2f));
+
+        if (npcAudioSource != null && suaraJalan != null)
+        {
+            bool sedangBerjalan = !sedangNgobrol && !sedangPosisiFurnitur && s > 0.15f;
+            if (sedangBerjalan)
+            {
+                if (npcAudioSource.clip != suaraJalan)
+                {
+                    npcAudioSource.clip = suaraJalan;
+                    npcAudioSource.loop = true;
+                    npcAudioSource.Play();
+                }
+                else if (!npcAudioSource.isPlaying)
+                {
+                    npcAudioSource.Play();
+                }
+            }
+            else if (npcAudioSource.clip == suaraJalan && npcAudioSource.isPlaying)
+            {
+                npcAudioSource.Stop();
+            }
+        }
     }
 
     IEnumerator TungguDenganJeda(float detik)
