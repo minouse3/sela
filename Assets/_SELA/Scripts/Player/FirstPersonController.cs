@@ -14,8 +14,12 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] float eyeForwardClearance = 0.18f;
 
     [Header("Jongkok & Kamera")]
-    [SerializeField] float crouchCameraDrop = 0.5f;   // fallback turun pandangan jika bone mata tidak tersedia
-    [SerializeField] float cameraSmooth = 12f;        // kehalusan kamera mengikuti kepala saat jongkok/lari
+    [SerializeField] float crouchCameraDrop = 0.5f;   
+    [SerializeField] float cameraSmooth = 12f;        
+
+    [Header("Lompat")]
+    [SerializeField] float jumpHeight = 0.6f;  
+    [SerializeField] float jumpDelay = 0.15f; 
 
     [Header("Animasi SELA")]
     [SerializeField] SELAAnimDriver driver;
@@ -29,6 +33,8 @@ public class FirstPersonController : MonoBehaviour
     Transform headBone;
     float pitch;
     float verticalVelocity;
+    bool jumping;
+    float ungroundedTime;
     bool isSeated;
     bool isCrouching;
     bool isRunning;
@@ -158,6 +164,15 @@ public class FirstPersonController : MonoBehaviour
                 isRunning = true;
         }
 
+        // Status tanah yang stabil (isGrounded sering berkedip)
+        ungroundedTime = controller.isGrounded ? 0f : ungroundedTime + Time.deltaTime;
+        if (driver) driver.SetGrounded(ungroundedTime < 0.15f);
+
+        // Lompat (Spasi)
+        if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame && controller.isGrounded && !isCrouching && !jumping
+            && Cursor.lockState == CursorLockMode.Locked)
+            StartCoroutine(JumpRoutine());
+
         // Gravitasi
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
@@ -269,6 +284,16 @@ public class FirstPersonController : MonoBehaviour
     {
         yield return new WaitForSeconds(t);
         isSeated = false;
+    }
+
+    IEnumerator JumpRoutine()
+    {
+    jumping = true;
+    if (driver) driver.Jump();                       // mulai animasi menekuk
+    yield return new WaitForSeconds(jumpDelay);      // tunggu dasar tekukan
+    if (controller.isGrounded)
+        verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+    jumping = false;
     }
 
     public void SetAnimationState(int stateCode) { }

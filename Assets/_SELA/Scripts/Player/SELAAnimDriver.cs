@@ -28,6 +28,8 @@ public class SELAAnimDriver : MonoBehaviour
     public void SetLying(bool b)    { if (animator) animator.SetBool("IsLying", b); }
     public void SetCrouch(bool b)   { if (animator) animator.SetBool("IsCrouching", b); }
     public void SetHolding(bool b)  { if (animator) animator.SetBool("IsHolding", b); }
+    public void Jump() { if (animator) animator.SetTrigger("Jump"); }
+    public void SetGrounded(bool b) { if (animator) animator.SetBool("IsGrounded", b); }
 
     // Ambil benda: mainkan AmbilBarang dulu, baru PegangBarang
     public void PickUp()
