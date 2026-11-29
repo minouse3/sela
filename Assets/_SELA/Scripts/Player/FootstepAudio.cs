@@ -23,7 +23,13 @@ public class FootstepAudio : MonoBehaviour
         var kb = Keyboard.current;
         if (kb == null || controller == null || footstepSource == null) return;
 
-        bool isMoving = controller.isGrounded && controller.velocity.magnitude > 0.2f;
+        // Hitung kecepatan datar (X & Z saja) + pastikan tombol WASD/Panah ditekan
+        Vector3 gerakDatar = new Vector3(controller.velocity.x, 0f, controller.velocity.z);
+        bool tekanJalan = kb.wKey.isPressed || kb.aKey.isPressed || kb.sKey.isPressed || kb.dKey.isPressed
+                       || kb.upArrowKey.isPressed || kb.downArrowKey.isPressed || kb.leftArrowKey.isPressed || kb.rightArrowKey.isPressed;
+
+        bool isMoving = controller.isGrounded && gerakDatar.magnitude > 0.2f && tekanJalan;
+
         bool isRunning = isMoving && kb.leftShiftKey.isPressed;
 
         if (isMoving)
