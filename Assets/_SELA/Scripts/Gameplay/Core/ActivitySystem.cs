@@ -54,6 +54,7 @@ namespace SELA.Core
         public int EnergyAfter;
         public int PressureBefore;
         public int PressureAfter;
+        public string PressureNote;
         public int WillTriggerRift; // 0 = none, 1..3 = Rift index triggered at Tekanan >= 5
         public bool WillTriggerJeda;
         public bool RejectionCouldTriggerRiftOrJeda;
@@ -76,6 +77,7 @@ namespace SELA.Core
         public int EnergyAfter;
         public int PressureBefore;
         public int PressureAfter;
+        public string PressureNote;
     }
 
     public static class ActivitySystem
@@ -133,8 +135,8 @@ namespace SELA.Core
         {
             switch (type)
             {
-                case ActivityType.ImproveUiExample: return 3;
-                case ActivityType.CompleteTestNotes: return 3;
+                case ActivityType.ImproveUiExample: return 2;
+                case ActivityType.CompleteTestNotes: return 2;
                 case ActivityType.VerifyCompany: return 2;
                 case ActivityType.SubmitApplication: return 2;
                 case ActivityType.AttendInterview: return 2;
@@ -157,14 +159,54 @@ namespace SELA.Core
                 case ActivityType.VerifyCompany: energyDelta = -1; pressureDelta = 0; break;
                 case ActivityType.SubmitApplication: energyDelta = -1; pressureDelta = +1; break;
                 case ActivityType.AttendInterview: energyDelta = -1; pressureDelta = +2; break;
-                case ActivityType.Rest: energyDelta = +3; pressureDelta = -2; break;
-                case ActivityType.Shower: energyDelta = +2; pressureDelta = -3; break;
+                case ActivityType.Rest: energyDelta = +3; pressureDelta = -1; break;
+                case ActivityType.Shower: energyDelta = +2; pressureDelta = -2; break;
                 case ActivityType.CallDita: energyDelta = +2; pressureDelta = -2; break;
-                case ActivityType.SitWithoutScreen: energyDelta = +2; pressureDelta = -2; break;
+                case ActivityType.SitWithoutScreen: energyDelta = +1; pressureDelta = -2; break;
                 case ActivityType.TidyDesk: energyDelta = +1; pressureDelta = -1; break;
                 case ActivityType.FinalPrep: energyDelta = 0; pressureDelta = 0; break;
                 default: energyDelta = 0; pressureDelta = 0; break;
             }
+        }
+
+        static bool IsWorkActivity(ActivityType type)
+        {
+            return type == ActivityType.ImproveUiExample ||
+                   type == ActivityType.CompleteTestNotes ||
+                   type == ActivityType.VerifyCompany ||
+                   type == ActivityType.SubmitApplication;
+        }
+
+        public static void GetEffectiveDeltas(GameState state, ActivityRequest req, out int energyDelta, out int pressureDelta, out string pressureNote)
+        {
+            GetBaseDeltas(req.Type, out energyDelta, out pressureDelta);
+            pressureNote = "";
+            if (state == null) return;
+
+            if (req.Type == ActivityType.CallDita && state.ditaCalledToday)
+            {
+                energyDelta = +1;
+                pressureDelta = -1;
+                return;
+            }
+
+            var notes = new List<string>();
+            if (IsWorkActivity(req.Type) && (state.energy <= 1 || state.currentHour >= GameState.OvertimeHour))
+            {
+                pressureDelta += 1;
+                notes.Add(state.currentHour >= GameState.OvertimeHour
+                    ? "Lembur malam (+1 Tekanan)"
+                    : "Memaksakan kerja saat tenaga tipis (+1 Tekanan)");
+            }
+
+            if (req.Type == ActivityType.SubmitApplication && state.cvDraft != null && state.cvDraft.HasExaggeratedClaim)
+            {
+                pressureDelta += 1;
+                notes.Add("Klaim CV berlebihan (+1 Tekanan)");
+            }
+
+            if (notes.Count > 0)
+                pressureNote = string.Join(" · ", notes);
         }
 
         public static int ComputeStartHour(GameState state, ActivityRequest req)
@@ -264,6 +306,12 @@ namespace SELA.Core
                     return result;
                 }
 
+                if (req.Type == ActivityType.CallDita && state.currentHour >= GameState.DitaCutoffHour)
+                {
+                    result.Reason = "Sudah malam, Dita sepertinya sudah istirahat.";
+                    return result;
+                }
+
                 int endHour = ComputeEndHour(state, req);
                 if (endHour > GameState.LateNightHour)
                 {
@@ -296,14 +344,9 @@ namespace SELA.Core
                         result.Reason = "E2 sudah beres.";
                         return result;
                     }
-                    if (state.day < 3)
+                    if (state.day < 2)
                     {
-                        result.Reason = "Buka mulai Hari 3.";
-                        return result;
-                    }
-                    if (!state.hasE1)
-                    {
-                        result.Reason = "Bereskan E1 dulu.";
+                        result.Reason = "Terbuka mulai Hari 2.";
                         return result;
                     }
                     break;
@@ -382,6 +425,14 @@ namespace SELA.Core
                     }
                     break;
 
+                case ActivityType.CallDita:
+                    if (state.currentHour >= GameState.DitaCutoffHour)
+                    {
+                        result.Reason = "Sudah malam, Dita sepertinya sudah istirahat.";
+                        return result;
+                    }
+                    break;
+
                 case ActivityType.TidyDesk:
                     if (state.deskTidiedToday)
                     {
@@ -434,7 +485,7 @@ namespace SELA.Core
         public static ActivityPreview BuildPreview(GameState state, ActivityRequest req)
         {
             var availability = CheckAvailability(state, req);
-            GetBaseDeltas(req.Type, out int eDelta, out int pDelta);
+            GetEffectiveDeltas(state, req, out int eDelta, out int pDelta, out string pressureNote);
 
             int startHour = ComputeStartHour(state, req);
             int endHour = Mathf.Min(GameState.LateNightHour, ComputeEndHour(state, req));
@@ -477,6 +528,7 @@ namespace SELA.Core
                 EnergyAfter = finalEnergy,
                 PressureBefore = state.pressure,
                 PressureAfter = finalPressure,
+                PressureNote = pressureNote,
                 WillTriggerRift = willTriggerRift,
                 WillTriggerJeda = triggersJeda,
                 RejectionCouldTriggerRiftOrJeda = rejectionCouldTrigger,
@@ -494,13 +546,32 @@ namespace SELA.Core
                     break;
                 case SleepTarget.UntilNight:
                     energyDelta = +3;
-                    pressureDelta = -2;
+                    pressureDelta = -1;
                     break;
                 case SleepTarget.UntilMorning:
                 default:
                     energyDelta = +2;
                     pressureDelta = -1;
                     break;
+            }
+        }
+
+        public static void GetEffectiveSleepDeltas(GameState state, SleepTarget target, out int energyDelta, out int pressureDelta, out string pressureNote)
+        {
+            GetSleepDeltas(target, out energyDelta, out pressureDelta);
+            pressureNote = "";
+            if (state == null || target != SleepTarget.UntilMorning) return;
+
+            int nextDay = state.day + 1;
+            if (nextDay >= GameState.EarlyFinalizationMinDay && !state.HasSafeOffer)
+            {
+                pressureDelta = +1;
+                pressureNote = "Sewa makin dekat tanpa tawaran (+1 Tekanan)";
+            }
+            else if (!state.isDeskTidy)
+            {
+                pressureDelta = 0;
+                pressureNote = "Meja masih berantakan (Tekanan tidak turun)";
             }
         }
 
@@ -520,7 +591,8 @@ namespace SELA.Core
                 return preview;
             }
 
-            GetSleepDeltas(target, out int eDelta, out int pDelta);
+            GetEffectiveSleepDeltas(state, target, out int eDelta, out int pDelta, out string pressureNote);
+            preview.PressureNote = pressureNote;
 
             switch (target)
             {
@@ -681,9 +753,12 @@ namespace SELA.Core
             switch (state.phase)
             {
                 case GamePhase.InRift:
-                    return $"Retakan {state.activeRiftIndex} — temukan benda jangkar di kamar.";
+                    if (state.activeRiftIndex == 1) return "Retakan 1 · Berjalan ke meja belajar di ujung ruangan.";
+                    if (state.activeRiftIndex == 2) return "Retakan 2 · Cari dan buka Pintu Kamar 07.";
+                    if (state.activeRiftIndex == 3) return "Retakan 3 · Duduk di kursi dekat jendela.";
+                    return $"Retakan {state.activeRiftIndex} · Temukan benda jangkar di kamar.";
                 case GamePhase.AwaitingJeda:
-                    return "Tekanan memuncak — ambil jeda sebentar.";
+                    return "Tekanan memuncak · Ambil jeda sebentar.";
                 case GamePhase.FinalDecision:
                     return "Tentukan tawaran atau pulang, lalu kunci keputusan.";
                 case GamePhase.Epilogue:
@@ -696,26 +771,55 @@ namespace SELA.Core
                 string company = GetCompanyName(scheduled);
                 return state.energy < 1
                     ? $"Isi tenaga dulu sebelum interview {company} jam 13:00."
-                    : $"Interview {company} hari ini jam 13:00.";
+                    : $"Interview {company} hari ini jam 13:00 di laptop.";
             }
 
             if (state.day >= GameState.MaxDay)
-                return "Hari terakhir. Kemas barang saat kamu siap memutuskan.";
+                return "Hari terakhir. Kemas barang di Map Tawaran saat siap memutuskan.";
 
             if (state.IsLateNight)
-                return "Sudah 22:00. Waktunya tidur.";
+                return "Sudah jam 22:00. Waktunya tidur.";
 
             if (state.pressure >= 4)
-                return "Kepala mulai penuh. Mandi atau istirahat dulu.";
+                return "Kepala mulai penuh. Mandi, duduk di jendela, atau mampir ke Dita.";
+
+            // Day 1 semi-guided onboarding flow (non-blocking).
+            if (state.day == 1)
+            {
+                if (!state.readOpeningMotherMessage)
+                    return "Cek pesan baru dari Ibu di Ponsel [P].";
+                if (!state.inspectedEvidenceBoard)
+                    return "Lihat kartu proyek E0 di Papan Bukti.";
+                if (!state.openedLaptopOnce)
+                    return "Duduk di kursi dan buka Laptop.";
+            }
 
             if (state.CanSleepNow)
-                return "Malam tiba. Lanjut sebentar atau langsung tidur.";
+                return state.isDeskTidy
+                    ? "Malam tiba. Lanjut sebentar atau langsung tidur."
+                    : "Malam tiba. Rapikan meja dulu atau langsung tidur.";
 
             if (!state.hasE1)
-                return "Rapikan bukti E1 di papan, atau cek Studio Lajur di laptop.";
+            {
+                int p1 = state.GetEvidenceProgress(EvidenceId.E1);
+                return p1 == 0
+                    ? "Kerjakan tahap 1/2 bukti E1 di Papan Bukti, atau cek Studio Lajur."
+                    : "Selesaikan tahap 2/2 bukti E1 di Papan Bukti agar siap dilampirkan.";
+            }
+
+            if (state.day == 3 && state.applicationA.status == ApplicationStatus.NotSent)
+                return "Malam ini batas akhir lamaran Studio Lajur (22:00).";
+
+            if (state.day >= 3 && state.day <= 5 && !state.hasE2 && state.applicationB.status == ApplicationStatus.NotSent)
+            {
+                int p2 = state.GetEvidenceProgress(EvidenceId.E2);
+                return p2 == 0
+                    ? "Koperasi Pijar buka. Susun catatan uji E2 (0/2) di Papan Bukti."
+                    : "Selesaikan tahap 2/2 bukti E2 di Papan Bukti untuk Koperasi Pijar.";
+            }
 
             if (state.day >= GameState.EarlyFinalizationMinDay)
-                return "Cek tawaran di laptop, atau mulai kemas barang.";
+                return "Cek tawaran di Map Tawaran / Laptop, atau mulai kemas barang.";
 
             return "Atur waktu antara bukti, lamaran, dan istirahat.";
         }

@@ -106,6 +106,8 @@ namespace SELA.Core
         public const int SiangStartHour = 12; // 12:00 (Siang)
         public const int InterviewHour = 13;  // 13:00 (Siang interview start)
         public const int MalamStartHour = 18; // 18:00 (Malam — sleep available)
+        public const int OvertimeHour = 20;   // 20:00 (Overtime extra pressure)
+        public const int DitaCutoffHour = 21; // 21:00 (Dita resting)
         public const int LateNightHour = 22;  // 22:00 (Late-night cutoff)
 
         public const int MinEnergy = 0;
@@ -113,6 +115,7 @@ namespace SELA.Core
         public const int MinPressure = 0;
         public const int MaxPressure = 6;
         public const int RiftPressureThreshold = 5;
+        public const int EvidenceStepsRequired = 2;
 
         public int saveVersion = CurrentSaveVersion;
         public int day = 1;
@@ -124,10 +127,17 @@ namespace SELA.Core
         public int energy = 3;
         public int pressure = 1;
 
-        // Evidence set: E0 available from start, E1 & E2 added without removing E0.
+        // Evidence set: E0 available from start, E1 & E2 require 2 stages each (0..2).
         public bool hasE0 = true;
         public bool hasE1;
         public bool hasE2;
+        public int e1Progress;
+        public int e2Progress;
+
+        // Day 1 semi-guided onboarding milestones.
+        public bool readOpeningMotherMessage;
+        public bool inspectedEvidenceBoard;
+        public bool openedLaptopOnce;
 
         public CvDraftState cvDraft = new CvDraftState();
 
@@ -167,6 +177,7 @@ namespace SELA.Core
         public bool IsLateNight => currentHour >= LateNightHour;
         public bool CanSleepNow => currentHour >= MalamStartHour;
         public bool IsNightFinished => IsLateNight;
+        public bool HasSafeOffer => HasOffer(CompanyId.StudioLajur) || HasOffer(CompanyId.KoperasiPijar);
 
         public static GameState CreateInitial()
         {
@@ -200,7 +211,48 @@ namespace SELA.Core
             day = Mathf.Clamp(day, MinDay, MaxDay);
             energy = Mathf.Clamp(energy, MinEnergy, MaxEnergy);
             pressure = Mathf.Clamp(pressure, MinPressure, MaxPressure);
+            SyncEvidenceProgress();
             SyncTimeOfDay();
+        }
+
+        public void SyncEvidenceProgress()
+        {
+            if (hasE1 && e1Progress < EvidenceStepsRequired) e1Progress = EvidenceStepsRequired;
+            if (hasE2 && e2Progress < EvidenceStepsRequired) e2Progress = EvidenceStepsRequired;
+            e1Progress = Mathf.Clamp(e1Progress, 0, EvidenceStepsRequired);
+            e2Progress = Mathf.Clamp(e2Progress, 0, EvidenceStepsRequired);
+            hasE1 = e1Progress >= EvidenceStepsRequired;
+            hasE2 = e2Progress >= EvidenceStepsRequired;
+        }
+
+        public int GetEvidenceProgress(EvidenceId id)
+        {
+            SyncEvidenceProgress();
+            switch (id)
+            {
+                case EvidenceId.E0: return hasE0 ? EvidenceStepsRequired : 0;
+                case EvidenceId.E1: return e1Progress;
+                case EvidenceId.E2: return e2Progress;
+                default: return 0;
+            }
+        }
+
+        public bool AdvanceEvidence(EvidenceId id)
+        {
+            SyncEvidenceProgress();
+            switch (id)
+            {
+                case EvidenceId.E1:
+                    e1Progress = Mathf.Min(EvidenceStepsRequired, e1Progress + 1);
+                    hasE1 = e1Progress >= EvidenceStepsRequired;
+                    return hasE1;
+                case EvidenceId.E2:
+                    e2Progress = Mathf.Min(EvidenceStepsRequired, e2Progress + 1);
+                    hasE2 = e2Progress >= EvidenceStepsRequired;
+                    return hasE2;
+                default:
+                    return true;
+            }
         }
 
         public bool HasEvidence(EvidenceId id)
@@ -219,8 +271,8 @@ namespace SELA.Core
             switch (id)
             {
                 case EvidenceId.E0: hasE0 = true; break;
-                case EvidenceId.E1: hasE1 = true; break;
-                case EvidenceId.E2: hasE2 = true; break;
+                case EvidenceId.E1: hasE1 = true; e1Progress = EvidenceStepsRequired; break;
+                case EvidenceId.E2: hasE2 = true; e2Progress = EvidenceStepsRequired; break;
             }
         }
 

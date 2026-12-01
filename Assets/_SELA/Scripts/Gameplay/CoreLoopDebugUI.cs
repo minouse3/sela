@@ -78,6 +78,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         {
             loop.OnWorldFocusRequested += OpenStation;
             loop.Engine.OnActivityResolved += OnActivityResolved;
+            loop.Engine.OnDayStarted += OnDayStarted;
         }
         SyncCursorAndBlock();
     }
@@ -88,6 +89,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         {
             loop.OnWorldFocusRequested -= OpenStation;
             loop.Engine.OnActivityResolved -= OnActivityResolved;
+            loop.Engine.OnDayStarted -= OnDayStarted;
         }
         ReleaseLaptop();
         ReleaseDitaShot();
@@ -139,8 +141,8 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         if (!initialThoughtChecked)
         {
             initialThoughtChecked = true;
-            if (!ctrl.IsInRiftScene && state.day == 1 && state.currentHour == GameState.StartHour && !state.hasE1)
-                ShowThought(NarrativeContent.MorningThought);
+            if (!ctrl.IsInRiftScene && state.currentHour == GameState.StartHour)
+                ShowMorningThoughtForState(state);
         }
         if (CanShowThought) thoughtTime -= Time.unscaledDeltaTime;
 
@@ -193,6 +195,14 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         activeSection = station;
         panelOpen = true;
         SyncCursorAndBlock();
+
+        var loop = GameLoopController.Instance;
+        if (station == "EvidenceBoard" && loop != null && loop.Engine != null)
+        {
+            bool newlyInspected = loop.Engine.MarkEvidenceBoardInspected();
+            if (newlyInspected && loop.State != null && loop.State.day == 1 && !loop.State.openedLaptopOnce)
+                ShowThought(new DialogueLine("Raka", "Formulir kampus kemarin masih bisa dirapikan jadi contoh. Coba buka laptop dulu, lihat lowongan yang buka minggu ini."));
+        }
     }
 
     bool IsDedicatedStation => laptop != null || phoneOwner != null || ditaShot != null || ditaPanelActive;
@@ -205,6 +215,14 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         phoneOwner = owner;
         panelOpen = true;
         SyncCursorAndBlock();
+
+        var loop = GameLoopController.Instance;
+        if (loop != null && loop.Engine != null)
+        {
+            bool newlyRead = loop.Engine.MarkOpeningMotherMessageRead();
+            if (newlyRead && loop.State != null && loop.State.day == 1 && !loop.State.inspectedEvidenceBoard)
+                ShowThought(new DialogueLine("Raka", "Ibu sudah beli tiket pulang. Sebelum buka lowongan, cek dulu kartu proyek di papan."));
+        }
         return true;
     }
 
@@ -269,6 +287,14 @@ public partial class CoreLoopDebugUI : MonoBehaviour
 
         if (SFXManager.instance != null)
             SFXManager.instance.PlaySFX(SFXManager.instance.keyboard);
+
+        var loop = GameLoopController.Instance;
+        if (loop != null && loop.Engine != null)
+        {
+            bool newlyOpened = loop.Engine.MarkLaptopOpened();
+            if (newlyOpened && loop.State != null && loop.State.day == 1 && !loop.State.hasE1)
+                ShowThought(new DialogueLine("Raka", "Studio Lajur tutup Hari 3 malam. Kalau mau melamar, rapikan E1 dulu. Atau mampir ke Kamar 06, Dita biasanya sudah bangun."));
+        }
     }
 
     internal void OnLaptopClosed(LaptopInteraction source)
@@ -389,10 +415,51 @@ public partial class CoreLoopDebugUI : MonoBehaviour
             AdvanceDialogue(dialogueChoice);
     }
 
+    void OnDayStarted(int day, GameState state)
+    {
+        var ctrl = GameLoopController.Instance;
+        if (ctrl != null && ctrl.IsInRiftScene) return;
+        ShowMorningThoughtForState(state);
+    }
+
+    void ShowMorningThoughtForState(GameState state)
+    {
+        if (state == null) return;
+        if (state.HasScheduledInterviewOn(state.day, out CompanyId scheduled))
+        {
+            string interviewer = scheduled == CompanyId.StudioLajur ? "Nara dari Studio Lajur" : "Bagas dari Koperasi Pijar";
+            ShowThought(new DialogueLine("Raka", $"Jam satu siang nanti wawancara dengan {interviewer}. Jangan sampai kelewat."));
+            return;
+        }
+
+        string text;
+        switch (state.day)
+        {
+            case 1:
+                text = !state.readOpeningMotherMessage
+                    ? "Kamar tinggal tujuh hari lagi. HP bunyi di meja, sepertinya dari Ibu."
+                    : NarrativeContent.MorningThought.Text;
+                break;
+            case 2: text = "Enam hari lagi. Kalau kemarin belum sempat merapikan E1, hari ini masih cukup waktunya."; break;
+            case 3: text = "Hari ketiga. Malam ini batas lamaran Studio Lajur, dan lowongan Koperasi Pijar baru dibuka."; break;
+            case 4: text = "Setengah minggu lewat. Ada email baru masuk dari Akses Prima, katanya tanpa wawancara."; break;
+            case 5: text = "Tiga hari tersisa. Ibu kirim pesan lagi soal tiket. Malam ini lowongan Koperasi Pijar ditutup."; break;
+            case 6: text = "Besok hari terakhir di kamar ini. Saatnya melihat lagi tawaran yang ada di meja, bukan cuma menebak."; break;
+            default: text = "Hari ketujuh. Besok pagi bus berangkat. Kapan pun sudah siap, kemas barang dan kirim jawaban ke Ibu."; break;
+        }
+        ShowThought(new DialogueLine("Raka", text));
+    }
+
     void OnActivityResolved(ActivityRequest request, ActivityExecutionResult result)
     {
-        if (result.Executed && request.Type == ActivityType.ImproveUiExample)
-            ShowThought(NarrativeContent.EvidenceThought);
+        if (!result.Executed) return;
+        var state = GameLoopController.Instance != null ? GameLoopController.Instance.State : null;
+        if (state == null) return;
+
+        if (request.Type == ActivityType.ImproveUiExample && state.hasE1)
+            ShowThought(new DialogueLine("Raka", "Contoh sebelum dan sesudah formulirnya sudah rapi. Tinggal lampirkan di CV Builder."));
+        else if (request.Type == ActivityType.CompleteTestNotes && state.hasE2)
+            ShowThought(new DialogueLine("Raka", "Catatan uji manualnya sudah masuk semua. Paling tidak sekarang ada yang bisa kutunjukkan ke Koperasi Pijar."));
     }
 
     void ShowThought(DialogueLine line)
@@ -1037,6 +1104,9 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         GUILayout.Label($"{title} ({preview.DurationHours} jam)", headerStyle);
         GUILayout.Label($"{preview.Location}  ·  {preview.StartHour:00}:00 → {preview.EndHour:00}:00 ({preview.NextSession})", mutedStyle);
         GUILayout.Label($"Tenaga {preview.EnergyBefore} → {preview.EnergyAfter}   ·   Tekanan {preview.PressureBefore} → {preview.PressureAfter}", bodyStyle);
+
+        if (!string.IsNullOrEmpty(preview.PressureNote))
+            GUILayout.Box(preview.PressureNote, warnStyle);
 
         if (preview.WillTriggerRift > 0)
             GUILayout.Box($"Tekanan naik ke batas Retakan {preview.WillTriggerRift}.", warnStyle);

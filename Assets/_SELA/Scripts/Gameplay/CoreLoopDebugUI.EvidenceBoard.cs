@@ -59,13 +59,17 @@ public partial class CoreLoopDebugUI
         var r1 = new Rect(area.x + cardW + gap, area.y, cardW, cardsH);
         var r2 = new Rect(area.x + (cardW + gap) * 2f, area.y, cardW, cardsH);
 
+        int e1Step = state.GetEvidenceProgress(EvidenceId.E1);
+        int e2Step = state.GetEvidenceProgress(EvidenceId.E2);
+
         DrawEvidenceSlotCard(
             engine, state, r0,
             code: "BUKTI E0",
             title: "Proyek Kuliah Dasar",
-            description: "Contoh antarmuka awal dari proyek kuliah yang dikerjakan bersama tim.",
+            description: "Catatan proyek tugas akhir saat Raka memperbaiki formulir pendaftaran kampus. Bagian server dibantu Arman.",
             requirementHint: "Terpasang sejak awal dan otomatis dilampirkan di setiap CV.",
             isDone: state.hasE0,
+            progressSteps: GameState.EvidenceStepsRequired,
             isAttached: true,
             canToggleAttach: false,
             activity: null,
@@ -75,9 +79,12 @@ public partial class CoreLoopDebugUI
             engine, state, r1,
             code: "BUKTI E1",
             title: "Perbandingan Antarmuka",
-            description: "Perbandingan label dan pesan kesalahan formulir sebelum dan sesudah diperbaiki.",
+            description: e1Step == 0
+                ? "Tahap 1/2: Bedah label formulir lama dan pesan error yang membingungkan."
+                : "Tahap 2/2: Susun perbandingan sebelum dan sesudah lengkap dengan alasan perubahan.",
             requirementHint: "Wajib dilampirkan untuk lamaran Studio Lajur & Koperasi Pijar.",
             isDone: state.hasE1,
+            progressSteps: e1Step,
             isAttached: state.cvDraft.attachE1,
             canToggleAttach: state.hasE1,
             activity: new ActivityRequest(ActivityType.ImproveUiExample),
@@ -87,9 +94,12 @@ public partial class CoreLoopDebugUI
             engine, state, r2,
             code: "BUKTI E2",
             title: "Catatan Pengujian Manual",
-            description: "Catatan uji kolom kosong, format salah, dan data valid dengan batas kesimpulan yang jujur.",
-            requirementHint: "Mulai tersedia Hari 3. Wajib dilampirkan untuk Koperasi Pijar.",
+            description: e2Step == 0
+                ? "Tahap 1/2: Uji kolom wajib kosong serta format tanggal dan email yang salah."
+                : "Tahap 2/2: Rekap tabel hasil uji manual beserta langkah mengulang temuan.",
+            requirementHint: "Terbuka mulai Hari 2. Wajib dilampirkan untuk Koperasi Pijar.",
             isDone: state.hasE2,
+            progressSteps: e2Step,
             isAttached: state.cvDraft.attachE2,
             canToggleAttach: state.hasE2,
             activity: new ActivityRequest(ActivityType.CompleteTestNotes),
@@ -122,6 +132,7 @@ public partial class CoreLoopDebugUI
         string description,
         string requirementHint,
         bool isDone,
+        int progressSteps,
         bool isAttached,
         bool canToggleAttach,
         ActivityRequest? activity,
@@ -139,7 +150,7 @@ public partial class CoreLoopDebugUI
         DeviceFill(new Rect(rect.x + 12f, rect.y + 13f, 8f, 8f), isDone ? DesktopGold : PhoneClay, 4f);
         GUI.Label(new Rect(rect.x + 26f, rect.y, 110f, 34f), code, deviceLightLabel);
 
-        string badgeText = isDone ? "Terpasang ✓" : "Belum siap";
+        string badgeText = isDone ? "Terpasang ✓" : $"Tahap {progressSteps}/{GameState.EvidenceStepsRequired}";
         var badgeRect = new Rect(rect.xMax - 102f, rect.y + 6f, 92f, 22f);
         DeviceFill(badgeRect, isDone ? PortalSafeBg : PortalBadgeBg, 4f);
         GUI.Label(badgeRect, badgeText, portalBadgeStyle);
@@ -171,14 +182,16 @@ public partial class CoreLoopDebugUI
         {
             var prev = engine.GetPreview(activity.Value);
             string info = prev.Availability.IsAvailable
-                ? $"{prev.StartHour:00}:00 → {prev.EndHour:00}:00  ·  Tenaga {prev.EnergyBefore}→{prev.EnergyAfter}"
+                ? $"{prev.StartHour:00}:00 → {prev.EndHour:00}:00  ·  Tenaga {prev.EnergyBefore}→{prev.EnergyAfter}  ·  Tekanan {prev.PressureBefore}→{prev.PressureAfter}"
                 : prev.Availability.Reason;
             GUILayout.Label(info, portalSmallStyle);
             GUILayout.Space(4);
 
             GUI.enabled = prev.Availability.IsAvailable;
-            string shortAction = activity.Value.Type == ActivityType.ImproveUiExample ? "Rapikan Bukti E1" : "Susun Bukti E2";
-            string btnLabel = $"{shortAction} ({prev.DurationHours} jam)";
+            string shortAction = activity.Value.Type == ActivityType.ImproveUiExample
+                ? (progressSteps == 0 ? "Bedah Formulir (1/2)" : "Susun Perbandingan (2/2)")
+                : (progressSteps == 0 ? "Catat Kasus Uji (1/2)" : "Rekap Laporan Uji (2/2)");
+            string btnLabel = $"{shortAction} · {prev.DurationHours} jam";
             if (GUILayout.Button(btnLabel, portalPrimaryBtnStyle, GUILayout.Height(36)))
             {
                 pendingRequest = activity.Value;

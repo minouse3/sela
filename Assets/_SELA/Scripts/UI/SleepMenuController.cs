@@ -189,7 +189,8 @@ namespace SELA.UI
             else
             {
                 string miss = p.WillMissScheduledInterview ? "  ·  Lewatkan interview!" : "";
-                detailTxt.text = $"Tenaga {p.EnergyBefore}→{p.EnergyAfter}  ·  Tekanan {p.PressureBefore}→{p.PressureAfter}{miss}";
+                string note = !string.IsNullOrEmpty(p.PressureNote) ? $"  ·  {p.PressureNote}" : "";
+                detailTxt.text = $"Tenaga {p.EnergyBefore}→{p.EnergyAfter}  ·  Tekanan {p.PressureBefore}→{p.PressureAfter}{miss}{note}";
             }
         }
 

@@ -150,23 +150,29 @@ namespace SELA.Core
                 }
             }
 
-            // 2. Apply base stat deltas (summed before clamp).
-            ActivitySystem.GetBaseDeltas(request.Type, out int eDelta, out int pDelta);
+            // 2. Apply effective stat deltas (including overtime / exaggerated CV triggers).
+            ActivitySystem.GetEffectiveDeltas(State, request, out int eDelta, out int pDelta, out string pNote);
             State.energy += eDelta;
             State.pressure += pDelta;
+            if (!string.IsNullOrEmpty(pNote))
+                extraNotes += $" {pNote}.";
 
             switch (request.Type)
             {
                 case ActivityType.ImproveUiExample:
-                    State.AddEvidence(EvidenceId.E1);
+                    bool e1Done = State.AdvanceEvidence(EvidenceId.E1);
                     State.isDeskTidy = false;
-                    extraNotes += " Bukti E1 siap.";
+                    extraNotes += e1Done
+                        ? " Bukti E1 siap (2/2)."
+                        : $" Progres E1 {State.e1Progress}/{GameState.EvidenceStepsRequired}.";
                     break;
 
                 case ActivityType.CompleteTestNotes:
-                    State.AddEvidence(EvidenceId.E2);
+                    bool e2Done = State.AdvanceEvidence(EvidenceId.E2);
                     State.isDeskTidy = false;
-                    extraNotes += " Bukti E2 siap.";
+                    extraNotes += e2Done
+                        ? " Bukti E2 siap (2/2)."
+                        : $" Progres E2 {State.e2Progress}/{GameState.EvidenceStepsRequired}.";
                     break;
 
                 case ActivityType.VerifyCompany:
@@ -400,9 +406,11 @@ namespace SELA.Core
                 }
             }
 
-            ActivitySystem.GetSleepDeltas(target, out int eDelta, out int pDelta);
+            ActivitySystem.GetEffectiveSleepDeltas(State, target, out int eDelta, out int pDelta, out string sleepPressureNote);
             State.energy += eDelta;
             State.pressure += pDelta;
+            if (!string.IsNullOrEmpty(sleepPressureNote))
+                extraNotes += $" {sleepPressureNote}.";
 
             if (target == SleepTarget.UntilMorning)
             {
@@ -464,6 +472,33 @@ namespace SELA.Core
         }
 
         // --- Free (Zero-Time) Interactions ---
+
+        public bool MarkOpeningMotherMessageRead()
+        {
+            if (State == null || State.readOpeningMotherMessage) return false;
+            State.readOpeningMotherMessage = true;
+            AutosaveIfStable();
+            NotifyStateChanged();
+            return true;
+        }
+
+        public bool MarkEvidenceBoardInspected()
+        {
+            if (State == null || State.inspectedEvidenceBoard) return false;
+            State.inspectedEvidenceBoard = true;
+            AutosaveIfStable();
+            NotifyStateChanged();
+            return true;
+        }
+
+        public bool MarkLaptopOpened()
+        {
+            if (State == null || State.openedLaptopOnce) return false;
+            State.openedLaptopOnce = true;
+            AutosaveIfStable();
+            NotifyStateChanged();
+            return true;
+        }
 
         public void UpdateCvDraft(ClaimChoice claim1, ClaimChoice claim2, bool attachE1, bool attachE2)
         {

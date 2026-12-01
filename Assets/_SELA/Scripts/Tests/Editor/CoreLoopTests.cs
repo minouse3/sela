@@ -143,10 +143,17 @@ namespace SELA.Core.Tests
         [Test]
         public void ClockInterviewAt1300_AllowsEarlyStartAndWarnsIfOvershooting()
         {
-            // Day 1: get E1 (08->11), attach E1 with exaggerated claim, submit A (11->13) -> Day 2 13:00 interview.
+            // Day 1: complete 2-stage E1 (08->10, 10->12), rest/shower to avoid Rift, attach E1 with exaggerated claim, submit A -> Day 2 13:00 interview.
             Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.ImproveUiExample)).Executed);
+            Assert.IsFalse(engine.State.hasE1);
+            Assert.AreEqual(1, engine.State.e1Progress);
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.ImproveUiExample)).Executed);
+            Assert.IsTrue(engine.State.hasE1);
+            Assert.AreEqual(2, engine.State.e1Progress);
+
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.Shower)).Executed); // 12->13, recovers energy & pressure
             engine.UpdateCvDraft(ClaimChoice.Exaggerated, ClaimChoice.Honest, attachE1: true, attachE2: false);
-            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.SubmitApplication, CompanyId.StudioLajur)).Executed);
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.SubmitApplication, CompanyId.StudioLajur)).Executed); // 13->15
 
             // Edit CV draft afterward -> must NOT mutate submitted snapshot
             engine.UpdateCvDraft(ClaimChoice.Honest, ClaimChoice.Honest, attachE1: false, attachE2: false);
@@ -265,7 +272,7 @@ namespace SELA.Core.Tests
         }
 
         [Test]
-        public void MandiAction3A_Relieves3PressureAndIsOncePerDay()
+        public void MandiAction3A_Relieves2PressureAndIsOncePerDay()
         {
             engine.State.pressure = 4;
             engine.State.energy = 1;
@@ -274,7 +281,7 @@ namespace SELA.Core.Tests
             Assert.IsTrue(res.Executed);
             Assert.AreEqual(9, engine.State.currentHour); // 1 jam
             Assert.AreEqual(3, engine.State.energy);      // +2
-            Assert.AreEqual(1, engine.State.pressure);    // -3
+            Assert.AreEqual(2, engine.State.pressure);    // -2
             Assert.IsTrue(engine.State.showeredToday);
 
             // Cannot shower twice on same day
@@ -357,6 +364,94 @@ namespace SELA.Core.Tests
             Assert.IsTrue(missRes.Executed);
             Assert.IsTrue(missRes.MissedInterview);
             Assert.AreEqual(ApplicationStatus.Rejected, engine.State.applicationA.status);
+        }
+
+        [Test]
+        public void RushingE1AndApplyingOnDay1_OrganicallyTriggersRift1_AndOvertimeAddsPressure()
+        {
+            // Day 1 starts at Energy=3, Pressure=1.
+            // Stage 1 E1 (08->10): E=2, P=2.
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.ImproveUiExample)).Executed);
+            Assert.AreEqual(2, engine.State.energy);
+            Assert.AreEqual(2, engine.State.pressure);
+
+            // Stage 2 E1 (10->12): E=1, P=3, hasE1=true.
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.ImproveUiExample)).Executed);
+            Assert.IsTrue(engine.State.hasE1);
+            Assert.AreEqual(1, engine.State.energy);
+            Assert.AreEqual(3, engine.State.pressure);
+
+            // Submitting application while Energy == 1 adds +1 base +1 low-energy overtime -> Pressure = 5 -> triggers Rift 1!
+            engine.UpdateCvDraft(ClaimChoice.Honest, ClaimChoice.Honest, attachE1: true, attachE2: false);
+            var preview = engine.GetPreview(new ActivityRequest(ActivityType.SubmitApplication, CompanyId.StudioLajur));
+            Assert.AreEqual(5, preview.PressureAfter);
+            Assert.AreEqual(1, preview.WillTriggerRift);
+            StringAssert.Contains("tenaga tipis", preview.PressureNote);
+
+            var subRes = engine.ExecuteActivity(new ActivityRequest(ActivityType.SubmitApplication, CompanyId.StudioLajur));
+            Assert.IsTrue(subRes.Executed);
+            Assert.AreEqual(1, subRes.TriggeredRift);
+            Assert.AreEqual(GamePhase.InRift, engine.State.phase);
+        }
+
+        [Test]
+        public void SleepPressure_ReflectsMessyDesk_AndDay4DeadlineWithoutSafeOffer()
+        {
+            // Day 1 messy desk: overnight sleep gives 0 pressure relief instead of -1
+            engine.State.currentHour = 18;
+            engine.State.pressure = 3;
+            engine.State.isDeskTidy = false;
+            engine.State.ClampStats();
+
+            var messyPreview = engine.GetSleepPreview(SleepTarget.UntilMorning);
+            Assert.AreEqual(3, messyPreview.PressureAfter);
+            StringAssert.Contains("berantakan", messyPreview.PressureNote);
+
+            // Tidying desk restores -1 pressure relief on Day 1->2
+            engine.State.isDeskTidy = true;
+            var tidyPreview = engine.GetSleepPreview(SleepTarget.UntilMorning);
+            Assert.AreEqual(2, tidyPreview.PressureAfter);
+
+            // Day 3->4 without a safe offer adds +1 deadline pressure on wake-up
+            engine.State.day = 3;
+            engine.State.pressure = 2;
+            engine.State.ClampStats();
+            var deadlinePreview = engine.GetSleepPreview(SleepTarget.UntilMorning);
+            Assert.AreEqual(3, deadlinePreview.PressureAfter);
+            StringAssert.Contains("tanpa tawaran", deadlinePreview.PressureNote);
+
+            // Having a safe offer removes deadline penalty
+            engine.State.applicationA.status = ApplicationStatus.Offered;
+            var safePreview = engine.GetSleepPreview(SleepTarget.UntilMorning);
+            Assert.AreEqual(1, safePreview.PressureAfter);
+        }
+
+        [Test]
+        public void SemiGuidedOnboarding_AndDitaNightCutoff_FollowRules()
+        {
+            StringAssert.Contains("Ponsel", ActivitySystem.GetObjectiveHint(engine.State));
+            Assert.IsTrue(engine.MarkOpeningMotherMessageRead());
+
+            StringAssert.Contains("Papan Bukti", ActivitySystem.GetObjectiveHint(engine.State));
+            Assert.IsTrue(engine.MarkEvidenceBoardInspected());
+
+            StringAssert.Contains("Laptop", ActivitySystem.GetObjectiveHint(engine.State));
+            Assert.IsTrue(engine.MarkLaptopOpened());
+
+            StringAssert.Contains("E1", ActivitySystem.GetObjectiveHint(engine.State));
+
+            // E2 unlocks starting Day 2
+            Assert.IsFalse(ActivitySystem.CheckAvailability(engine.State, new ActivityRequest(ActivityType.CompleteTestNotes)).IsAvailable);
+            engine.State.day = 2;
+            engine.State.ClampStats();
+            Assert.IsTrue(ActivitySystem.CheckAvailability(engine.State, new ActivityRequest(ActivityType.CompleteTestNotes)).IsAvailable);
+
+            // Dita unavailable at 21:00+
+            engine.State.currentHour = 21;
+            engine.State.ClampStats();
+            var ditaCheck = ActivitySystem.CheckAvailability(engine.State, new ActivityRequest(ActivityType.CallDita));
+            Assert.IsFalse(ditaCheck.IsAvailable);
+            StringAssert.Contains("istirahat", ditaCheck.Reason);
         }
     }
 }
