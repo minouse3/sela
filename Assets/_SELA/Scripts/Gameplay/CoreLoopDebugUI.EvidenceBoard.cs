@@ -18,20 +18,20 @@ public partial class CoreLoopDebugUI
         DeviceFill(panel, DevicePaper, 3f);
 
         // Top header bar
-        var headerBar = new Rect(panel.x, panel.y, panel.width, 58f);
+        var headerBar = new Rect(panel.x, panel.y, panel.width, 64f);
         DeviceFill(headerBar, DeviceChassis);
         DeviceFill(new Rect(panel.x, headerBar.yMax - 3f, panel.width, 3f), PhoneClay);
 
         bool confirming = pendingRequest.HasValue;
         GUI.Label(new Rect(panel.x + 20f, panel.y + 8f, panel.width - 190f, 24f),
             confirming ? "PAPAN BUKTI  ·  KONFIRMASI" : "PAPAN BUKTI  ·  PORTOFOLIO RAKA", deviceLightLabel);
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 32f, panel.width - 190f, 18f),
+        GUI.Label(new Rect(panel.x + 20f, panel.y + 34f, panel.width - 190f, 24f),
             "Susun bukti kerja yang rapi dan bisa dipertanggungjawabkan saat interview.", calendarHeaderSubStyle);
 
         string backText = confirming ? "Kembali [Esc]" : "Tutup [Esc]";
-        bool close = PanelButton(new Rect(panel.xMax - 146f, panel.y + 14f, 128f, 30f), backText, buttonStyle);
+        bool close = PanelButton(new Rect(panel.xMax - 146f, panel.y + 16f, 128f, 30f), backText, buttonStyle);
 
-        var bodyRect = new Rect(panel.x + 18f, panel.y + 70f, panel.width - 36f, panel.height - 86f);
+        var bodyRect = new Rect(panel.x + 18f, panel.y + 74f, panel.width - 36f, panel.height - 90f);
         if (confirming)
         {
             GUILayout.BeginArea(bodyRect);

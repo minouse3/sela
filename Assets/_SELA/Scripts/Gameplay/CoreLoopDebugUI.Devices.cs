@@ -299,7 +299,7 @@ public partial class CoreLoopDebugUI
         {
             deviceMeasureContent.text = messages[i].Text;
             heights[i] = deviceMessageStyle.CalcHeight(deviceMeasureContent, bubbleWidth - 20f) + 18f;
-            totalHeight += 18f + heights[i] + 8f;
+            totalHeight += 23f + heights[i] + 10f;
         }
 
         scrollPos = GUI.BeginScrollView(view, scrollPos, new Rect(0f, 0f, view.width - scrollGutter, totalHeight));
@@ -307,10 +307,10 @@ public partial class CoreLoopDebugUI
         float y = 2f;
         for (int i = 0; i < messages.Count; i++)
         {
-            GUI.Label(new Rect(6f, y, bubbleWidth, 16f), $"Hari {messages[i].Day} · 08:00", mutedStyle);
-            y += 17f;
+            GUI.Label(new Rect(6f, y, bubbleWidth, 20f), $"Hari {messages[i].Day} · 08:00", mutedStyle);
+            y += 23f;
             DrawPhoneBubble(new Rect(5f, y, bubbleWidth, heights[i]), messages[i].Text, bubble);
-            y += heights[i] + 8f;
+            y += heights[i] + 10f;
         }
         GUI.EndScrollView();
     }
@@ -337,21 +337,21 @@ public partial class CoreLoopDebugUI
         DeviceFill(panel, DevicePaper, 3f);
 
         // Top header bar
-        var headerBar = new Rect(panel.x, panel.y, panel.width, 56f);
+        var headerBar = new Rect(panel.x, panel.y, panel.width, 62f);
         DeviceFill(headerBar, DeviceChassis);
         DeviceFill(new Rect(panel.x, headerBar.yMax - 3f, panel.width, 3f), PhoneClay);
 
         GUI.Label(new Rect(panel.x + 20f, panel.y + 8f, panel.width - 180f, 24f),
             "KALENDER KAMAR 07  ·  7 HARI TERAKHIR", deviceLightLabel);
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 32f, panel.width - 180f, 18f),
+        GUI.Label(new Rect(panel.x + 20f, panel.y + 33f, panel.width - 180f, 24f),
             $"Hari {state.day} dari {GameState.MaxDay}  ·  {state.FormattedTime} ({state.session})",
             calendarHeaderSubStyle);
 
-        bool close = PanelButton(new Rect(panel.xMax - 142f, panel.y + 13f, 124f, 28f), "Tutup [Esc]", buttonStyle);
+        bool close = PanelButton(new Rect(panel.xMax - 142f, panel.y + 15f, 124f, 30f), "Tutup [Esc]", buttonStyle);
 
         // 4 x 2 Grid (Days 1-7 + Today's Summary Card)
         float padX = 16f;
-        float padTop = 68f;
+        float padTop = 74f;
         float gap = 10f;
         float gridW = panel.width - padX * 2f;
         float gridH = panel.height - padTop - 16f;

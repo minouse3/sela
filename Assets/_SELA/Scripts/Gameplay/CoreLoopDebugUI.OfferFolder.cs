@@ -18,20 +18,20 @@ public partial class CoreLoopDebugUI
         DeviceFill(new Rect(panel.x - 3f, panel.y - 3f, panel.width + 6f, panel.height + 6f), DeviceChassis, 5f);
         DeviceFill(panel, DevicePaper, 3f);
 
-        var headerBar = new Rect(panel.x, panel.y, panel.width, 58f);
+        var headerBar = new Rect(panel.x, panel.y, panel.width, 64f);
         DeviceFill(headerBar, DeviceChassis);
         DeviceFill(new Rect(panel.x, headerBar.yMax - 3f, panel.width, 3f), DesktopGold);
 
         bool confirming = pendingRequest.HasValue;
         GUI.Label(new Rect(panel.x + 20f, panel.y + 8f, panel.width - 190f, 24f),
             confirming ? "MAP TAWARAN  ·  KONFIRMASI" : "MAP TAWARAN & TAS  ·  PERBANDINGAN PILIHAN", deviceLightLabel);
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 32f, panel.width - 190f, 18f),
+        GUI.Label(new Rect(panel.x + 20f, panel.y + 34f, panel.width - 190f, 24f),
             "Bandingkan tawaran yang masuk dengan tiket pulang sebelum mengunci keputusan.", calendarHeaderSubStyle);
 
         string backText = confirming ? "Kembali [Esc]" : "Tutup [Esc]";
-        bool close = PanelButton(new Rect(panel.xMax - 146f, panel.y + 14f, 128f, 30f), backText, buttonStyle);
+        bool close = PanelButton(new Rect(panel.xMax - 146f, panel.y + 16f, 128f, 30f), backText, buttonStyle);
 
-        var bodyRect = new Rect(panel.x + 18f, panel.y + 68f, panel.width - 36f, panel.height - 82f);
+        var bodyRect = new Rect(panel.x + 18f, panel.y + 74f, panel.width - 36f, panel.height - 88f);
         if (confirming)
         {
             GUILayout.BeginArea(bodyRect);
@@ -155,11 +155,17 @@ public partial class CoreLoopDebugUI
         }
 
         GUILayout.BeginArea(new Rect(rect.x + 12f, rect.y + 8f, rect.width - 24f, rect.height - 16f));
+        bool prevSubWrap = subStyle.wordWrap;
+        bool prevBadgeWrap = portalSmallStyle.wordWrap;
+        subStyle.wordWrap = false;
+        portalSmallStyle.wordWrap = false;
         GUILayout.BeginHorizontal();
-        GUILayout.Label(ActivitySystem.GetCompanyName(company), subStyle);
+        GUILayout.Label(ActivitySystem.GetCompanyName(company), subStyle, GUILayout.ExpandWidth(false));
         GUILayout.FlexibleSpace();
-        GUILayout.Label(statusLabel, portalSmallStyle);
+        GUILayout.Label(statusLabel, portalSmallStyle, GUILayout.ExpandWidth(false));
         GUILayout.EndHorizontal();
+        subStyle.wordWrap = prevSubWrap;
+        portalSmallStyle.wordWrap = prevBadgeWrap;
 
         GUILayout.Label(subtitle, portalSmallStyle);
         GUILayout.Space(4);
@@ -223,19 +229,19 @@ public partial class CoreLoopDebugUI
         DeviceFill(new Rect(panel.x - 3f, panel.y - 3f, panel.width + 6f, panel.height + 6f), DeviceChassis, 5f);
         DeviceFill(panel, DevicePaper, 3f);
 
-        var headerBar = new Rect(panel.x, panel.y, panel.width, 54f);
+        var headerBar = new Rect(panel.x, panel.y, panel.width, 62f);
         DeviceFill(headerBar, DeviceChassis);
         DeviceFill(new Rect(panel.x, headerBar.yMax - 3f, panel.width, 3f), PhoneSage);
 
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 8f, panel.width - 170f, 22f),
+        GUI.Label(new Rect(panel.x + 20f, panel.y + 8f, panel.width - 170f, 24f),
             $"CATATAN RAKA  ·  HARI {state.day} ({state.FormattedTime})", deviceLightLabel);
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 30f, panel.width - 170f, 18f),
+        GUI.Label(new Rect(panel.x + 20f, panel.y + 33f, panel.width - 170f, 24f),
             $"Tenaga {state.energy}/4  ·  Tekanan {state.pressure}/6  ·  Pilihan sementara: {OfferChoiceLabel(state.offerChoice)}",
             calendarHeaderSubStyle);
 
-        bool close = PanelButton(new Rect(panel.xMax - 138f, panel.y + 12f, 120f, 30f), "Tutup [Esc]", buttonStyle);
+        bool close = PanelButton(new Rect(panel.xMax - 138f, panel.y + 15f, 120f, 30f), "Tutup [Esc]", buttonStyle);
 
-        var bodyRect = new Rect(panel.x + 18f, panel.y + 66f, panel.width - 36f, panel.height - 80f);
+        var bodyRect = new Rect(panel.x + 18f, panel.y + 72f, panel.width - 36f, panel.height - 86f);
         GUILayout.BeginArea(bodyRect);
         scrollPos = GUILayout.BeginScrollView(scrollPos);
         DrawNotes(state);
