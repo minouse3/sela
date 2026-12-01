@@ -21,6 +21,9 @@ namespace SELA.UI.Toolkit
         [SerializeField] AudioMixer mainMixer;
         [SerializeField] AudioSource uiAudioSource;
         [SerializeField] AudioClip clickClip;
+        [SerializeField] AudioClip hoverClip; 
+        [Range(0f, 0.9f)]
+        [SerializeField] float skipAwalClick = 0.45f;
 
         [Header("Figma UXML Screens")]
         [SerializeField] VisualTreeAsset mainMenuWithSaveUxml;
@@ -119,6 +122,11 @@ namespace SELA.UI.Toolkit
             fadeOverlay.AddToClassList("sela-fade-overlay");
             fadeOverlay.pickingMode = PickingMode.Ignore;
             root.Add(fadeOverlay);
+
+            modalLayer.RegisterCallback<PointerEnterEvent>(evt =>
+            {
+                if (evt.target is Button) PlayHover();
+            }, TrickleDown.TrickleDown);
 
             loadView = new SelaSaveLoadToolkitView(
                 modalLayer,
@@ -225,7 +233,11 @@ namespace SELA.UI.Toolkit
                         SelaFigmaUiRuntime.ApplyGap(row, 8f, isRow: true);
                         row.AddToClassList("sela-nav-item");
                         int captureIdx = navItems.Count;
-                        row.RegisterCallback<PointerEnterEvent>(_ => SetSelectedNav(captureIdx));
+                        row.RegisterCallback<PointerEnterEvent>(_ =>
+                        {
+                            if (selectedNavIndex != captureIdx) PlayHover();
+                            SetSelectedNav(captureIdx);
+                        });
                         SelaFigmaUiRuntime.BindClick(row, act, PlayClick);
                         navItems.Add((row, act));
                     }
@@ -468,9 +480,27 @@ namespace SELA.UI.Toolkit
 
         void PlayClick()
         {
-            if (uiAudioSource != null && clickClip != null)
-                uiAudioSource.PlayOneShot(clickClip, GameSettings.EffectsVolume);
+            if (uiAudioSource == null || clickClip == null) return;
+            uiAudioSource.pitch = 1f;
+            uiAudioSource.volume = GameSettings.EffectsVolume;
+            uiAudioSource.clip = clickClip;
+            uiAudioSource.time = (skipAwalClick > 0f && skipAwalClick < clickClip.length) ? skipAwalClick : 0f;
+            uiAudioSource.Play();
         }
+
+        void PlayHover()
+        {
+            if (uiAudioSource == null) return;
+            AudioClip klip = hoverClip != null ? hoverClip : clickClip;
+            if (klip == null) return;
+
+            uiAudioSource.pitch = hoverClip != null ? 1f : 1.25f;
+            uiAudioSource.volume = GameSettings.EffectsVolume * (hoverClip != null ? 1f : 0.4f);
+            uiAudioSource.clip = klip;
+            uiAudioSource.time = (klip == clickClip && skipAwalClick > 0f && skipAwalClick < klip.length) ? skipAwalClick : 0f;
+            uiAudioSource.Play();
+        }
+
 
         void StartGameplay(BootLoadMode mode)
         {

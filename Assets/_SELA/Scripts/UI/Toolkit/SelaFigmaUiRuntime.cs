@@ -252,6 +252,27 @@ namespace SELA.UI.Toolkit
         /// Idempotently binds a Button click handler WITHOUT recreating btn.clickable.
         /// Safe to call on UI refreshes without ever canceling an in-progress mouse press!
         /// </summary>
+        static void PlayFigmaHoverSound()
+        {
+            if (SFXManager.instance == null || SFXManager.instance.sfxSource == null) return;
+            AudioClip klip = SFXManager.instance.hover != null ? SFXManager.instance.hover : SFXManager.instance.click;
+            if (klip == null) return;
+
+            SFXManager.instance.sfxSource.pitch = SFXManager.instance.hover != null ? 1f : 1.25f;
+            SFXManager.instance.sfxSource.volume = SFXManager.instance.hover != null ? 1f : 0.4f;
+            SFXManager.instance.PlaySFX(klip);
+        }
+
+        static void PlayFigmaClickSound()
+        {
+            if (SFXManager.instance == null || SFXManager.instance.sfxSource == null) return;
+            if (SFXManager.instance.click != null)
+            {
+                SFXManager.instance.sfxSource.pitch = 1f;
+                SFXManager.instance.sfxSource.volume = 1f;
+                SFXManager.instance.PlaySFX(SFXManager.instance.click);
+            }
+        }
         public static void BindButton(Button btn, Action onClick, Action playClick = null)
         {
             if (btn == null) return;
@@ -259,15 +280,18 @@ namespace SELA.UI.Toolkit
             {
                 slot = new ActionSlot();
                 ButtonSlots.Add(btn, slot);
+                btn.RegisterCallback<PointerEnterEvent>(_ => PlayFigmaHoverSound());
                 btn.clicked += () =>
                 {
-                    slot.PlayClick?.Invoke();
+                    if (SFXManager.instance != null) PlayFigmaClickSound();
+                    else slot.PlayClick?.Invoke();
                     slot.OnClick?.Invoke();
                 };
             }
             slot.OnClick = onClick;
             slot.PlayClick = playClick;
         }
+
 
         /// <summary>
         /// Idempotently binds a ClickEvent handler on any VisualElement WITHOUT stacking duplicate callbacks.
@@ -281,11 +305,16 @@ namespace SELA.UI.Toolkit
             {
                 slot = new ActionSlot();
                 ClickSlots.Add(el, slot);
+                el.RegisterCallback<PointerEnterEvent>(_ =>
+                {
+                    if (slot.OnClick != null) PlayFigmaHoverSound();
+                });
                 el.RegisterCallback<ClickEvent>(evt =>
                 {
                     if (slot.OnClick == null) return;
                     evt.StopPropagation();
-                    slot.PlayClick?.Invoke();
+                    if (SFXManager.instance != null) PlayFigmaClickSound();
+                    else slot.PlayClick?.Invoke();
                     slot.OnClick.Invoke();
                 });
             }
