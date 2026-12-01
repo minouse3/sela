@@ -243,7 +243,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         var engine = GameLoopController.Instance.Engine;
         ditaPreview = engine.GetPreview(DitaRequest);
         if (ditaPreview.Availability.IsAvailable)
-            StartDialogue(NarrativeContent.StartDitaConversation(engine.State.ditaCalledToday), () => FinishDita(engine));
+            StartDialogue(NarrativeContent.StartDitaConversation(engine.State), () => FinishDita(engine));
         panelOpen = true;
         SyncCursorAndBlock();
     }
@@ -929,21 +929,35 @@ public partial class CoreLoopDebugUI : MonoBehaviour
             case LaptopPage.WorkMessages:
                 GUILayout.Label("Kotak Masuk", headerStyle);
                 GUILayout.Space(6);
-                DrawWorkMessage(engine, state.GetApplication(CompanyId.StudioLajur));
-                DrawWorkMessage(engine, state.GetApplication(CompanyId.KoperasiPijar));
-                if (state.day >= 4)
+                var emails = NarrativeContent.GetWorkEmails(state);
+                if (emails.Count == 0)
                 {
-                    GUILayout.BeginVertical(cardStyle);
-                    GUILayout.Label("Akses Prima  ·  Tawaran Langsung", subStyle);
-                    GUILayout.Label("Kontrak meminta ijazah asli dan membatasi pengunduran diri.", bodyStyle);
-                    GUILayout.EndVertical();
-                    GUILayout.Space(6);
+                    GUILayout.Label("Belum ada email masuk.", mutedStyle);
+                }
+                else
+                {
+                    for (int i = 0; i < emails.Count; i++)
+                    {
+                        var mail = emails[i];
+                        GUILayout.BeginVertical(mail.IsWarning ? warnStyle : cardStyle);
+                        GUILayout.Label($"{mail.Sender}  ·  {mail.Subject}", subStyle);
+                        GUILayout.Space(2);
+                        GUILayout.Label(mail.Body, bodyStyle);
+                        if (mail.ActionCompany.HasValue)
+                        {
+                            var app = state.GetApplication(mail.ActionCompany.Value);
+                            if (app.status == ApplicationStatus.Scheduled)
+                            {
+                                GUILayout.Space(4);
+                                DrawActivityButton(engine, new ActivityRequest(ActivityType.AttendInterview, app.company));
+                            }
+                        }
+                        GUILayout.EndVertical();
+                        GUILayout.Space(6);
+                    }
                 }
                 if (state.HasOffer(CompanyId.StudioLajur) || state.HasOffer(CompanyId.KoperasiPijar) || state.day >= 4)
                     DrawOfferChoiceSection(engine, state);
-                if (state.day < 4 && state.applicationA.status == ApplicationStatus.NotSent &&
-                    state.applicationB.status == ApplicationStatus.NotSent)
-                    GUILayout.Label("Belum ada email masuk.", mutedStyle);
                 break;
             case LaptopPage.Notes:
                 DrawNotes(state);
@@ -960,30 +974,6 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         if (state.hasE0) GUILayout.Label("E0 · Contoh antarmuka dari proyek kuliah yang kukerjakan bersama tim.", bodyStyle);
         if (state.hasE1) GUILayout.Label(EvidenceE1, bodyStyle);
         if (state.hasE2) GUILayout.Label(EvidenceE2, bodyStyle);
-    }
-
-    void DrawWorkMessage(GameLoopEngine engine, ApplicationRecord app)
-    {
-        if (app.status == ApplicationStatus.NotSent) return;
-        GUILayout.BeginVertical(cardStyle);
-        GUILayout.Label(ActivitySystem.GetCompanyName(app.company), subStyle);
-        switch (app.status)
-        {
-            case ApplicationStatus.Scheduled:
-                GUILayout.Label($"Undangan interview · Hari {app.interviewDay}, {app.interviewHour:00}:00", bodyStyle);
-                DrawActivityButton(engine, new ActivityRequest(ActivityType.AttendInterview, app.company));
-                break;
-            case ApplicationStatus.Rejected:
-                GUILayout.Label(app.missedInterview ? "Interview terlewat" : "Lamaran tidak dilanjutkan", bodyStyle);
-                foreach (string reason in app.rejectionReasons)
-                    GUILayout.Label(reason, mutedStyle);
-                break;
-            case ApplicationStatus.Offered:
-                GUILayout.Label("Perusahaan mengirim tawaran. Simpan sebagai pilihan sementara atau putuskan nanti.", bodyStyle);
-                break;
-        }
-        GUILayout.EndVertical();
-        GUILayout.Space(6);
     }
 
     void DrawActivityButton(GameLoopEngine engine, ActivityRequest req)
@@ -1221,10 +1211,22 @@ public partial class CoreLoopDebugUI : MonoBehaviour
 
     void DrawEpilogueView(GameLoopEngine engine, GameState state)
     {
-        GUILayout.Label($"Epilog  ·  {state.ending}", headerStyle);
-        GUILayout.Label($"Hari {state.day} · {state.FormattedTime}  |  Pilihan: {state.offerChoice}", bodyStyle);
-        GUILayout.Label($"Bukti: E0={(state.hasE0 ? "✓" : "–")}, E1={(state.hasE1 ? "✓" : "–")}, E2={(state.hasE2 ? "✓" : "–")}", mutedStyle);
+        GUILayout.Label(NarrativeContent.GetEpilogueTitle(state), headerStyle);
+        GUILayout.Label($"Hari {state.day} · {state.FormattedTime}  |  Bukti: E0 {(state.hasE0 ? "✓" : "–")}, E1 {(state.hasE1 ? "✓" : "–")}, E2 {(state.hasE2 ? "✓" : "–")}", mutedStyle);
+        GUILayout.Space(8);
+
+        GUILayout.BeginVertical(cardStyle);
+        GUILayout.Label(NarrativeContent.GetEpilogueBody(state), bodyStyle);
+        GUILayout.EndVertical();
+        GUILayout.Space(8);
+
+        GUILayout.BeginVertical(noticeStyle);
+        GUILayout.Label(NarrativeContent.ReflectionDisclaimer, mutedStyle);
+        GUILayout.Space(4);
+        GUILayout.Label(NarrativeContent.ReflectionSupport, bodyStyle);
+        GUILayout.EndVertical();
         GUILayout.Space(10);
+
         GUILayout.BeginHorizontal();
         if (GUILayout.Button("Tinjau Keputusan Terakhir", buttonStyle, GUILayout.Height(32)))
             engine.LoadAutosave(true);

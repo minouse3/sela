@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using SELA.Core;
 using SELA.Gameplay;
+using SELA.Narrative;
 using SELA.UI;
 
 public class GameLoopController : MonoBehaviour
@@ -33,6 +34,13 @@ public class GameLoopController : MonoBehaviour
     public bool IsInRiftScene { get; private set; }
     public int ActiveSceneRiftIndex { get; private set; }
     public bool IsLoadingRiftScene { get; private set; }
+
+    float screenFadeAlpha;
+    string transitionTitle;
+    string transitionCaption;
+    Texture2D fadeTex;
+    GUIStyle fadeTitleStyle;
+    GUIStyle fadeCaptionStyle;
 
     public event Action<string> OnWorldFocusRequested;
 
@@ -161,11 +169,28 @@ public class GameLoopController : MonoBehaviour
             Engine.ResolveRift(skippedViaHelp: completedSkipped);
             StartCoroutine(ShowPostRiftNotice(completedSkipped));
         }
+
+        fadeTex = RiftSceneGuard.CreateBackdropTexture();
+        screenFadeAlpha = 1f;
+        StartCoroutine(FadeInMainScene());
+    }
+
+    IEnumerator FadeInMainScene()
+    {
+        float duration = RiftSceneGuard.FadeDuration(0.45f);
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            screenFadeAlpha = 1f - Mathf.Clamp01(elapsed / duration);
+            yield return null;
+        }
+        screenFadeAlpha = 0f;
     }
 
     IEnumerator ShowPostRiftNotice(bool skipped)
     {
-        yield return null;
+        yield return new WaitForSecondsRealtime(RiftSceneGuard.FadeDuration(0.35f));
         var ui = FindFirstObjectByType<CoreLoopDebugUI>();
         if (ui != null)
         {
@@ -182,8 +207,21 @@ public class GameLoopController : MonoBehaviour
             Engine.OnStateChanged -= HandleStateChanged;
             Engine.OnRiftTriggered -= HandleRiftTriggered;
         }
+        if (fadeTex != null) Destroy(fadeTex);
         if (Instance == this)
             Instance = null;
+    }
+
+    void OnGUI()
+    {
+        if (screenFadeAlpha <= 0.001f || fadeTex == null) return;
+        RiftSceneGuard.DrawFadeAndCaption(
+            fadeTex,
+            screenFadeAlpha,
+            transitionTitle,
+            transitionCaption,
+            ref fadeTitleStyle,
+            ref fadeCaptionStyle);
     }
 
     public void RequestWorldFocus(string stationId)
@@ -210,7 +248,24 @@ public class GameLoopController : MonoBehaviour
 
     IEnumerator TransitionToRiftScene(int riftIndex, string sceneName)
     {
-        yield return new WaitForSecondsRealtime(GameSettings.ReduceMotion ? 0.05f : 0.35f);
+        PlayerInteractor.Blocked = true;
+        if (fadeTex == null)
+            fadeTex = RiftSceneGuard.CreateBackdropTexture();
+
+        transitionTitle = NarrativeContent.GetRiftTitle(riftIndex);
+        transitionCaption = string.Empty;
+
+        float fadeDuration = RiftSceneGuard.FadeDuration(0.45f);
+        float elapsed = 0f;
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            screenFadeAlpha = Mathf.Clamp01(elapsed / fadeDuration);
+            yield return null;
+        }
+        screenFadeAlpha = 1f;
+
+        yield return new WaitForSecondsRealtime(RiftSceneGuard.HoldDuration(0.75f));
         GameSettings.PendingRiftSceneIndex = riftIndex;
         Time.timeScale = 1f;
         PlayerInteractor.Blocked = false;

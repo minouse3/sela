@@ -27,10 +27,6 @@ public partial class CoreLoopDebugUI
     readonly GUIContent deviceMeasureContent = new GUIContent();
     int deviceClockHour = -1;
     string deviceClockText;
-    float phoneMessageWidth;
-    float phoneGreetingHeight;
-    float phoneMotherHeight;
-    float phoneDitaHeight;
 
     void DrawLaptopDevice(GameLoopEngine engine, GameState state, float width, float height)
     {
@@ -213,7 +209,7 @@ public partial class CoreLoopDebugUI
                 break;
             case PhonePage.Mother:
             case PhonePage.Dita:
-                DrawPhoneThread(content, page, state.day >= 5);
+                DrawPhoneThread(content, page, state);
                 break;
         }
 
@@ -262,38 +258,40 @@ public partial class CoreLoopDebugUI
         return GUI.Button(rect, GUIContent.none, GUIStyle.none);
     }
 
-    void DrawPhoneThread(Rect content, PhonePage page, bool hasLaterMessage)
+    void DrawPhoneThread(Rect content, PhonePage page, GameState state)
     {
         bool mother = page == PhonePage.Mother;
-        var first = mother ? NarrativeContent.MotherGreeting : NarrativeContent.DitaMessage;
-        GUI.Label(new Rect(content.x, content.y, content.width, 25f), first.Speaker, headerStyle);
+        string headerName = mother ? "Ibu" : "Dita";
+        GUI.Label(new Rect(content.x, content.y, content.width, 25f), headerName, headerStyle);
         DeviceFill(new Rect(content.x, content.y + 31f, content.width, 1f), mother ? PhoneBlush : PhoneSage);
-        var view = new Rect(content.x, content.y + 42f, content.width, content.height - 42f);
+        var view = new Rect(content.x, content.y + 40f, content.width, content.height - 40f);
         float scrollGutter = GUI.skin.verticalScrollbar.fixedWidth + GUI.skin.verticalScrollbar.margin.left;
-        float bubbleWidth = view.width - scrollGutter - 15f;
-        if (phoneMessageWidth != bubbleWidth)
+        float bubbleWidth = Mathf.Max(120f, view.width - scrollGutter - 12f);
+
+        var messages = mother
+            ? NarrativeContent.GetMotherMessages(state)
+            : NarrativeContent.GetDitaMessages(state);
+
+        float totalHeight = 4f;
+        float[] heights = new float[messages.Count];
+        for (int i = 0; i < messages.Count; i++)
         {
-            phoneMessageWidth = bubbleWidth;
-            phoneGreetingHeight = PhoneBubbleHeight(NarrativeContent.MotherGreeting, bubbleWidth);
-            phoneMotherHeight = PhoneBubbleHeight(NarrativeContent.MotherMessage, bubbleWidth);
-            phoneDitaHeight = PhoneBubbleHeight(NarrativeContent.DitaMessage, bubbleWidth);
+            deviceMeasureContent.text = messages[i].Text;
+            heights[i] = deviceMessageStyle.CalcHeight(deviceMeasureContent, bubbleWidth - 20f) + 18f;
+            totalHeight += 18f + heights[i] + 8f;
         }
 
-        float firstHeight = mother ? phoneGreetingHeight : phoneDitaHeight;
-        bool showLater = mother && hasLaterMessage;
-        float totalHeight = firstHeight + (showLater ? 9f + phoneMotherHeight : 0f);
         scrollPos = GUI.BeginScrollView(view, scrollPos, new Rect(0f, 0f, view.width - scrollGutter, totalHeight));
         Color bubble = mother ? PhoneBlush : PhoneSage;
-        DrawPhoneBubble(new Rect(5f, 0f, bubbleWidth, firstHeight), first.Text, bubble);
-        if (showLater)
-            DrawPhoneBubble(new Rect(5f, firstHeight + 9f, bubbleWidth, phoneMotherHeight), NarrativeContent.MotherMessage.Text, bubble);
+        float y = 2f;
+        for (int i = 0; i < messages.Count; i++)
+        {
+            GUI.Label(new Rect(6f, y, bubbleWidth, 16f), $"Hari {messages[i].Day} · 08:00", mutedStyle);
+            y += 17f;
+            DrawPhoneBubble(new Rect(5f, y, bubbleWidth, heights[i]), messages[i].Text, bubble);
+            y += heights[i] + 8f;
+        }
         GUI.EndScrollView();
-    }
-
-    float PhoneBubbleHeight(DialogueLine line, float width)
-    {
-        deviceMeasureContent.text = line.Text;
-        return deviceMessageStyle.CalcHeight(deviceMeasureContent, width - 20f) + 16f;
     }
 
     void DrawPhoneBubble(Rect rect, string text, Color color)

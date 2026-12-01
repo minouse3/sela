@@ -1,5 +1,6 @@
 using UnityEngine;
 using SELA.Core;
+using SELA.Narrative;
 
 public partial class CoreLoopDebugUI
 {
@@ -35,10 +36,6 @@ public partial class CoreLoopDebugUI
         public string DeadlineNote;
         public string Summary;
         public string Requirements;
-        public string VerifyCompensation;
-        public string VerifyHours;
-        public string VerifyScope;
-        public string VerifyDocuments;
         public bool HasRedFlags;
     }
 
@@ -47,46 +44,34 @@ public partial class CoreLoopDebugUI
         new JobPostingData
         {
             Company = CompanyId.StudioLajur,
-            RoleTitle = "Junior UI / Frontend",
-            WorkMode = "Hybrid",
+            RoleTitle = "Junior UI Assistant",
+            WorkMode = "Hybrid · Kontrak 6 bln",
             SalaryTag = "Rp 4,8 jt / bln",
             DeadlineNote = "Tutup: Hari 3, 22:00",
-            Summary = "Merapikan tampilan formulir dan alur interaksi web bersama tim produk.",
+            Summary = "Membantu merapikan antarmuka formulir klien, label input, dan pesan error untuk proyek web kecil.",
             Requirements = "Syarat: Lampiran E1 (Perbandingan Antarmuka)",
-            VerifyCompensation = "Gaji pokok + transport, kontrak 6 bulan.",
-            VerifyHours = "Senin–Jumat 09:00–17:30, lembur tercatat.",
-            VerifyScope = "Pendampingan 1 bulan, tugas sesuai level junior.",
-            VerifyDocuments = "Salinan KTP & ijazah. Tidak menahan dokumen asli.",
             HasRedFlags = false
         },
         new JobPostingData
         {
             Company = CompanyId.KoperasiPijar,
-            RoleTitle = "Junior QA & Uji Formulir",
-            WorkMode = "Onsite",
-            SalaryTag = "Rp 4,5 jt / bln",
+            RoleTitle = "Staf Web Support & QA",
+            WorkMode = "Onsite · Kontrak 3 bln",
+            SalaryTag = "Rp 4,1 jt / bln",
             DeadlineNote = "Buka Hari 3  ·  Tutup Hari 5, 22:00",
-            Summary = "Menguji formulir layanan anggota, mencatat bug, dan memverifikasi perbaikan.",
+            Summary = "Mendukung pemeliharaan formulir anggota koperasi dan menyusun catatan uji manual sebelum rilis.",
             Requirements = "Syarat: Lampiran E1 & E2 (Antarmuka + Catatan Uji)",
-            VerifyCompensation = "Gaji UMR + BPJS aktif sejak bulan pertama.",
-            VerifyHours = "Senin–Jumat 08:30–17:00.",
-            VerifyScope = "Fokus pengujian manual dan laporan rutin.",
-            VerifyDocuments = "Verifikasi dokumen saat tanda tangan, asli tetap di pegawai.",
             HasRedFlags = false
         },
         new JobPostingData
         {
             Company = CompanyId.AksesPrima,
-            RoleTitle = "IT Support & Admin",
+            RoleTitle = "Koordinator Operasional Digital",
             WorkMode = "Tawaran Langsung",
-            SalaryTag = "Rp 5,5 jt / bln",
+            SalaryTag = "Hingga Rp 7,5 jt / bln",
             DeadlineNote = "Masuk Hari 4  ·  Tanpa interview",
-            Summary = "Posisi operasional cepat tanpa tahap seleksi.",
+            Summary = "Posisi operasional cepat tanpa wawancara dengan janji bonus target dan permintaan konfirmasi segera.",
             Requirements = "Syarat: Tanpa portofolio",
-            VerifyCompensation = "Ada penalti jika berhenti sebelum 2 tahun.",
-            VerifyHours = "Siaga malam & akhir pekan tanpa batas lembur tertulis.",
-            VerifyScope = "Tugas campuran IT, admin, dan operasional lapangan.",
-            VerifyDocuments = "Menahan ijazah asli selama masa ikatan dinas.",
             HasRedFlags = true
         }
     };
@@ -262,16 +247,17 @@ public partial class CoreLoopDebugUI
         GUILayout.Label(job.Requirements, portalSmallStyle);
         GUILayout.Space(10);
 
-        // Company Contract Info
-        GUILayout.Label("Profil & Kontrak", subStyle);
+        // Company Contract Info (4-aspect structured verification)
+        GUILayout.Label("Verifikasi 4 Aspek Kontrak", subStyle);
         if (ver != null && ver.isVerified)
         {
-            string report =
-                $"• Kompensasi: {job.VerifyCompensation}\n" +
-                $"• Jam kerja: {job.VerifyHours}\n" +
-                $"• Lingkup: {job.VerifyScope}\n" +
-                $"• Dokumen: {job.VerifyDocuments}";
-            GUILayout.Box(report, job.HasRedFlags ? portalWarnBoxStyle : portalSafeBoxStyle);
+            var aspects = NarrativeContent.GetVerificationAspects(job.Company);
+            foreach (var aspect in aspects)
+            {
+                GUILayout.Box($"[{aspect.StatusTag}] {aspect.Label}: {aspect.Detail}",
+                    aspect.IsRisky ? portalWarnBoxStyle : portalSafeBoxStyle);
+                GUILayout.Space(3);
+            }
         }
         else
         {

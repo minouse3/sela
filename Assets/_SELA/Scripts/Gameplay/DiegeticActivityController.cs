@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using TMPro;
 using SELA.Core;
+using SELA.Narrative;
 using SELA.UI;
 
 namespace SELA.Gameplay
@@ -57,27 +58,33 @@ namespace SELA.Gameplay
 
         public void TriggerShower()
         {
+            int seen = GameLoopController.Instance != null && GameLoopController.Instance.State != null
+                ? GameLoopController.Instance.State.showerObservationsSeen : 0;
             TryRunDiegeticActivity(
                 new ActivityRequest(ActivityType.Shower),
-                "Mandi  ·  1 jam\nKepala terasa lebih segar.",
+                NarrativeContent.GetRecoveryObservation(ActivityType.Shower, seen),
                 playShowerMist: true,
                 lookOutWindow: false);
         }
 
         public void TriggerTidyDesk()
         {
+            int seen = GameLoopController.Instance != null && GameLoopController.Instance.State != null
+                ? GameLoopController.Instance.State.tidyObservationsSeen : 0;
             TryRunDiegeticActivity(
                 new ActivityRequest(ActivityType.TidyDesk),
-                "Merapikan meja  ·  1 jam\nKertas-kertas tersusun lagi.",
+                NarrativeContent.GetRecoveryObservation(ActivityType.TidyDesk, seen),
                 playShowerMist: false,
                 lookOutWindow: false);
         }
 
         public void TriggerSitWithoutScreen()
         {
+            int seen = GameLoopController.Instance != null && GameLoopController.Instance.State != null
+                ? GameLoopController.Instance.State.sitObservationsSeen : 0;
             TryRunDiegeticActivity(
                 new ActivityRequest(ActivityType.SitWithoutScreen),
-                "Duduk tanpa layar  ·  1 jam\nSebentar menatap keluar jendela.",
+                NarrativeContent.GetRecoveryObservation(ActivityType.SitWithoutScreen, seen),
                 playShowerMist: false,
                 lookOutWindow: true);
         }

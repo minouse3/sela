@@ -90,22 +90,23 @@ flowchart LR
 
 ## Fase 2: Integrasi Naskah Final & Dialog Retakan 1-3
 
-### Task 3: Penulisan Penuh Data Narasi di `NarrativeContent.cs`
+### Task 3: Penulisan Penuh Data Narasi di `NarrativeContent.cs` *(Selesai)*
 - **Tujuan**: Mengisi seluruh naskah final dari [NASKAH.md §4](NASKAH.md) sehingga setiap hari, pesan, obrolan, verifikasi perusahaan, dan epilog terasa hidup dan saling terkait.
 - **File Target**:
   - `Assets/_SELA/Scripts/Narrative/NarrativeContent.cs`
   - `Assets/_SELA/Scripts/Gameplay/Core/ActivitySystem.cs`
   - `Assets/_SELA/Scripts/Gameplay/DiegeticActivityController.cs`
 - **Rincian Pekerjaan**:
-  - [ ] Masukkan **7 pesan harian Ibu** (+ 3 sisipan konteks Hari 5-7) dan **7 pesan harian Dita** ke Ponsel.
-  - [ ] Ubah `StartDitaConversation(GameState state, bool alreadyTalkedToday)` agar memilih salah satu dari **5 skenario dialog dinamis Dita** sesuai kondisi Raka (awal minggu, mau interview, habis ditolak, ada tawaran / Akses Prima masuk, atau Hari 7).
-  - [ ] Masukkan **email konteks awal**, **deskripsi lowongan realistis**, **hasil verifikasi 4 aspek** (`Tugas`, `Kompensasi`, `Jam kerja`, `Dokumen` + label `Jelas` / `Perlu ditanyakan` / `Berisiko`), serta **template email hasil interview** untuk 3 perusahaan.
-  - [ ] Masukkan **teks kartu bukti `E0/E1/E2`**, **observasi aktivitas pemulihan** (`Mandi`, `Duduk di jendela`, `Rapikan meja`, `Istirahat`, `Kemas barang`), dan **4 naskah Epilog final + Refleksi**.
+  - [x] Masukkan **7 pesan harian Ibu** (+ 3 sisipan konteks Hari 5-7) dan **7 pesan harian Dita** ke Ponsel.
+  - [x] Ubah `StartDitaConversation(GameState state, bool alreadyTalkedToday)` agar memilih salah satu dari **5 skenario dialog dinamis Dita** sesuai kondisi Raka (awal minggu, mau interview, habis ditolak, ada tawaran / Akses Prima masuk, atau Hari 7).
+  - [x] Masukkan **email konteks awal**, **deskripsi lowongan realistis**, **hasil verifikasi 4 aspek** (`Tugas`, `Kompensasi`, `Jam kerja`, `Dokumen` + label `Jelas` / `Perlu ditanyakan` / `Berisiko`), serta **template email hasil interview** untuk 3 perusahaan.
+  - [x] Masukkan **teks kartu bukti `E0/E1/E2`**, **observasi aktivitas pemulihan** (`Mandi`, `Duduk di jendela`, `Rapikan meja`, `Istirahat`, `Kemas barang`), dan **4 naskah Epilog final + Refleksi**.
 - **Kriteria Selesai**: Tidak ada lagi teks placeholder atau pengulangan dialog Dita yang sama terus dari Hari 1 sampai Hari 7; seluruh teks di [NASKAH.md](NASKAH.md) tersedia melalui API terstruktur di `NarrativeContent.cs`.
 
-### Task 4: Dialog, Monolog, dan Petunjuk Lengkap di Scene Retakan 1, 2, dan 3
+### Task 4: Dialog, Monolog, dan Petunjuk Lengkap di Scene Retakan 1, 2, dan 3 *(Selesai)*
 - **Tujuan**: Membuat tiga scene Retakan (`Kos_RetakanSatu`, `Kos_RetakanDua`, `Kos_RetakanTiga`) punya konteks emosional, respons objek salah, dan petunjuk jelas tanpa harus menebak.
 - **File Target**:
+  - `Assets/_SELA/Scripts/Retakan/RiftSceneGuard.cs`
   - `Assets/_SELA/Scripts/Retakan/AdeganRetakan1Scene.cs`
   - `Assets/_SELA/Scripts/Retakan/AdeganRetakan2Scene.cs`
   - `Assets/_SELA/Scripts/Retakan/AdeganRetakan3Scene.cs`
@@ -114,12 +115,12 @@ flowchart LR
   - `Assets/_SELA/Scenes/Gameplay/Kos_RetakanDua.unity`
   - `Assets/_SELA/Scenes/Gameplay/Kos_RetakanTiga.unity`
 - **Rincian Pekerjaan**:
-  - [ ] Saat masuk masing-masing scene Retakan, tampilkan monolog pembuka kontekstual (2 variasi sesuai `GameState`, dari [NASKAH.md §4.7](NASKAH.md)) dan baris tujuan HUD khusus Retakan.
-  - [ ] Di **Retakan 2**, bedakan respons saat klik `Pintu DITERIMA` vs `Pintu TERLAMBAT`, hitung percobaan salah, dan tampilkan petunjuk otomatis setelah 3 percobaan salah (serta tombol `Tampilkan petunjuk` di Pause Menu).
-  - [ ] Di **Retakan 3**, pasang respons teks pada dua kursi tambahan (`SM_Kursi_Jendela (1)` & `(2)`) saat disentuh agar pemain paham kursi mana yang menjadi jangkar, dan tampilkan teks penenang saat duduk di kursi jendela.
-  - [ ] Di **Retakan 1**, tampilkan kalimat penenang singkat saat memegang `SM_Meja` sebelum layar memudar kembali ke `Kos_Main`.
-  - [ ] Terapkan **Pembatasan Interaksi Scene Retakan** ([NASKAH.md §3.5C](NASKAH.md)): nonaktifkan Laptop, Ponsel (`[P]` & ambil HP), Papan Bukti, Kalender, Shower, Rapikan Meja, Kasur/Tidur, Saklar/Kipas, Tas, dan Dita selama pemain berada di `Kos_RetakanSatu/Dua/Tiga` agar hanya objek jangkar Retakan & Pause yang aktif.
-  - [ ] Tambahkan transisi *fade* + judul Retakan saat masuk dari `Kos_Main` dan *fade-in* halus saat tiba di scene Retakan maupun saat kembali ke `Kos_Main`.
+  - [x] Saat masuk masing-masing scene Retakan, tampilkan monolog pembuka kontekstual (2 variasi sesuai `GameState`, dari [NASKAH.md §4.7](NASKAH.md)) dan baris tujuan HUD khusus Retakan.
+  - [x] Di **Retakan 2**, bedakan respons saat klik `Pintu DITERIMA` vs `Pintu TERLAMBAT`, hitung percobaan salah, dan tampilkan petunjuk otomatis setelah 3 percobaan salah (serta tombol `Tampilkan petunjuk` di Pause Menu).
+  - [x] Di **Retakan 3**, pasang respons teks pada dua kursi tambahan (`SM_Kursi_Jendela (1)` & `(2)`) saat disentuh agar pemain paham kursi mana yang menjadi jangkar, dan tampilkan teks penenang saat duduk di kursi jendela.
+  - [x] Di **Retakan 1**, tampilkan kalimat penenang singkat saat memegang `SM_Meja` sebelum layar memudar kembali ke `Kos_Main`.
+  - [x] Terapkan **Pembatasan Interaksi Scene Retakan** ([NASKAH.md §3.5C](NASKAH.md)): nonaktifkan Laptop, Ponsel (`[P]` & ambil HP), Papan Bukti, Kalender, Shower, Rapikan Meja, Kasur/Tidur, Saklar/Kipas, Tas, dan Dita selama pemain berada di `Kos_RetakanSatu/Dua/Tiga` agar hanya objek jangkar Retakan & Pause yang aktif.
+  - [x] Tambahkan transisi *fade* + judul Retakan saat masuk dari `Kos_Main` dan *fade-in* halus saat tiba di scene Retakan maupun saat kembali ke `Kos_Main`.
 - **Kriteria Selesai**: Ketiga Retakan punya pembuka, petunjuk, umpan balik salah/benar, pembatasan interaksi bersih, transisi *fade* mulus, dan dapat ditamatkan dengan audio dimatikan.
 
 ---

@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using TMPro;
 using SELA.Core;
+using SELA.Narrative;
 
 namespace SELA.UI
 {
@@ -64,6 +65,7 @@ namespace SELA.UI
         [SerializeField] AudioSource uiAudioSource;
         [SerializeField] AudioClip clickClip;
 
+        UnityEngine.UI.Button riftHintButton;
         bool wasBlockedBeforePause;
         CursorLockMode prevCursorLock;
         bool prevCursorVisible;
@@ -83,6 +85,7 @@ namespace SELA.UI
 
             BindButtons();
             CreateLogButton();
+            CreateRiftHintButton();
             BindSettings();
 
             if (rootOverlay != null) rootOverlay.SetActive(false);
@@ -157,6 +160,19 @@ namespace SELA.UI
             logButton.GetComponentInChildren<TMP_Text>(true).text = "Log";
             logButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
             logButton.onClick.AddListener(OpenLog);
+        }
+
+        void CreateRiftHintButton()
+        {
+            if (!riftHelpButton || !mainPausePanel) return;
+            riftHintButton = Instantiate(riftHelpButton, riftHelpButton.transform.parent, false);
+            riftHintButton.name = "RiftHintButton";
+            riftHintButton.transform.SetSiblingIndex(riftHelpButton.transform.GetSiblingIndex());
+            var label = riftHintButton.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = "Tampilkan Petunjuk";
+            riftHintButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            riftHintButton.onClick.AddListener(OnRiftHintClicked);
+            riftHintButton.gameObject.SetActive(false);
         }
 
         void OpenLog()
@@ -275,17 +291,20 @@ namespace SELA.UI
                     : "Kamar 07";
             }
 
+            bool inRift = state != null && state.phase == GamePhase.InRift;
+
             if (restartDayButton != null)
             {
                 bool hasCheckpoint = ctrl != null && ctrl.Engine != null && ctrl.Engine.Save.HasDayStartCheckpoint();
-                restartDayButton.interactable = hasCheckpoint;
+                restartDayButton.gameObject.SetActive(!inRift);
+                restartDayButton.interactable = hasCheckpoint && !inRift;
             }
 
+            if (riftHintButton != null)
+                riftHintButton.gameObject.SetActive(inRift);
+
             if (riftHelpButton != null)
-            {
-                bool inRift = state != null && state.phase == GamePhase.InRift;
                 riftHelpButton.gameObject.SetActive(inRift);
-            }
         }
 
         void SyncSettingsUI()
@@ -334,6 +353,28 @@ namespace SELA.UI
             if (ctrl != null && ctrl.Engine != null)
                 ctrl.Engine.LoadDayStartCheckpoint();
             Resume();
+        }
+
+        void OnRiftHintClicked()
+        {
+            PlayClick();
+            var ctrl = GameLoopController.Instance;
+            int riftIndex = ctrl != null && ctrl.State != null && ctrl.State.activeRiftIndex > 0
+                ? ctrl.State.activeRiftIndex
+                : (ctrl != null ? ctrl.ActiveSceneRiftIndex : 1);
+
+            Resume();
+
+            var r1 = FindFirstObjectByType<AdeganRetakan1Scene>();
+            if (r1 != null) { r1.ShowHint(); return; }
+            var r2 = FindFirstObjectByType<AdeganRetakan2Scene>();
+            if (r2 != null) { r2.ShowHint(); return; }
+            var r3 = FindFirstObjectByType<AdeganRetakan3Scene>();
+            if (r3 != null) { r3.ShowHint(); return; }
+
+            var ui = FindFirstObjectByType<CoreLoopDebugUI>();
+            if (ui != null)
+                ui.ShowNoticeThought(NarrativeContent.GetRiftHint(riftIndex));
         }
 
         void OnRiftHelpClicked()

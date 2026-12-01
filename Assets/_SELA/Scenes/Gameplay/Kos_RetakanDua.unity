@@ -46339,7 +46339,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fed455e3a4103f4381efb3335ed7eab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  prompt: Pintu Diterima
+  prompt: Buka Pintu DITERIMA
   singleUse: 0
   canInteract: 1
   onInteract:
@@ -46347,11 +46347,11 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1958360930}
         m_TargetAssemblyTypeName: AdeganRetakan2Scene, Assembly-CSharp
-        m_MethodName: PilihPintuSalah
+        m_MethodName: PilihPintuDiterima
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -48123,7 +48123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fed455e3a4103f4381efb3335ed7eab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  prompt: Pintu Terlambat
+  prompt: Buka Pintu TERLAMBAT
   singleUse: 0
   canInteract: 1
   onInteract:
@@ -48131,11 +48131,11 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1958360930}
         m_TargetAssemblyTypeName: AdeganRetakan2Scene, Assembly-CSharp
-        m_MethodName: PilihPintuSalah
+        m_MethodName: PilihPintuTerlambat
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 

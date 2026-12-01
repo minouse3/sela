@@ -453,5 +453,104 @@ namespace SELA.Core.Tests
             Assert.IsFalse(ditaCheck.IsAvailable);
             StringAssert.Contains("istirahat", ditaCheck.Reason);
         }
+
+        [Test]
+        public void NarrativeContent_ProvidesDailyPhoneMessages_AndContextualDay5Insert()
+        {
+            engine.State.day = 1;
+            Assert.AreEqual(1, NarrativeContent.GetMotherMessages(engine.State).Count);
+            Assert.AreEqual(1, NarrativeContent.GetDitaMessages(engine.State).Count);
+
+            engine.State.day = 5;
+            var motherNoOffer = NarrativeContent.GetMotherMessages(engine.State);
+            Assert.AreEqual(5, motherNoOffer.Count);
+            StringAssert.Contains("terminal", motherNoOffer[4].Text);
+            Assert.AreEqual(5, NarrativeContent.GetDitaMessages(engine.State).Count);
+
+            engine.State.applicationA.status = ApplicationStatus.Offered;
+            var motherWithOffer = NarrativeContent.GetMotherMessages(engine.State);
+            Assert.AreEqual(5, motherWithOffer.Count);
+            StringAssert.Contains("lega", motherWithOffer[4].Text);
+
+            engine.State.day = 7;
+            Assert.AreEqual(7, NarrativeContent.GetMotherMessages(engine.State).Count);
+            Assert.AreEqual(7, NarrativeContent.GetDitaMessages(engine.State).Count);
+        }
+
+        [Test]
+        public void NarrativeContent_ProvidesDynamicDitaScenarios_WorkEmails_AndFourEpilogues()
+        {
+            // Day 1-2 default Dita scenario
+            engine.State.day = 1;
+            var d1 = NarrativeContent.StartDitaConversation(engine.State);
+            Assert.IsFalse(d1.IsComplete);
+            d1.Advance();
+            d1.Advance(0);
+            Assert.IsFalse(d1.IsComplete);
+            d1.Advance();
+            Assert.IsTrue(d1.IsComplete);
+
+            // Day 4+ offer comparison / Akses Prima scenario
+            engine.State.day = 4;
+            var dRisky = NarrativeContent.StartDitaConversation(engine.State);
+            StringAssert.Contains("tawaran", dRisky.Current.Text);
+            dRisky.Advance();
+            StringAssert.Contains("Akses Prima", dRisky.Current.ChoiceAt(0).Text);
+
+            // Day 7 final evening scenario
+            engine.State.day = 7;
+            var dFinal = NarrativeContent.StartDitaConversation(engine.State);
+            StringAssert.Contains("sewa kamarmu", dFinal.Current.Text);
+
+            // Work emails reflect scheduled/offered + Day 4 Akses Prima warning
+            engine.State.day = 4;
+            engine.State.applicationA.status = ApplicationStatus.Offered;
+            var emails = NarrativeContent.GetWorkEmails(engine.State);
+            Assert.IsTrue(emails.Count >= 2);
+            bool foundWarning = false;
+            foreach (var e in emails)
+                if (e.IsWarning && e.Sender.Contains("Akses Prima")) foundWarning = true;
+            Assert.IsTrue(foundWarning);
+
+            // 4-aspect verification for all 3 companies
+            Assert.AreEqual(4, NarrativeContent.GetVerificationAspects(CompanyId.StudioLajur).Length);
+            Assert.AreEqual(4, NarrativeContent.GetVerificationAspects(CompanyId.KoperasiPijar).Length);
+            var riskyAspects = NarrativeContent.GetVerificationAspects(CompanyId.AksesPrima);
+            Assert.AreEqual(4, riskyAspects.Length);
+            Assert.IsTrue(riskyAspects[3].IsRisky);
+
+            // All 4 epilogue routes have distinct non-empty titles & bodies
+            var routes = new (EndingType ending, OfferChoice choice, string titleMustContain)[]
+            {
+                (EndingType.MulaiDenganBatas, OfferChoice.StudioLajur, "Studio Lajur"),
+                (EndingType.MulaiDenganBatas, OfferChoice.KoperasiPijar, "Koperasi Pijar"),
+                (EndingType.KontrakYangMengunci, OfferChoice.AksesPrima, "Akses Prima"),
+                (EndingType.PulangBukanSelesai, default(OfferChoice), "Pulang")
+            };
+            foreach (var r in routes)
+            {
+                engine.State.ending = r.ending;
+                engine.State.offerChoice = r.choice;
+                string title = NarrativeContent.GetEpilogueTitle(engine.State);
+                string body = NarrativeContent.GetEpilogueBody(engine.State);
+                StringAssert.Contains(r.titleMustContain, title);
+                Assert.IsFalse(string.IsNullOrWhiteSpace(body));
+            }
+        }
+
+        [Test]
+        public void NarrativeContent_ProvidesRiftMonologuesHintsAndAnchorCaptions()
+        {
+            for (int r = 1; r <= 3; r++)
+            {
+                Assert.IsFalse(string.IsNullOrWhiteSpace(NarrativeContent.GetRiftTitle(r)));
+                Assert.IsFalse(string.IsNullOrWhiteSpace(NarrativeContent.GetRiftOpening(r, engine.State)));
+                Assert.IsFalse(string.IsNullOrWhiteSpace(NarrativeContent.GetRiftHint(r)));
+                Assert.IsFalse(string.IsNullOrWhiteSpace(NarrativeContent.GetRiftAnchorCaption(r)));
+            }
+            StringAssert.Contains("Diterima", NarrativeContent.GetRiftWrongTargetLine(2, 0));
+            StringAssert.Contains("Terlambat", NarrativeContent.GetRiftWrongTargetLine(2, 1));
+            StringAssert.Contains("Kursi", NarrativeContent.GetRiftWrongTargetLine(3, 0));
+        }
     }
 }
