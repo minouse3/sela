@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Chip---StatDelta-PressureDown.uss" />
+    <ui:VisualElement class="sela-chip-statdelta-pressuredown">
+        <ui:Label name="text-0" text="-2 TEKANAN" class="unity-label sela-chip-statdelta-pressuredown__e" />
+    </ui:VisualElement>
+</ui:UXML>

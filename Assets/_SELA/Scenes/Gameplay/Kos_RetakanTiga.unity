@@ -20289,8 +20289,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 827420491}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 1.74, y: 0, z: -2.703}
+  m_LocalRotation: {x: -0, y: 0.92387956, z: -0, w: 0.38268346}
+  m_LocalPosition: {x: 3.15, y: 0, z: -1.65}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -45247,6 +45247,111 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &1662714548
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1662714551}
+  - component: {fileID: 1662714550}
+  - component: {fileID: 1662714549}
+  m_Layer: 0
+  m_Name: SELA_Gameplay_FigmaUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1662714549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662714548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2470f60f5c2a2f42924f356b7d54146, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SELA.UI.Toolkit.SelaGameplayToolkitController
+  mainMixer: {fileID: 24100000, guid: f529c37715d5de348bc819a3624fc965, type: 2}
+  uiAudioSource: {fileID: 0}
+  clickClip: {fileID: 0}
+  globalStyleSheet: {fileID: 7433441132597879392, guid: 52b2890f2eeea20429f155083c57445c, type: 3}
+  hudFreeRoamUxml: {fileID: 9197481963319205126, guid: 96c8eccfa529b534b9752bee8f9c7c0b, type: 3}
+  hudRiftUxml: {fileID: 9197481963319205126, guid: f7fad9aff7f695f41ad42bf5adac3d69, type: 3}
+  pauseUxml: {fileID: 9197481963319205126, guid: 21c8f5a483a7e3f4d90a5545a7562a74, type: 3}
+  pauseLogUxml: {fileID: 9197481963319205126, guid: 609c4a5578287eb45bc58162475e08c9, type: 3}
+  logEntryItemUxml: {fileID: 9197481963319205126, guid: 05dc808882dc71b439108b2a734e72be, type: 3}
+  saveManualUxml: {fileID: 9197481963319205126, guid: e40e295af3e79274da490dad2649ee66, type: 3}
+  loadManualUxml: {fileID: 9197481963319205126, guid: 49f301ec41a1dab49a28b265549f6702, type: 3}
+  confirmSlotUxml: {fileID: 9197481963319205126, guid: 07cfb5e43dcb0324b90e8d0db3498085, type: 3}
+  settingsUxml: {fileID: 9197481963319205126, guid: 3b1cc7118c65766478a319fcc865b496, type: 3}
+  creditsUxml: {fileID: 9197481963319205126, guid: 14a4b5b18a140ad4c934186aa9224e51, type: 3}
+  sleepUxml: {fileID: 9197481963319205126, guid: 310d23bf363a60d45a44d11be3d68b8c, type: 3}
+  sleepTransitionUxml: {fileID: 9197481963319205126, guid: 2bc66a118bc9b5449b870cbf9c6c3753, type: 3}
+  confirmActivityUxml: {fileID: 9197481963319205126, guid: bf8f9d52d09fabe439e04bd096207bbc, type: 3}
+  jedaUxml: {fileID: 9197481963319205126, guid: af1df11532c33654391b5cc3fe7e3003, type: 3}
+  dialogDitaUxml: {fileID: 9197481963319205126, guid: 2b5ba57bf73ed684bb0df806a0b46c30, type: 3}
+  dialogueChoiceItemUxml: {fileID: 9197481963319205126, guid: 82e38a82bf82a8045ba0445dd6235b62, type: 3}
+  boardUxml: {fileID: 9197481963319205126, guid: 690d016ed17319a4a9cd45c4c0b29fa8, type: 3}
+  calendarUxml: {fileID: 9197481963319205126, guid: d03e9a90b5ba87344af1d9f3644ed89d, type: 3}
+  notesUxml: {fileID: 9197481963319205126, guid: 5ca756e89a025354588c4687bd1edfc8, type: 3}
+  offerFolderUxml: {fileID: 9197481963319205126, guid: c4f21ec9b8745bd43b7ebaf04038c02e, type: 3}
+  phoneHomeUxml: {fileID: 9197481963319205126, guid: ca96df53be7276842ad86367b3c88736, type: 3}
+  phoneInboxUxml: {fileID: 9197481963319205126, guid: 272ed4d506c147a4f8fdd8700d21ffae, type: 3}
+  phoneChatUxml: {fileID: 9197481963319205126, guid: a7f07308f9db1794e8beb722b9d86ea2, type: 3}
+  laptopHomeUxml: {fileID: 9197481963319205126, guid: 3e557b6daacb14d4eb5f94f892fb2cfd, type: 3}
+  laptopJobsUxml: {fileID: 9197481963319205126, guid: 0d197f6e021d67044b5355069b44558a, type: 3}
+  laptopCvUxml: {fileID: 9197481963319205126, guid: 8b41917544d127c47940545c2996fb65, type: 3}
+  laptopEmailUxml: {fileID: 9197481963319205126, guid: 4c13e07a459665d45aa9f62ad0046699, type: 3}
+  workEmailItemUxml: {fileID: 9197481963319205126, guid: 313abbd86ca4ccf4b85b3ce1e66f17cb, type: 3}
+  laptopInterviewUxml: {fileID: 9197481963319205126, guid: 9e7b689a4a6df5747880cb789a2180a6, type: 3}
+  decisionUxml: {fileID: 9197481963319205126, guid: b830a164565e1984f8f779f17935cbdf, type: 3}
+  riskModalUxml: {fileID: 9197481963319205126, guid: 410c47a00a7143e4b83816eff4ef6f50, type: 3}
+  epilogueUxml: {fileID: 9197481963319205126, guid: 65bd80c298699b347b23bb43d1bb2996, type: 3}
+  reflectionUxml: {fileID: 9197481963319205126, guid: 763bd9280e4e0ab47b18e6f313e729e8, type: 3}
+--- !u!114 &1662714550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662714548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 14e1b02fa43b63d4385d01923fc947aa, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 0}
+  m_SortingOrder: 100
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &1662714551
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662714548}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1669979875
 GameObject:
   m_ObjectHideFlags: 0
@@ -56452,3 +56557,4 @@ SceneRoots:
   - {fileID: 1917421122}
   - {fileID: 520250302}
   - {fileID: 196233309}
+  - {fileID: 1662714551}

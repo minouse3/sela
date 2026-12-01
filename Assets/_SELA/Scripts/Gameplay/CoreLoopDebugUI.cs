@@ -29,9 +29,10 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     DitaConversationShot ditaShot;
     NPCRoutine ditaRoutine;
     bool ditaPanelActive;
+    bool ditaIsQuickChat;
     ActivityPreview ditaPreview;
     enum LaptopPage { Home, Applications, CvBuilder, WorkMessages, Notes }
-    enum PhonePage { Home, Inbox, Mother, Dita }
+    enum PhonePage { Home, Inbox, Mother, Dita, Arman, Landlord }
     PhonePage phonePage;
     LaptopPage laptopPage;
     CompanyId interviewCompany;
@@ -166,14 +167,8 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         else if (state.phase == GamePhase.FreeRoam && laptop == null && !IsDedicatedStation &&
                  !kb.escapeKey.wasPressedThisFrame)
         {
-            bool tabPressed = kb.tabKey.wasPressedThisFrame;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            bool f1Pressed = kb.f1Key.wasPressedThisFrame;
-#else
-            bool f1Pressed = false;
-#endif
-            if ((tabPressed || f1Pressed) && !PlayerInteractor.Blocked)
-                OpenStation(tabPressed ? "Notes" : "Overview");
+            if (kb.tabKey.wasPressedThisFrame && !PlayerInteractor.Blocked)
+                OpenStation("Notes");
         }
     }
 
@@ -227,7 +222,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
 
     internal bool OpenPhone(PlayerCarry owner)
     {
-        if (!CanOpenStation() || !owner || !owner.HasPhoneInHand) return false;
+        if (owner == null || !owner.HasPhoneInHand || !CanOpenStation()) return false;
         ResetPage();
         phoneOwner = owner;
         panelOpen = true;
@@ -252,7 +247,19 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         var engine = GameLoopController.Instance.Engine;
         ditaPreview = engine.GetPreview(DitaRequest);
         if (ditaPreview.Availability.IsAvailable)
-            StartDialogue(NarrativeContent.StartDitaConversation(engine.State), () => FinishDita(engine));
+        {
+            ditaIsQuickChat = false;
+            StartDialogue(DitaExtendedDialogue.StartConversation(engine.State), () => FinishDita(engine));
+        }
+        else if (engine.State.ditaCalledToday && engine.State.currentHour < GameState.DitaCutoffHour)
+        {
+            ditaIsQuickChat = true;
+            StartDialogue(DitaExtendedDialogue.StartQuickChat(engine.State), () => ClosePanel());
+        }
+        else
+        {
+            ditaIsQuickChat = false;
+        }
         panelOpen = true;
         SyncCursorAndBlock();
     }
@@ -281,11 +288,19 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         scrollPos = Vector2.zero;
         ResetPanelNavigation();
 
-        if (page != PhonePage.Mother && page != PhonePage.Dita) return;
+        PhoneContact? contact = page switch
+        {
+            PhonePage.Mother => PhoneContact.Mother,
+            PhonePage.Dita => PhoneContact.Dita,
+            PhonePage.Arman => PhoneContact.Arman,
+            PhonePage.Landlord => PhoneContact.Landlord,
+            _ => null
+        };
+        if (!contact.HasValue) return;
+
         var engine = GameLoopController.Instance.Engine;
         bool hadReadOpening = engine.State.readOpeningMotherMessage;
-        var contact = page == PhonePage.Mother ? PhoneContact.Mother : PhoneContact.Dita;
-        engine.MarkPhoneThreadRead(contact);
+        engine.MarkPhoneThreadRead(contact.Value);
         if (!hadReadOpening && engine.State.readOpeningMotherMessage && engine.State.day == 1 &&
             !engine.State.inspectedEvidenceBoard)
             ShowThought(new DialogueLine("Raka", "Ibu sudah beli tiket pulang. Sebelum buka lowongan, cek dulu kartu proyek di papan."));
@@ -358,6 +373,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         ResetPanelNavigation();
         activeSection = "Overview";
         phoneOwner = null;
+        ditaIsQuickChat = false;
         laptopPage = LaptopPage.Home;
         phonePage = PhonePage.Home;
         pendingRequest = null;
@@ -369,6 +385,12 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     {
         if (string.IsNullOrWhiteSpace(text)) return;
         ShowThought(new DialogueLine("Raka", text));
+    }
+
+    public void ShowAmbientCaption(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return;
+        ShowThought(new DialogueLine("", text));
     }
 
     public void RequestConfirmation(ActivityRequest req)
@@ -384,6 +406,8 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     {
         pendingRequest = null;
         scrollPos = Vector2.zero;
+        if (!IsDedicatedStation && activeSection == "Overview")
+            ClosePanel();
     }
 
     void StartDialogue(DialogueSession session, Action onComplete)
@@ -477,10 +501,27 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         var state = GameLoopController.Instance != null ? GameLoopController.Instance.State : null;
         if (state == null) return;
 
+        if (request.Type == ActivityType.AttendInterview)
+        {
+            var app = state.GetApplication(request.Company);
+            string who = request.Company == CompanyId.StudioLajur ? "Nara" : "Bagas";
+            if (app != null && app.status == ApplicationStatus.Offered)
+                ShowThought(new DialogueLine("Raka", $"{who} mengangguk cukup lega di akhir panggilan tadi. Katanya surat penawaran langsung masuk ke Email Kerja."));
+            else if (app != null && app.HasUncorrectedExaggeration)
+                ShowThought(new DialogueLine("Raka", $"{who} sempat menanyakan klaim di CV yang tidak cocok dengan buktiku. Hasilnya sudah masuk di Email Kerja."));
+            else
+                ShowThought(new DialogueLine("Raka", $"Panggilan dengan {who} baru saja selesai. Rasanya mereka butuh contoh kerja yang lebih konkret — coba cek Email Kerja."));
+            return;
+        }
+
         if (request.Type == ActivityType.ImproveUiExample && state.hasE1)
             ShowThought(new DialogueLine("Raka", "Contoh sebelum dan sesudah formulirnya sudah rapi. Tinggal lampirkan di CV Builder."));
         else if (request.Type == ActivityType.CompleteTestNotes && state.hasE2)
             ShowThought(new DialogueLine("Raka", "Catatan uji manualnya sudah masuk semua. Paling tidak sekarang ada yang bisa kutunjukkan ke Koperasi Pijar."));
+        else if (state.phase == GamePhase.FreeRoam && state.pressure >= 4)
+            ShowThought(new DialogueLine("Raka", "Kepalaku mulai terasa penuh. Sebaiknya mandi sebentar, duduk di jendela, atau ketuk kamar Dita dulu sebelum lanjut."));
+        else if (state.phase == GamePhase.FreeRoam && state.energy <= 1)
+            ShowThought(new DialogueLine("Raka", "Tenagaku tinggal sedikit. Kalau dipaksa kerja terus, pikiran bisa makin sesak."));
     }
 
     void ShowThought(DialogueLine line)
@@ -617,6 +658,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
 
     void OnGUI()
     {
+        if (GameSettings.UseFigmaToolkitUI) return;
         var pause = PauseMenuController.Instance;
         bool showLog = pause != null && pause.IsLogOpen;
         if (!showLog && (!panelOpen && !CanShowThought || PauseMenuController.IsPaused)) return;

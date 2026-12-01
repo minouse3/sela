@@ -65,9 +65,35 @@ namespace SELA.UI
             for (int i = 0; i < images.Length; i++)
             {
                 var img = images[i];
-                if (img == null || img.color.a < 0.85f) continue;
-                if (img.color.r > 0.8f && img.color.g > 0.75f && img.color.b > 0.65f)
-                    SelaUiTheme.ApplyPaperGrainIfPlain(img);
+                if (img == null) continue;
+
+                if (img.name == "DogEar")
+                {
+                    img.sprite = SelaUiTheme.GetFigmaSprite("craft_dogear");
+                    img.type = Image.Type.Simple;
+                    img.preserveAspect = true;
+                    img.color = Color.white;
+                    continue;
+                }
+
+                if (img.name == "DayTimeCard" || img.name == "StatCard")
+                {
+                    SelaUiTheme.ApplyFigmaSliced(img, "card_paper_9s", Color.white);
+                    SelaUiTheme.AddPaperShadow(img.gameObject, 3f, -4f, 0.24f);
+                    if (img.transform.Find("Craft_MaskingTape") == null)
+                    {
+                        float rot = img.name == "DayTimeCard" ? -3f : 2.5f;
+                        SelaUiTheme.AddMaskingTape(img.transform, new Vector2(0.5f, 1f), new Vector2(0f, 3f), 64f, 18f, rot);
+                    }
+                    continue;
+                }
+
+                if (img.name == "PromptPill")
+                {
+                    SelaUiTheme.ApplyFigmaSliced(img, "card_white_9s", SelaUiTheme.Charcoal);
+                    var pTxt = img.GetComponentInChildren<TMP_Text>(true);
+                    if (pTxt != null) pTxt.color = SelaUiTheme.CardPaper;
+                }
             }
         }
 
@@ -75,20 +101,21 @@ namespace SELA.UI
         {
             if (hudRoot == null) return;
 
-            var cardImg = SelaUiTheme.CreatePanel("ObjectiveCard", hudRoot.transform, new Color32(248, 241, 227, 252), withGrain: true);
+            // Figma v2: Warm Amber Sticky Note pinned with MaskingTape at bottom-left
+            var cardImg = SelaUiTheme.CreatePanel("ObjectiveCard", hudRoot.transform, SelaUiTheme.AmberSoft, withGrain: true);
             var cardRt = cardImg.rectTransform;
             cardRt.anchorMin = new Vector2(0f, 0f);
             cardRt.anchorMax = new Vector2(0f, 0f);
             cardRt.pivot = new Vector2(0f, 0f);
-            cardRt.anchoredPosition = new Vector2(22f, 22f);
-            cardRt.sizeDelta = new Vector2(380f, 0f);
+            cardRt.anchoredPosition = new Vector2(24f, 24f);
+            cardRt.sizeDelta = new Vector2(360f, 0f);
 
-            var outline = cardImg.gameObject.AddComponent<Outline>();
-            outline.effectColor = new Color(0.18f, 0.23f, 0.20f, 0.28f);
-            outline.effectDistance = new Vector2(1.5f, -1.5f);
+            SelaUiTheme.AddBorder(cardImg.gameObject, SelaUiTheme.Ochre, 1.5f);
+            SelaUiTheme.AddPaperShadow(cardImg.gameObject, 4f, -5f, 0.26f);
+            SelaUiTheme.AddMaskingTape(cardImg.transform, new Vector2(0.5f, 1f), new Vector2(0f, 2f), 64f, 15f, -2.5f);
 
             var vlg = cardImg.gameObject.AddComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(16, 14, 10, 10);
+            vlg.padding = new RectOffset(16, 14, 14, 12);
             vlg.spacing = 4f;
             vlg.childControlWidth = true;
             vlg.childControlHeight = true;
@@ -99,18 +126,7 @@ namespace SELA.UI
             fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            // Subtle terracotta left accent bar (ignored by layout)
-            var bar = SelaUiTheme.CreatePanel("AccentBar", cardImg.transform, SelaUiTheme.Terracotta, withGrain: false);
-            var barLe = bar.gameObject.AddComponent<LayoutElement>();
-            barLe.ignoreLayout = true;
-            var barRt = bar.rectTransform;
-            barRt.anchorMin = new Vector2(0f, 0f);
-            barRt.anchorMax = new Vector2(0f, 1f);
-            barRt.pivot = new Vector2(0f, 0.5f);
-            barRt.anchoredPosition = Vector2.zero;
-            barRt.sizeDelta = new Vector2(5f, 0f);
-
-            // Top row: TUJUAN + optional notification badge
+            // Top row: TUJUAN · [Tab] + optional notification badge
             var topRow = SelaUiTheme.CreateUIObject("HeaderRow", cardImg.transform);
             var hlg = topRow.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 8f;
@@ -119,25 +135,31 @@ namespace SELA.UI
             hlg.childForceExpandWidth = false;
             hlg.childForceExpandHeight = false;
 
-            var title = SelaUiTheme.CreateText("ObjectiveHeader", topRow.transform, "TUJUAN  ·  [Tab] Catatan", 12f, new Color32(148, 72, 50, 255), FontStyles.Bold);
+            var title = SelaUiTheme.CreateText("ObjectiveHeader", topRow.transform, "TUJUAN  ·  [Tab]", 11.5f, SelaUiTheme.Terracotta, FontStyles.Bold);
             var titleLe = title.gameObject.AddComponent<LayoutElement>();
             titleLe.flexibleWidth = 1f;
 
-            var badgeImg = SelaUiTheme.CreatePanel("NotifBadge", topRow.transform, new Color32(244, 214, 203, 255), withGrain: false);
+            var badgeImg = SelaUiTheme.CreatePanel("NotifBadge", topRow.transform, SelaUiTheme.WarningSoft, withGrain: false);
             badgeRoot = badgeImg.gameObject;
+            SelaUiTheme.AddBorder(badgeRoot, SelaUiTheme.WarningBrick, 1f);
             var badgeHlg = badgeRoot.AddComponent<HorizontalLayoutGroup>();
             badgeHlg.padding = new RectOffset(8, 8, 2, 2);
             badgeHlg.childControlWidth = true;
             badgeHlg.childControlHeight = true;
 
-            badgeText = SelaUiTheme.CreateText("BadgeText", badgeRoot.transform, "Pesan Baru [P]", 11f, new Color32(150, 48, 30, 255), FontStyles.Bold, TextAlignmentOptions.Center);
+            badgeText = SelaUiTheme.CreateText("BadgeText", badgeRoot.transform, "Pesan Baru [P]", 11f, SelaUiTheme.WarningBrick, FontStyles.Bold, TextAlignmentOptions.Center);
             badgeRoot.SetActive(false);
 
-            objectiveText = SelaUiTheme.CreateText("ObjectiveBody", cardImg.transform, "Cek pesan Ibu di Ponsel [P]", 14f, new Color32(34, 44, 40, 255), FontStyles.Bold);
+            objectiveText = SelaUiTheme.CreateText("ObjectiveBody", cardImg.transform, "Cek pesan Ibu di Ponsel [P]", 14.5f, SelaUiTheme.InkDark, FontStyles.Bold);
         }
 
         void Update()
         {
+            if (GameSettings.UseFigmaToolkitUI)
+            {
+                if (hudRoot != null && hudRoot.activeSelf) hudRoot.SetActive(false);
+                return;
+            }
             if (!subscribed)
                 TrySubscribe();
 
@@ -226,7 +248,7 @@ namespace SELA.UI
             if (state == null) return;
 
             if (dayTimeText != null)
-                dayTimeText.text = $"Hari {state.day} | {state.session}\n{state.FormattedTime}";
+                dayTimeText.text = $"HARI {state.day} · {state.session.ToString().ToUpperInvariant()}\n{state.FormattedTime}";
 
             if (energySlots != null)
             {

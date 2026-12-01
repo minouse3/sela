@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---StatusBadge-Safe.uss" />
+    <ui:VisualElement class="sela-statusbadge-safe">
+        <ui:Label name="text-0" text="Tawaran Masuk" class="unity-label sela-statusbadge-safe__e" />
+    </ui:VisualElement>
+</ui:UXML>

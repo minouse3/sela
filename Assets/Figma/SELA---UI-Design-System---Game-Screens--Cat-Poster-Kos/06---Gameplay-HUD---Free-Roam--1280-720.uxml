@@ -1,0 +1,49 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="06---Gameplay-HUD---Free-Roam--1280-720.uss" />
+    <Template name="SELA---StatMeter---Tenaga" src="SELA---StatMeter---Tenaga.uxml" />
+    <Template name="SELA---StatMeter---Tekanan" src="SELA---StatMeter---Tekanan.uxml" />
+    <Template name="SELA---StatusBadge-Unread" src="SELA---StatusBadge-Unread.uxml" />
+    <Template name="SELA---KeyCap" src="SELA---KeyCap.uxml" />
+    <ui:VisualElement class="_06-gameplay-hud-free-roam-1280-720" style="overflow: hidden;">
+        <ui:VisualElement class="clockslip-vars" style="display: flex; padding: 12px 22px 12px 18px; align-items: center; border-radius: 3px; border-width: 1.75px; flex-direction: row; position: absolute; left: 24px; top: 22px;">
+            <ui:VisualElement class="sela-icon-sun" style="flex-shrink: 0; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-6ed4542e3739da7c48f39ccc36811d38-454.svg?fileID=7388822144124034973&amp;guid=5d2bc74c7a2ab03458547edf3a6aea6f&amp;type=3#img-6ed4542e3739da7c48f39ccc36811d38-454&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            <ui:VisualElement style="display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; overflow: hidden;">
+                <ui:Label text="HARI 1 · PAGI" class="unity-label hari-1-pagi-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+                <ui:Label text="08:00" class="unity-label _08-00-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: nowrap;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="sela-craft-maskingtape" style="width: 75.05px; height: 25.843px; position: absolute; left: 53.099px; top: -12.75px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-f5c1611451fc16c76b12466e2c5ca84b-547.svg?fileID=7388822144124034973&amp;guid=08281e373f562974d8dd125e6a6db756&amp;type=3#img-f5c1611451fc16c76b12466e2c5ca84b-547&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+        <ui:VisualElement class="statslip-vars" style="display: flex; padding: 12px 18px; flex-direction: column; align-items: flex-start; border-radius: 3px; border-width: 1.75px; position: absolute; left: 1000px; top: 22px;">
+            <ui:Instance template="SELA---StatMeter---Tenaga" style="flex-shrink: 0;">
+                <AttributeOverrides element-name="text-0" text="TENAGA" />
+                <AttributeOverrides element-name="text-1" text="3/4" />
+            </ui:Instance>
+            <ui:Instance template="SELA---StatMeter---Tekanan" class="sela-statmeter-tekanan__i" style="flex-shrink: 0;">
+                <AttributeOverrides element-name="text-0" text="TEKANAN" />
+                <AttributeOverrides element-name="text-1" text="1/6" />
+            </ui:Instance>
+            <ui:VisualElement class="sela-craft-maskingtape" style="width: 74.889px; height: 25.207px; position: absolute; left: 158.75px; top: -15.978px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-879bac918dad20ca06d85b1e62b1d6e9-552.svg?fileID=7388822144124034973&amp;guid=e43334b4e771dd54188c038b0d69d04d&amp;type=3#img-879bac918dad20ca06d85b1e62b1d6e9-552&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+        <ui:VisualElement class="ellipse-vars" style="width: 9px; height: 9px; border-radius: 9px; border-width: 2px; position: absolute; left: 635px; top: 355px;" />
+        <ui:VisualElement class="stickyobjective-vars" style="display: flex; width: 340px; padding: 14px 16px 14px 18px; flex-direction: column; align-items: flex-start; border-radius: 2px; border-width: 1.5px; position: absolute; left: 24px; top: 602px;">
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="TUJUAN · [Tab]" class="unity-label tujuan-tab-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: normal;" />
+                <ui:Instance template="SELA---StatusBadge-Unread" style="flex-shrink: 0;">
+                    <AttributeOverrides element-name="text-0" text="Pesan [P]" />
+                </ui:Instance>
+            </ui:VisualElement>
+            <ui:Label text="Cek pesan Ibu di Ponsel." class="unity-label cek-pesan-ibu-di-ponsel-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: nowrap;" />
+            <ui:VisualElement class="sela-craft-maskingtape" style="width: 74.723px; height: 24.569px; position: absolute; left: 122.732px; top: -12.5px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-30fa85d8d929f2bdfa01d9447dd69a10-546.svg?fileID=7388822144124034973&amp;guid=3237a238c76c7df4eb5bc2318516cfc9&amp;type=3#img-30fa85d8d929f2bdfa01d9447dd69a10-546&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+        <ui:VisualElement class="thoughtbar-vars" style="display: flex; padding: 9px 20px; align-items: flex-start; border-radius: 4px; flex-direction: row; position: absolute; left: 461px; top: 548px;">
+            <ui:Label text="Raka: “HP bunyi di meja, sepertinya dari Ibu.”" class="unity-label raka-hp-bunyi-di-meja-sepertinya-dari-ibu-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; white-space: nowrap;" />
+        </ui:VisualElement>
+        <ui:VisualElement class="interactprompt-vars" style="display: flex; padding: 8px 18px 8px 12px; align-items: center; border-radius: 4px; border-width: 1.75px; flex-direction: row; position: absolute; left: 561px; top: 636px;">
+            <ui:Instance template="SELA---KeyCap" style="flex-shrink: 0;">
+                <AttributeOverrides element-name="text-0" text="E" />
+            </ui:Instance>
+            <ui:Label text="Papan Bukti" class="unity-label papan-bukti-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: nowrap;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

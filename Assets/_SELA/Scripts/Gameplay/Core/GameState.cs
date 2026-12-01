@@ -95,6 +95,27 @@ namespace SELA.Core
     }
 
     [Serializable]
+    public struct PhoneChatReplyRecord
+    {
+        public PhoneContact contact;
+        public int day;
+        public string replyKey;
+        public string rakaText;
+        public string contactReply;
+        public string sentTime;
+
+        public PhoneChatReplyRecord(PhoneContact contact, int day, string replyKey, string rakaText, string contactReply, string sentTime)
+        {
+            this.contact = contact;
+            this.day = day;
+            this.replyKey = replyKey;
+            this.rakaText = rakaText;
+            this.contactReply = contactReply;
+            this.sentTime = sentTime;
+        }
+    }
+
+    [Serializable]
     public class GameState
     {
         public const int CurrentSaveVersion = 2;
@@ -118,6 +139,18 @@ namespace SELA.Core
         public const int EvidenceStepsRequired = 2;
 
         public int saveVersion = CurrentSaveVersion;
+        public long savedUtcTicks;
+
+        public string EvidenceSummary
+        {
+            get
+            {
+                string s = "E0";
+                if (hasE1) s += ", E1";
+                if (hasE2) s += ", E2";
+                return s;
+            }
+        }
         public int day = 1;
         public int currentHour = StartHour;
         public SessionType session = SessionType.Pagi; // Environment time-of-day synced from currentHour
@@ -168,6 +201,7 @@ namespace SELA.Core
         // Track desk visual state & read messages.
         public bool isDeskTidy;
         public List<string> readMessageIds = new List<string>();
+        public List<PhoneChatReplyRecord> phoneChatReplies = new List<PhoneChatReplyRecord>();
         public List<DialogueLogEntry> dialogueLog = new List<DialogueLogEntry>();
         public int sitObservationsSeen;
         public int tidyObservationsSeen;
@@ -181,8 +215,32 @@ namespace SELA.Core
 
         static string PhoneMessageId(PhoneContact contact, int messageDay)
         {
-            string sender = contact == PhoneContact.Mother ? "ibu" : "dita";
+            string sender = contact switch
+            {
+                PhoneContact.Mother => "ibu",
+                PhoneContact.Dita => "dita",
+                PhoneContact.Arman => "arman",
+                PhoneContact.Landlord => "hendi",
+                _ => "other"
+            };
             return $"phone.{sender}.{messageDay}";
+        }
+
+        public bool HasRepliedToPhoneKey(string replyKey)
+        {
+            if (phoneChatReplies == null || string.IsNullOrEmpty(replyKey)) return false;
+            for (int i = 0; i < phoneChatReplies.Count; i++)
+                if (phoneChatReplies[i].replyKey == replyKey) return true;
+            return false;
+        }
+
+        public bool HasRepliedToContactOnDay(PhoneContact contact, int targetDay)
+        {
+            if (phoneChatReplies == null) return false;
+            for (int i = 0; i < phoneChatReplies.Count; i++)
+                if (phoneChatReplies[i].contact == contact && phoneChatReplies[i].day == targetDay)
+                    return true;
+            return false;
         }
 
         public bool IsPhoneMessageRead(PhoneContact contact, int messageDay)

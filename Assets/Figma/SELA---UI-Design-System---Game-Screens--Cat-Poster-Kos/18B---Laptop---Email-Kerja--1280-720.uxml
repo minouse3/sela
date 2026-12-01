@@ -1,0 +1,69 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="18B---Laptop---Email-Kerja--1280-720.uss" />
+    <Template name="SELA---StatusBadge-Unread" src="SELA---StatusBadge-Unread.uxml" />
+    <Template name="SELA---Item---WorkEmail" src="SELA---Item---WorkEmail.uxml" />
+    <ui:VisualElement class="_18b-laptop-email-kerja-1280-720 _18b-laptop-email-kerja-1280-720-vars" style="overflow: hidden;">
+        <ui:VisualElement style="width: 1200px; height: 668px; border-radius: 18px; border-width: 2px; border-color: #3B4942; overflow: hidden; background-color: #1D2421; position: absolute; left: 40px; top: 26px;">
+            <ui:VisualElement style="width: 6px; height: 6px; border-radius: 6px; background-color: #4A5C54; position: absolute; left: 595px; top: 5px;" />
+            <ui:VisualElement class="laptopdisplay-vars-2" style="width: 1164px; height: 628px; border-radius: 6px; overflow: hidden; position: absolute; left: 16px; top: 18px;">
+                <ui:VisualElement class="taskbar-vars-2" style="display: flex; width: 1164px; height: 44px; padding: 6px 16px; justify-content: space-between; align-items: center; overflow: hidden; flex-direction: row; position: absolute; left: 0px; top: 584px;">
+                    <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; overflow: hidden; flex-direction: row;">
+                        <ui:VisualElement class="tab_kamar07os-vars-2" style="display: flex; padding: 5px 10px; align-items: flex-start; flex-shrink: 0; border-radius: 4px; flex-direction: row;">
+                            <ui:Label text="KAMAR 07 OS" class="unity-label kamar-07-os-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="display: flex; padding: 5px 10px; align-items: flex-start; flex-shrink: 0; border-radius: 4px; background-color: #3B4B44; flex-direction: row;">
+                            <ui:Label text="Desktop" class="unity-label desktop-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="display: flex; padding: 5px 10px; align-items: flex-start; flex-shrink: 0; border-radius: 4px; background-color: #3B4B44; flex-direction: row;">
+                            <ui:Label text="KerjaLokal" class="unity-label kerjalokal-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="display: flex; padding: 5px 10px; align-items: flex-start; flex-shrink: 0; border-radius: 4px; background-color: #3B4B44; flex-direction: row;">
+                            <ui:Label text="CV Builder" class="unity-label cv-builder-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="tab_email-vars" style="display: flex; padding: 5px 10px; align-items: flex-start; flex-shrink: 0; border-radius: 4px; flex-direction: row;">
+                            <ui:Label text="Email" class="unity-label email-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; overflow: hidden; flex-direction: row;">
+                        <ui:Label text="Hari 2 · 11:00" class="unity-label taskbarclock-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; white-space: nowrap;" />
+                        <ui:VisualElement style="display: flex; padding: 5px 10px; align-items: flex-start; flex-shrink: 0; border-radius: 4px; background-color: #4A5B53; flex-direction: row;">
+                            <ui:Label text="Tutup [Esc]" class="unity-label tutuplabel-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; white-space: nowrap;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="emailworkspace-vars" style="display: flex; width: 1164px; height: 584px; padding: 22px 28px 20px; flex-direction: column; align-items: flex-start; overflow: hidden; position: absolute; left: 0px; top: 0px;">
+                    <ui:VisualElement style="display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; overflow: hidden; flex-direction: row;">
+                            <ui:VisualElement class="sela-icon-mail" style="width: 22px; height: 22px; flex-shrink: 0; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-d8947dbed0e1f911135b565c9cee32e6-376.svg?fileID=7388822144124034973&amp;guid=0f853a838c620894c8687b96596582db&amp;type=3#img-d8947dbed0e1f911135b565c9cee32e6-376&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                            <ui:Label text="EMAIL KERJA · KOTAK MASUK" class="unity-label emailpagetitle-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 18px; -unity-font-style: bold; white-space: nowrap;" />
+                        </ui:VisualElement>
+                        <ui:Instance template="SELA---StatusBadge-Unread" style="flex-shrink: 0;">
+                            <AttributeOverrides element-name="text-0" text="2 PESAN MASUK" />
+                        </ui:Instance>
+                    </ui:VisualElement>
+                    <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="unity-scroll-view" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; overflow: hidden;">
+                        <ui:VisualElement name="figma-content" style="flex-direction: column; align-items: flex-start; flex-shrink: 0; min-height: 502px;">
+                            <ui:Instance template="SELA---Item---WorkEmail" class="sela-item-workemail__i" style="flex-shrink: 0; align-self: stretch;">
+                                <AttributeOverrides element-name="text-0" text="Studio Lajur · Nara" />
+                                <AttributeOverrides element-name="instance-0 text-0" text="H2 · 13:00" />
+                                <AttributeOverrides element-name="text-2" text="Undangan Wawancara Video — Junior UI Assistant" />
+                                <AttributeOverrides element-name="text-3" text="Halo Raka, kami tertarik melihat contoh E1 di CV kamu. Mari ngobrol santai pukul 13:00." />
+                                <AttributeOverrides element-name="instance-1 text-0" text="2 JAM" />
+                                <AttributeOverrides element-name="text-5" text="Masuk Wawancara -&gt;" />
+                            </ui:Instance>
+                            <ui:Instance template="SELA---Item---WorkEmail" class="sela-item-workemail__i-2" style="flex-shrink: 0; align-self: stretch;">
+                                <AttributeOverrides element-name="text-0" text="Akses Prima · Rekrutmen" />
+                                <AttributeOverrides element-name="instance-0 text-0" text="H2 · 13:00" />
+                                <AttributeOverrides element-name="text-2" text="Tawaran Langsung Tanpa Wawancara" />
+                                <AttributeOverrides element-name="text-3" text="Langsung tanda tangan minggu ini. Syarat: tahan ijazah asli &amp; penalti keluar &lt; 12 bulan." />
+                                <AttributeOverrides element-name="instance-1 text-0" text="2 JAM" />
+                                <AttributeOverrides element-name="text-5" text="Cek di Map Tawaran" />
+                            </ui:Instance>
+                        </ui:VisualElement>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

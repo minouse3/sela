@@ -1,0 +1,201 @@
+.sela-craft-maskingtape {
+    width: 74px;
+    height: 22px;
+}
+
+.sela-button-secondary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+    color: var(--color-text-primary);
+}
+
+.sela-button-secondary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-button-subtle {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+    color: var(--color-text-primary);
+}
+
+.sela-button-subtle:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-button-primary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-accent-slate);
+    border-color: var(--color-accent-slate-dark);
+    color: var(--color-text-on-dark);
+}
+
+.sela-button-primary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-craft-brassclip {
+    width: 36px;
+    height: 30px;
+}
+
+.sela-button-disabled {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-bg-fold);
+    border-color: var(--color-border-default);
+    color: var(--color-text-secondary);
+}
+
+._11-papan-bukti-papan-gabus-kamar-07-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._11-papan-bukti-papan-gabus-kamar-07-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+._11-papan-bukti-papan-gabus-kamar-07-1280-720-vars._11-papan-bukti-papan-gabus-kamar-07-1280-720-vars._11-papan-bukti-papan-gabus-kamar-07-1280-720-vars._11-papan-bukti-papan-gabus-kamar-07-1280-720-vars._11-papan-bukti-papan-gabus-kamar-07-1280-720-vars._11-papan-bukti-papan-gabus-kamar-07-1280-720-vars {
+    background-color: var(--color-bg-backdrop);
+}
+
+.boardlabelslip-vars.boardlabelslip-vars.boardlabelslip-vars.boardlabelslip-vars.boardlabelslip-vars.boardlabelslip-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.papan-bukti-vars-2.papan-bukti-vars-2.papan-bukti-vars-2.papan-bukti-vars-2.papan-bukti-vars-2.papan-bukti-vars-2 {
+    color: var(--color-text-primary);
+}
+
+.card-e0-vars.card-e0-vars.card-e0-vars.card-e0-vars.card-e0-vars.card-e0-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.code-vars.code-vars.code-vars.code-vars.code-vars.code-vars {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+.e0-vars.e0-vars.e0-vars.e0-vars.e0-vars.e0-vars {
+    color: var(--color-text-on-dark);
+}
+
+.proyek-kuliah-dasar-vars.proyek-kuliah-dasar-vars.proyek-kuliah-dasar-vars.proyek-kuliah-dasar-vars.proyek-kuliah-dasar-vars.proyek-kuliah-dasar-vars {
+    color: var(--color-text-primary);
+}
+
+.perbaikan-formulir-pendaftaran-kampus-backend-dibantu-arman-vars.perbaikan-formulir-pendaftaran-kampus-backend-dibantu-arman-vars.perbaikan-formulir-pendaftaran-kampus-backend-dibantu-arman-vars.perbaikan-formulir-pendaftaran-kampus-backend-dibantu-arman-vars.perbaikan-formulir-pendaftaran-kampus-backend-dibantu-arman-vars.perbaikan-formulir-pendaftaran-kampus-backend-dibantu-arman-vars {
+    color: var(--color-text-secondary);
+}
+
+.card-e1-vars.card-e1-vars.card-e1-vars.card-e1-vars.card-e1-vars.card-e1-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-focus);
+}
+
+.code-vars-2.code-vars-2.code-vars-2.code-vars-2.code-vars-2.code-vars-2 {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+.e1-vars.e1-vars.e1-vars.e1-vars.e1-vars.e1-vars {
+    color: var(--color-text-on-dark);
+}
+
+.perbandingan-antarmuka-vars.perbandingan-antarmuka-vars.perbandingan-antarmuka-vars.perbandingan-antarmuka-vars.perbandingan-antarmuka-vars.perbandingan-antarmuka-vars {
+    color: var(--color-text-primary);
+}
+
+.tahap-2-2-uji-pesan-error-rapikan-label-sebelum-sesudah-vars.tahap-2-2-uji-pesan-error-rapikan-label-sebelum-sesudah-vars.tahap-2-2-uji-pesan-error-rapikan-label-sebelum-sesudah-vars.tahap-2-2-uji-pesan-error-rapikan-label-sebelum-sesudah-vars.tahap-2-2-uji-pesan-error-rapikan-label-sebelum-sesudah-vars.tahap-2-2-uji-pesan-error-rapikan-label-sebelum-sesudah-vars {
+    color: var(--color-text-secondary);
+}
+
+.card-e2-vars.card-e2-vars.card-e2-vars.card-e2-vars.card-e2-vars.card-e2-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-ink);
+}
+
+.code-vars-3.code-vars-3.code-vars-3.code-vars-3.code-vars-3.code-vars-3 {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+.e2-vars.e2-vars.e2-vars.e2-vars.e2-vars.e2-vars {
+    color: var(--color-text-on-dark);
+}
+
+.catatan-pengujian-manual-vars.catatan-pengujian-manual-vars.catatan-pengujian-manual-vars.catatan-pengujian-manual-vars.catatan-pengujian-manual-vars.catatan-pengujian-manual-vars {
+    color: var(--color-text-primary);
+}
+
+._3-kasus-uji-kolom-kosong-format-salah-dan-data-valid-vars._3-kasus-uji-kolom-kosong-format-salah-dan-data-valid-vars._3-kasus-uji-kolom-kosong-format-salah-dan-data-valid-vars._3-kasus-uji-kolom-kosong-format-salah-dan-data-valid-vars._3-kasus-uji-kolom-kosong-format-salah-dan-data-valid-vars._3-kasus-uji-kolom-kosong-format-salah-dan-data-valid-vars {
+    color: var(--color-text-secondary);
+}
+

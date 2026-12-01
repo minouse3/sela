@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="05B---Log-Dialog--1280-720.uss" />
+    <Template name="SELA---Item---LogEntry" src="SELA---Item---LogEntry.uxml" />
+    <ui:VisualElement class="_05b-log-dialog-1280-720" style="overflow: hidden;">
+        <ui:VisualElement class="dimbackdrop-vars-10" style="width: 1280px; height: 720px; position: absolute; left: 0px; top: 0px;" />
+        <ui:VisualElement class="dialoguelognotebook-vars" style="display: flex; width: 740px; height: 580px; padding: 28px 32px 24px 44px; flex-direction: column; align-items: flex-start; border-radius: 4px; border-width: 2px; position: absolute; left: 270px; top: 70px;">
+            <ui:VisualElement style="width: 26px; height: 540px; position: absolute; left: 4px; top: 18px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-28de887616fa0a15819d33753bd97d87-1548.svg?fileID=7388822144124034973&amp;guid=e9a38d6e522ac22428530006bf63fe4d&amp;type=3#img-28de887616fa0a15819d33753bd97d87-1548&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Log Dialog" class="unity-label log-dialog-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                <ui:Button text="Tutup [Esc]" class="sela-button-secondary unity-button" style="width: 130px; height: 46px; flex-shrink: 0;" />
+            </ui:VisualElement>
+            <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="unity-scroll-view" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; overflow: hidden;">
+                <ui:VisualElement name="figma-content" style="flex-direction: column; align-items: flex-start; flex-shrink: 0; min-height: 464px;">
+                    <ui:Instance template="SELA---Item---LogEntry" class="sela-item-logentry__i" style="flex-shrink: 0; align-self: stretch;">
+                        <AttributeOverrides element-name="text-0" text="DITA · KAMAR 06" />
+                        <AttributeOverrides element-name="text-1" text="“Gimana tawaran yang masuk? Sudah kamu bandingkan isinya satu-satu?”" />
+                    </ui:Instance>
+                    <ui:Instance template="SELA---Item---LogEntry" class="sela-item-logentry__i-2" style="flex-shrink: 0; align-self: stretch;">
+                        <AttributeOverrides element-name="text-0" text="DITA · KAMAR 06" />
+                        <AttributeOverrides element-name="text-1" text="“Gimana tawaran yang masuk? Sudah kamu bandingkan isinya satu-satu?”" />
+                    </ui:Instance>
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

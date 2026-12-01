@@ -1,0 +1,55 @@
+.sela-icon-sun {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-icon-moon {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-icon-phone {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-icon-briefcase {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-icon-mail {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-icon-note {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-icon-warning {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-icon-ticket {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-craft-iconlibrary {
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > .sela-craft-iconlibrary {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+}
+
+.sela-craft-iconlibrary-vars.sela-craft-iconlibrary-vars.sela-craft-iconlibrary-vars.sela-craft-iconlibrary-vars.sela-craft-iconlibrary-vars.sela-craft-iconlibrary-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+

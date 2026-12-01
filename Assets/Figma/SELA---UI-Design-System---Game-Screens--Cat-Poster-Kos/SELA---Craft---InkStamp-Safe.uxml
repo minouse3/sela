@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Craft---InkStamp-Safe.uss" />
+    <ui:VisualElement class="sela-craft-inkstamp-safe">
+        <ui:Label name="text-0" text="TERPASANG" class="unity-label sela-craft-inkstamp-safe__e" />
+    </ui:VisualElement>
+</ui:UXML>

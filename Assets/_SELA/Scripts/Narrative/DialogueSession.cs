@@ -42,6 +42,8 @@ namespace SELA.Narrative
         int index;
 
         public bool IsComplete => index == lines.Length;
+        public int CurrentIndex => index;
+        public int LineCount => lines.Length;
         public DialogueLine Current => IsComplete ? null : reply ?? lines[index];
         public bool WillFinishOnAdvance => index == lines.Length - 1 && Current.ChoiceCount == 0;
 

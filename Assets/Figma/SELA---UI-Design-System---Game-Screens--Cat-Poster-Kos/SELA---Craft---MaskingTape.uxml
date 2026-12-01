@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Craft---MaskingTape.uss" />
+    <ui:VisualElement class="sela-craft-maskingtape">
+        <ui:VisualElement class="sela-craft-maskingtape__e">
+            <ui:VisualElement class="sela-craft-maskingtape__e-2" />
+            <ui:VisualElement class="sela-craft-maskingtape__e-3" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

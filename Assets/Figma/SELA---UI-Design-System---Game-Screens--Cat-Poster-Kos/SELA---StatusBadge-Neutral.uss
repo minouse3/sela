@@ -1,0 +1,28 @@
+.sela-statusbadge-neutral {
+    display: flex;
+    padding: 4px 10px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 3px;
+    border-width: 1px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 11px;
+    -unity-font-style: bold;
+    letter-spacing: 0.66px;
+    white-space: nowrap;
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+    color: var(--color-text-secondary);
+}
+
+.sela-statusbadge-neutral__e.sela-statusbadge-neutral__e.sela-statusbadge-neutral__e.sela-statusbadge-neutral__e.sela-statusbadge-neutral__e.sela-statusbadge-neutral__e.sela-statusbadge-neutral__e {
+    flex-shrink: 0;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 11px;
+    -unity-font-style: bold;
+    letter-spacing: 0.66px;
+    white-space: nowrap;
+    color: var(--color-text-secondary);
+}
+

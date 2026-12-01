@@ -1,0 +1,93 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="11---Papan-Bukti---Papan-Gabus-Kamar-07--1280-720.uss" />
+    <Template name="SELA---StatusBadge-Safe" src="SELA---StatusBadge-Safe.uxml" />
+    <Template name="SELA---Craft---InkStamp-Safe" src="SELA---Craft---InkStamp-Safe.uxml" />
+    <Template name="SELA---Chip---StatDelta-EnergyUp" src="SELA---Chip---StatDelta-EnergyUp.uxml" />
+    <Template name="SELA---Craft---InkStamp-Scheduled" src="SELA---Craft---InkStamp-Scheduled.uxml" />
+    <Template name="SELA---Chip---StatDelta-Time" src="SELA---Chip---StatDelta-Time.uxml" />
+    <Template name="SELA---Chip---StatDelta-EnergyDown" src="SELA---Chip---StatDelta-EnergyDown.uxml" />
+    <Template name="SELA---Chip---StatDelta-PressureUp" src="SELA---Chip---StatDelta-PressureUp.uxml" />
+    <ui:VisualElement class="_11-papan-bukti-papan-gabus-kamar-07-1280-720 _11-papan-bukti-papan-gabus-kamar-07-1280-720-vars" style="overflow: hidden;">
+        <ui:VisualElement style="width: 1160px; height: 636px; border-radius: 8px; border-width: 14px; border-color: #4E3829; overflow: hidden; background-color: #B89C76; position: absolute; left: 60px; top: 42px;">
+            <ui:VisualElement style="width: 62px; height: 16px; rotate: 13.997deg; background-color: rgba(233, 221, 196, 0.25); position: absolute; left: 29px; top: 533px;" />
+            <ui:VisualElement class="boardlabelslip-vars" style="display: flex; padding: 10px 20px 10px 18px; align-items: center; border-radius: 3px; border-width: 1.75px; flex-direction: row; position: absolute; left: 20px; top: 12px;">
+                <ui:Label text="PAPAN BUKTI" class="unity-label papan-bukti-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 20px; -unity-font-style: bold; white-space: nowrap;" />
+                <ui:Instance template="SELA---StatusBadge-Safe" style="flex-shrink: 0;">
+                    <AttributeOverrides element-name="text-0" text="CV: E0 · E1" />
+                </ui:Instance>
+                <ui:VisualElement class="sela-craft-maskingtape" style="width: 74.723px; height: 24.569px; position: absolute; left: 97.482px; top: -11.75px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-6c6cb1ddf1752c9a1c0e8f5a0ca666d6-546.svg?fileID=7388822144124034973&amp;guid=0b5d256b1ed45f246b37b4e384780405&amp;type=3#img-6c6cb1ddf1752c9a1c0e8f5a0ca666d6-546&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            </ui:VisualElement>
+            <ui:Button text="Tutup [Esc]" class="sela-button-secondary unity-button" style="width: 140px; height: 46px; position: absolute; left: 972px; top: 14px;" />
+            <ui:VisualElement class="card-e0-vars" style="display: flex; width: 330px; height: 444px; padding: 24px 22px 20px; flex-direction: column; align-items: flex-start; rotate: 1.003deg; border-radius: 3px; border-width: 1.75px; position: absolute; left: 24px; top: 101px;">
+                <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                    <ui:VisualElement class="code-vars" style="display: flex; padding: 4px 10px; align-items: flex-start; flex-shrink: 0; border-radius: 3px; overflow: hidden; flex-direction: row;">
+                        <ui:Label text="E0" class="unity-label e0-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement style="height: 4px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;" />
+                    <ui:Instance template="SELA---Craft---InkStamp-Safe" style="flex-shrink: 0; margin-left: 0.792px; margin-right: 0.792px; margin-top: 3.246px; margin-bottom: 3.246px; rotate: 3.999deg;">
+                        <AttributeOverrides element-name="text-0" text="TERPASANG" />
+                    </ui:Instance>
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 287.772px; height: 108.976px; flex-shrink: 0; margin-left: -0.886px; margin-right: -0.886px; margin-top: -2.488px; margin-bottom: -2.488px; rotate: -1.003deg; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-81d7abe3efff4b94559f24de855216d3-1792.svg?fileID=7388822144124034973&amp;guid=27d9973213d13b7428aa0c357830d43b&amp;type=3#img-81d7abe3efff4b94559f24de855216d3-1792&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                <ui:Label text="Proyek Kuliah Dasar" class="unity-label proyek-kuliah-dasar-vars" style="width: 286px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 20px; -unity-font-style: bold; white-space: normal;" />
+                <ui:Label text="Perbaikan formulir pendaftaran kampus (backend dibantu Arman)." class="unity-label perbaikan-formulir-pendaftaran-kampus-backend-dibantu-arman-vars" style="width: 286px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                <ui:VisualElement style="width: 10px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;" />
+                <ui:VisualElement style="display: flex; align-items: flex-start; align-content: flex-start; flex-wrap: wrap; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                    <ui:Instance template="SELA---Chip---StatDelta-EnergyUp" style="flex-shrink: 0;">
+                        <AttributeOverrides element-name="text-0" text="OTOMATIS DI CV" />
+                    </ui:Instance>
+                </ui:VisualElement>
+                <ui:Button text="Terlampir di CV" class="sela-button-subtle unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" />
+                <ui:VisualElement class="sela-craft-maskingtape" style="width: 75.636px; height: 28.366px; position: absolute; left: 124.565px; top: -13.379px; rotate: -1.003deg; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-198ce99a6017ecdbda50759b6caeb688-546.svg?fileID=7388822144124034973&amp;guid=5cd5ae79ccef2b846900390e13f08d46&amp;type=3#img-198ce99a6017ecdbda50759b6caeb688-546&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card-e1-vars" style="display: flex; width: 330px; height: 444px; padding: 24px 22px 20px; flex-direction: column; align-items: flex-start; border-radius: 3px; border-width: 2.5px; position: absolute; left: 402px; top: 92px;">
+                <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                    <ui:VisualElement class="code-vars-2" style="display: flex; padding: 4px 10px; align-items: flex-start; flex-shrink: 0; border-radius: 3px; flex-direction: row;">
+                        <ui:Label text="E1" class="unity-label e1-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement style="height: 4px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;" />
+                    <ui:Instance template="SELA---Craft---InkStamp-Scheduled" style="flex-shrink: 0; margin-left: 0.802px; margin-right: 0.802px; margin-top: 2.967px; margin-bottom: 2.967px; rotate: 3.999deg;">
+                        <AttributeOverrides element-name="text-0" text="TAHAP 1/2" />
+                    </ui:Instance>
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 286px; height: 104px; flex-shrink: 0; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-25820b0602cb35c9b5fb6d9323702a00-1438.svg?fileID=7388822144124034973&amp;guid=7b3b208ca20d5824a9442aea8f95476a&amp;type=3#img-25820b0602cb35c9b5fb6d9323702a00-1438&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                <ui:Label text="Perbandingan Antarmuka" class="unity-label perbandingan-antarmuka-vars" style="width: 286px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 20px; -unity-font-style: bold; white-space: normal;" />
+                <ui:Label text="Tahap 2/2 · Uji pesan error &amp; rapikan label sebelum-sesudah." class="unity-label tahap-2-2-uji-pesan-error-rapikan-label-sebelum-sesudah-vars" style="width: 286px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                <ui:VisualElement style="width: 10px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;" />
+                <ui:VisualElement style="display: flex; align-items: flex-start; align-content: flex-start; flex-wrap: wrap; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                    <ui:Instance template="SELA---Chip---StatDelta-Time" style="flex-shrink: 0;">
+                        <AttributeOverrides element-name="text-0" text="2 JAM" />
+                    </ui:Instance>
+                    <ui:Instance template="SELA---Chip---StatDelta-EnergyDown" style="flex-shrink: 0;">
+                        <AttributeOverrides element-name="text-0" text="-1 TENAGA" />
+                    </ui:Instance>
+                    <ui:Instance template="SELA---Chip---StatDelta-PressureUp" style="flex-shrink: 0;">
+                        <AttributeOverrides element-name="text-0" text="+1 TEKANAN" />
+                    </ui:Instance>
+                </ui:VisualElement>
+                <ui:Button text="Kerjakan Tahap 2/2" class="sela-button-primary unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" />
+                <ui:VisualElement class="sela-craft-brassclip" style="position: absolute; left: 144.5px; top: -17.5px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-1093d76cc87dc2887c3d68331e2f82af-479.svg?fileID=7388822144124034973&amp;guid=9122499f24c8bdd4e971850ee6c1f7e8&amp;type=3#img-1093d76cc87dc2887c3d68331e2f82af-479&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card-e2-vars" style="display: flex; width: 330px; height: 444px; padding: 24px 22px 20px; flex-direction: column; align-items: flex-start; rotate: -1.003deg; border-radius: 3px; border-width: 1.75px; position: absolute; left: 780px; top: 97px;">
+                <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                    <ui:VisualElement class="code-vars-3" style="display: flex; padding: 4px 10px; align-items: flex-start; flex-shrink: 0; border-radius: 3px; overflow: hidden; flex-direction: row;">
+                        <ui:Label text="E2" class="unity-label e2-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement style="height: 4px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 287.772px; height: 108.976px; flex-shrink: 0; margin-left: -0.886px; margin-right: -0.886px; margin-top: -2.488px; margin-bottom: -2.488px; rotate: 1.003deg; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-df69d829452e315827d63a5a8ab1dfbc-2423.svg?fileID=7388822144124034973&amp;guid=863583ff0ec1f1a49b4ff1194b4201aa&amp;type=3#img-df69d829452e315827d63a5a8ab1dfbc-2423&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                <ui:Label text="Catatan Pengujian Manual" class="unity-label catatan-pengujian-manual-vars" style="width: 286px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 20px; -unity-font-style: bold; white-space: normal;" />
+                <ui:Label text="3 kasus uji: kolom kosong, format salah, dan data valid." class="unity-label _3-kasus-uji-kolom-kosong-format-salah-dan-data-valid-vars" style="width: 286px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                <ui:VisualElement style="width: 10px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;" />
+                <ui:VisualElement style="display: flex; align-items: flex-start; align-content: flex-start; flex-wrap: wrap; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                    <ui:Instance template="SELA---Chip---StatDelta-Time" style="flex-shrink: 0;">
+                        <AttributeOverrides element-name="text-0" text="HARI 2+" />
+                    </ui:Instance>
+                </ui:VisualElement>
+                <ui:Button text="Tersedia Hari 2" class="sela-button-disabled unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" />
+                <ui:VisualElement class="sela-craft-maskingtape" style="width: 75.354px; height: 27.108px; position: absolute; left: 126.108px; top: -17.256px; rotate: 1.003deg; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-ce9e42e1ee183a8c84481b797a3cf73a-550.svg?fileID=7388822144124034973&amp;guid=05f570e93dd49204ab974a5525ab1b40&amp;type=3#img-ce9e42e1ee183a8c84481b797a3cf73a-550&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

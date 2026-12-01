@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Button-Disabled.uss" />
+    <ui:Button text="Jalankan Aktivitas" class="sela-button-disabled unity-button" />
+</ui:UXML>

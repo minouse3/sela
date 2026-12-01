@@ -1,0 +1,98 @@
+.sela-icon-sun {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-craft-maskingtape {
+    width: 74px;
+    height: 22px;
+}
+
+._07-gameplay-hud-retakan-1-3-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._07-gameplay-hud-retakan-1-3-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+.clockslip-vars-2.clockslip-vars-2.clockslip-vars-2.clockslip-vars-2.clockslip-vars-2.clockslip-vars-2 {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.hari-1-siang-vars.hari-1-siang-vars.hari-1-siang-vars.hari-1-siang-vars.hari-1-siang-vars.hari-1-siang-vars {
+    color: var(--color-text-secondary);
+}
+
+._14-00-vars._14-00-vars._14-00-vars._14-00-vars._14-00-vars._14-00-vars {
+    color: var(--color-text-primary);
+}
+
+.statslip-vars-2.statslip-vars-2.statslip-vars-2.statslip-vars-2.statslip-vars-2.statslip-vars-2 {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.riftnote-vars.riftnote-vars.riftnote-vars.riftnote-vars.riftnote-vars.riftnote-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.retakan-1-vars.retakan-1-vars.retakan-1-vars.retakan-1-vars.retakan-1-vars.retakan-1-vars {
+    color: var(--color-accent-slate);
+}
+
+.dekati-meja-belajar-di-ujung-ruangan-vars.dekati-meja-belajar-di-ujung-ruangan-vars.dekati-meja-belajar-di-ujung-ruangan-vars.dekati-meja-belajar-di-ujung-ruangan-vars.dekati-meja-belajar-di-ujung-ruangan-vars.dekati-meja-belajar-di-ujung-ruangan-vars {
+    color: var(--color-text-primary);
+}
+
+.riftline-vars.riftline-vars.riftline-vars.riftline-vars.riftline-vars.riftline-vars {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+.raka-padahal-contoh-kerjaku-sudah-ada-tapi-meja-itu-terasa-makin-menjauh-vars.raka-padahal-contoh-kerjaku-sudah-ada-tapi-meja-itu-terasa-makin-menjauh-vars.raka-padahal-contoh-kerjaku-sudah-ada-tapi-meja-itu-terasa-makin-menjauh-vars.raka-padahal-contoh-kerjaku-sudah-ada-tapi-meja-itu-terasa-makin-menjauh-vars.raka-padahal-contoh-kerjaku-sudah-ada-tapi-meja-itu-terasa-makin-menjauh-vars.raka-padahal-contoh-kerjaku-sudah-ada-tapi-meja-itu-terasa-makin-menjauh-vars {
+    color: var(--color-text-on-dark);
+}
+
+.interactprompt-vars-2.interactprompt-vars-2.interactprompt-vars-2.interactprompt-vars-2.interactprompt-vars-2.interactprompt-vars-2 {
+    background-color: var(--color-bg-dark-chrome);
+    border-color: var(--color-border-ink);
+}
+
+.interactprompttext-vars.interactprompttext-vars.interactprompttext-vars.interactprompttext-vars.interactprompttext-vars.interactprompttext-vars {
+    color: var(--color-text-on-dark);
+}
+
+.sela-statmeter-tenaga__i .sela-statmeter-tenaga__e-3.sela-statmeter-tenaga__e-3.sela-statmeter-tenaga__e-3.sela-statmeter-tenaga__e-3.sela-statmeter-tenaga__e-3.sela-statmeter-tenaga__e-3.sela-statmeter-tenaga__e-3 {
+    background-color: var(--color-bg-fold);
+}
+
+.sela-statmeter-tenaga__i .sela-statmeter-tenaga__e-4.sela-statmeter-tenaga__e-4.sela-statmeter-tenaga__e-4.sela-statmeter-tenaga__e-4.sela-statmeter-tenaga__e-4.sela-statmeter-tenaga__e-4.sela-statmeter-tenaga__e-4 {
+    background-color: var(--color-bg-fold);
+}
+
+.sela-statmeter-tenaga__i .sela-statmeter-tenaga__e-5.sela-statmeter-tenaga__e-5.sela-statmeter-tenaga__e-5.sela-statmeter-tenaga__e-5.sela-statmeter-tenaga__e-5.sela-statmeter-tenaga__e-5.sela-statmeter-tenaga__e-5 {
+    background-color: var(--color-bg-fold);
+}
+
+.sela-statmeter-tekanan__i-2 .sela-statmeter-tekanan__e-5.sela-statmeter-tekanan__e-5.sela-statmeter-tekanan__e-5.sela-statmeter-tekanan__e-5.sela-statmeter-tekanan__e-5.sela-statmeter-tekanan__e-5.sela-statmeter-tekanan__e-5 {
+    background-color: var(--color-status-risk);
+}
+
+.sela-statmeter-tekanan__i-2 .sela-statmeter-tekanan__e-6.sela-statmeter-tekanan__e-6.sela-statmeter-tekanan__e-6.sela-statmeter-tekanan__e-6.sela-statmeter-tekanan__e-6.sela-statmeter-tekanan__e-6.sela-statmeter-tekanan__e-6 {
+    background-color: var(--color-status-risk);
+}
+
+.sela-statmeter-tekanan__i-2 .sela-statmeter-tekanan__e-7.sela-statmeter-tekanan__e-7.sela-statmeter-tekanan__e-7.sela-statmeter-tekanan__e-7.sela-statmeter-tekanan__e-7.sela-statmeter-tekanan__e-7.sela-statmeter-tekanan__e-7 {
+    background-color: var(--color-status-risk);
+}
+

@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Craft---InkStamp-Offered.uss" />
+    <ui:VisualElement class="sela-craft-inkstamp-offered">
+        <ui:Label name="text-0" text="DITERIMA" class="unity-label sela-craft-inkstamp-offered__e" />
+    </ui:VisualElement>
+</ui:UXML>

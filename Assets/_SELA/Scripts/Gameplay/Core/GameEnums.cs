@@ -104,7 +104,9 @@ namespace SELA.Core
     public enum PhoneContact
     {
         Mother,
-        Dita
+        Dita,
+        Arman,
+        Landlord
     }
 
     public enum SleepTarget

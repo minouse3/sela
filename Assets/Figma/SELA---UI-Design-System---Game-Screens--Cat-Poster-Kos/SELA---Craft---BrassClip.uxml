@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Craft---BrassClip.uss" />
+    <ui:VisualElement class="sela-craft-brassclip">
+        <ui:VisualElement class="sela-craft-brassclip__e">
+            <ui:VisualElement class="sela-craft-brassclip__e-2" />
+            <ui:VisualElement class="sela-craft-brassclip__e-3" />
+            <ui:VisualElement class="sela-craft-brassclip__e-4" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

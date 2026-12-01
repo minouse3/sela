@@ -11,12 +11,16 @@ namespace SELA.Gameplay
     {
         public static DiegeticActivityController Instance { get; private set; }
         public static bool IsBusy { get; private set; }
+        public static float OverlayAlpha { get; private set; }
+        public static string CurrentCaption { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
             Instance = null;
             IsBusy = false;
+            OverlayAlpha = 0f;
+            CurrentCaption = null;
         }
 
         [Header("Transition Overlay")]
@@ -143,26 +147,31 @@ namespace SELA.Gameplay
                 }
             }
 
-            if (fadeOverlay != null)
+            bool useToolkit = GameSettings.UseFigmaToolkitUI;
+            CurrentCaption = "";
+            if (!useToolkit && fadeOverlay != null)
             {
                 fadeOverlay.gameObject.SetActive(true);
                 fadeOverlay.blocksRaycasts = true;
                 if (captionText != null) captionText.text = "";
-                yield return FadeAlpha(0f, 1f, fadeTime);
             }
+            yield return FadeAlpha(0f, 1f, fadeTime);
 
             var ctrl = GameLoopController.Instance;
             if (ctrl != null && ctrl.Engine != null)
                 ctrl.Engine.ExecuteActivity(req);
 
-            if (captionText != null)
+            CurrentCaption = caption;
+            if (!useToolkit && captionText != null)
                 captionText.text = caption;
 
             yield return new WaitForSecondsRealtime(holdTime);
 
-            if (fadeOverlay != null)
+            yield return FadeAlpha(1f, 0f, fadeTime);
+            CurrentCaption = null;
+            OverlayAlpha = 0f;
+            if (!useToolkit && fadeOverlay != null)
             {
-                yield return FadeAlpha(1f, 0f, fadeTime);
                 fadeOverlay.blocksRaycasts = false;
                 fadeOverlay.gameObject.SetActive(false);
             }
@@ -191,20 +200,23 @@ namespace SELA.Gameplay
 
         IEnumerator FadeAlpha(float from, float to, float duration)
         {
-            if (fadeOverlay == null) yield break;
             if (duration <= 0f)
             {
-                fadeOverlay.alpha = to;
+                OverlayAlpha = to;
+                if (fadeOverlay != null && !GameSettings.UseFigmaToolkitUI) fadeOverlay.alpha = to;
                 yield break;
             }
             float t = 0f;
             while (t < 1f)
             {
                 t += Time.unscaledDeltaTime / duration;
-                fadeOverlay.alpha = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
+                float a = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
+                OverlayAlpha = a;
+                if (fadeOverlay != null && !GameSettings.UseFigmaToolkitUI) fadeOverlay.alpha = a;
                 yield return null;
             }
-            fadeOverlay.alpha = to;
+            OverlayAlpha = to;
+            if (fadeOverlay != null && !GameSettings.UseFigmaToolkitUI) fadeOverlay.alpha = to;
         }
     }
 }

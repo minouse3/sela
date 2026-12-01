@@ -61,8 +61,17 @@ namespace SELA.UI
         TMP_Text epilogueMeta;
         TMP_Text epilogueBody;
 
-        // Reflection controls
+        // Reflection controls (Figma v2: 3 Iconic Journey Stamp Cards)
         TMP_Text reflectionSummary;
+        TMP_Text refCardDaysNum;
+        TMP_Text refCardDaysBadge;
+        TMP_Text refCardDaysNote;
+        TMP_Text refCardEvNum;
+        TMP_Text refCardEvBadge;
+        TMP_Text refCardEvNote;
+        TMP_Text refCardRiftNum;
+        TMP_Text refCardRiftBadge;
+        TMP_Text refCardRiftNote;
         TMP_Text reflectionDisclaimerText;
         TMP_Text reflectionSupportText;
 
@@ -120,7 +129,7 @@ namespace SELA.UI
             if (ctrl != null && ctrl.State != null && ctrl.State.phase != lastShownPhase)
                 HandleStateChanged(ctrl.State);
 
-            if (!isShowing) return;
+            if (!isShowing || GameSettings.UseFigmaToolkitUI) return;
 
             var selected = EventSystem.current?.currentSelectedGameObject;
             if (selected != lastFocusedControl)
@@ -190,7 +199,7 @@ namespace SELA.UI
         void OpenOverlay(bool fadeIn)
         {
             isShowing = true;
-            rootOverlay.SetActive(true);
+            rootOverlay.SetActive(!GameSettings.UseFigmaToolkitUI);
             PlayerInteractor.Blocked = true;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -337,24 +346,40 @@ namespace SELA.UI
         {
             if (epilogueTitle != null) epilogueTitle.text = NarrativeContent.GetEpilogueTitle(state);
             if (epilogueMeta != null)
-                epilogueMeta.text = $"Selesai pada Hari {state.day} ({state.FormattedTime})  ·  Bukti: E0 {(state.hasE0 ? "(Ada)" : "(-)")}  ·  E1 {(state.hasE1 ? "(Ada)" : "(-)")}  ·  E2 {(state.hasE2 ? "(Ada)" : "(-)")}";
+                epilogueMeta.text = $"HARI {state.day} ({state.FormattedTime})   ·   BUKTI CV: {state.EvidenceSummary}";
             if (epilogueBody != null) epilogueBody.text = NarrativeContent.GetEpilogueBody(state);
 
-            int verifiedCount = (state.GetVerification(CompanyId.StudioLajur).isVerified ? 1 : 0) +
-                                (state.GetVerification(CompanyId.KoperasiPijar).isVerified ? 1 : 0) +
-                                (state.GetVerification(CompanyId.AksesPrima).isVerified ? 1 : 0);
             int riftCount = (state.IsRiftSolved(1) ? 1 : 0) + (state.IsRiftSolved(2) ? 1 : 0) + (state.IsRiftSolved(3) ? 1 : 0);
             int evidenceCount = (state.hasE0 ? 1 : 0) + (state.hasE1 ? 1 : 0) + (state.hasE2 ? 1 : 0);
 
-            if (reflectionSummary != null)
+            if (refCardDaysNum != null) refCardDaysNum.text = $"{state.day} HARI";
+            if (refCardDaysBadge != null)
             {
-                reflectionSummary.text =
-                    $"• Jalur penutup: {NarrativeContent.GetEpilogueTitle(state)}\n" +
-                    $"• Waktu di Kamar 07: {state.day} hari\n" +
-                    $"• Bukti kerja yang disusun: {evidenceCount}/3 (E0{(state.hasE1 ? ", E1" : "")}{(state.hasE2 ? ", E2" : "")})\n" +
-                    $"• Perusahaan yang diverifikasi: {verifiedCount}/3\n" +
-                    $"• Adegan Retakan yang dilalui: {riftCount}/3";
+                refCardDaysBadge.text = state.offerChoice == OfferChoice.StudioLajur ? "STUDIO LAJUR" :
+                    state.offerChoice == OfferChoice.KoperasiPijar ? "KOPERASI PIJAR" :
+                    state.offerChoice == OfferChoice.AksesPrima ? "AKSES PRIMA" : "PULANG";
             }
+            if (refCardDaysNote != null)
+                refCardDaysNote.text = NarrativeContent.GetEpilogueTitle(state);
+
+            if (refCardEvNum != null) refCardEvNum.text = $"{evidenceCount} / 3";
+            if (refCardEvBadge != null) refCardEvBadge.text = state.EvidenceSummary + " AKTIF";
+            if (refCardEvNote != null)
+            {
+                refCardEvNote.text = state.cvDraft.HasExaggeratedClaim
+                    ? "Sebagian klaim CV sempat melebihi bukti."
+                    : "Klaim CV dijaga jujur sesuai bukti yang dikerjakan.";
+            }
+
+            if (refCardRiftNum != null) refCardRiftNum.text = $"{riftCount} / 3";
+            if (refCardRiftBadge != null) refCardRiftBadge.text = riftCount == 0 ? "TENANG" : "TERLEWATI";
+            if (refCardRiftNote != null)
+                refCardRiftNote.text = riftCount == 0
+                    ? "Tekanan terjaga tenang sepanjang hari di Kamar 07."
+                    : "Momen tekanan tinggi berhasil dilalui hingga reda.";
+
+            if (reflectionSummary != null)
+                reflectionSummary.text = $"{state.day} hari · Bukti {evidenceCount}/3 · Retakan {riftCount}/3";
 
             if (reflectionDisclaimerText != null) reflectionDisclaimerText.text = NarrativeContent.ReflectionDisclaimer;
             if (reflectionSupportText != null) reflectionSupportText.text = NarrativeContent.ReflectionSupport;
@@ -364,13 +389,16 @@ namespace SELA.UI
         {
             if (btn == null || lbl == null) return;
             btn.interactable = interactable;
-            lbl.text = selected ? $"●  {text}" : $"○  {text}";
+            lbl.text = selected ? $"[x]  {text}" : $"[ ]  {text}";
             var img = btn.GetComponent<Image>();
             if (img != null)
             {
-                if (!interactable) img.color = new Color32(228, 222, 210, 220);
-                else if (selected) img.color = isRisky ? SelaUiTheme.WarningSoft : SelaUiTheme.SageSoft;
-                else img.color = SelaUiTheme.PaperCream;
+                if (!interactable)
+                    SelaUiTheme.ApplyFigmaSliced(img, "card_dashed_9s", new Color(1f, 1f, 1f, 0.72f));
+                else if (selected)
+                    SelaUiTheme.ApplyFigmaSliced(img, isRisky ? "card_risk_9s" : "card_focus_9s", isRisky ? Color.white : SelaUiTheme.SageSoft);
+                else
+                    SelaUiTheme.ApplyFigmaSliced(img, isRisky ? "card_risk_9s" : "card_paper_9s", Color.white);
             }
             lbl.color = !interactable ? SelaUiTheme.MutedInk : (isRisky && selected ? SelaUiTheme.WarningBrick : SelaUiTheme.InkDark);
         }
@@ -477,7 +505,7 @@ namespace SELA.UI
             PlayClick();
             var ctrl = GameLoopController.Instance;
             if (ctrl != null && ctrl.Engine != null)
-                ctrl.Engine.StartNewGame(true);
+                ctrl.Engine.StartNewGame(saveInitialCheckpoints: false);
         }
 
         void OnReturnMainMenuClicked()
@@ -610,10 +638,27 @@ namespace SELA.UI
             var cardRt = CreateCenteredLetterCard("FinalDecisionCard", parent, 940f, 760f);
             decisionPage = cardRt.gameObject;
             decisionControls = decisionPage.AddComponent<CanvasGroup>();
+            SelaUiTheme.CreateManilaTab(cardRt, "KEPUTUSAN AKHIR · KAMAR 07", new Vector2(20f, -1f));
+            SelaUiTheme.AddBrassClip(cardRt, new Vector2(1f, 1f), new Vector2(-46f, 2f));
+            SelaUiTheme.AddPaperShadow(decisionPage, 6f, -8f, 0.36f);
 
-            SelaUiTheme.CreateText("Tag", cardRt, "KEPUTUSAN AKHIR  ·  KAMAR 07", 14f, SelaUiTheme.Terracotta, FontStyles.Bold);
-            SelaUiTheme.CreateText("Title", cardRt, "Tentukan Langkahmu Selanjutnya", 28f, SelaUiTheme.InkDark, FontStyles.Bold);
-            decisionSubtitle = SelaUiTheme.CreateText("Subtitle", cardRt, "Pilih langkahmu dan tulis satu catatan batas.", 16f, SelaUiTheme.MutedInk);
+            var decHdr = SelaUiTheme.CreateUIObject("DecisionHeaderRow", cardRt);
+            var decHdrHlg = decHdr.AddComponent<HorizontalLayoutGroup>();
+            decHdrHlg.childAlignment = TextAnchor.MiddleLeft;
+            decHdrHlg.childControlWidth = true;
+            decHdrHlg.childControlHeight = true;
+            decHdrHlg.childForceExpandWidth = false;
+
+            var decTitleCol = SelaUiTheme.CreateUIObject("TitleCol", decHdr.transform);
+            decTitleCol.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            var dtVlg = decTitleCol.AddComponent<VerticalLayoutGroup>();
+            dtVlg.spacing = 2f;
+            dtVlg.childControlWidth = true;
+            dtVlg.childControlHeight = true;
+
+            SelaUiTheme.CreateText("Title", decTitleCol.transform, "Tentukan Langkahmu", 28f, SelaUiTheme.InkDark, FontStyles.Bold);
+            decisionSubtitle = SelaUiTheme.CreateText("Subtitle", decTitleCol.transform, "Pilihan ini akan menutup sewa Kamar 07 besok pagi.", 15f, SelaUiTheme.MutedInk);
+            SelaUiTheme.CreateKamar07Plate(decHdr.transform);
 
             var content = CreateScrollBody(cardRt);
 
@@ -691,11 +736,14 @@ namespace SELA.UI
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(680f, 0f);
+            rt.sizeDelta = new Vector2(640f, 0f);
+            SelaUiTheme.AddBorder(card.gameObject, SelaUiTheme.WarningBrick, 2.2f);
+            SelaUiTheme.AddPaperShadow(card.gameObject, 6f, -8f, 0.42f);
+            SelaUiTheme.AddMaskingTape(card.transform, new Vector2(0.5f, 1f), new Vector2(0f, 2f), 88f, 22f, -3f);
 
             var vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(34, 34, 28, 28);
-            vlg.spacing = 14f;
+            vlg.padding = new RectOffset(32, 32, 30, 26);
+            vlg.spacing = 12f;
             vlg.childControlWidth = true;
             vlg.childControlHeight = true;
             vlg.childForceExpandWidth = true;
@@ -703,11 +751,29 @@ namespace SELA.UI
             var fitter = card.gameObject.AddComponent<ContentSizeFitter>();
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            SelaUiTheme.CreateText("Tag", card.transform, "KONFIRMASI RISIKO KONTRAK", 14f, SelaUiTheme.WarningBrick, FontStyles.Bold);
-            SelaUiTheme.CreateText("Title", card.transform, "Yakin Menerima Tawaran Akses Prima?", 24f, SelaUiTheme.InkDark, FontStyles.Bold);
-            SelaUiTheme.CreateText("Body", card.transform,
-                "Tawaran ini tidak melalui wawancara, mewajibkan penyerahan ijazah asli, tidak mencantumkan gaji pokok tertulis, dan memberlakukan penalti jika mengundurkan diri sebelum 12 bulan.\n\nKamu masih bisa memilih kembali dan mempertimbangkan tawaran lain atau pulang ke rumah.",
-                16f, SelaUiTheme.InkDark);
+            var hdr = SelaUiTheme.CreateUIObject("RiskHeader", card.transform);
+            var hdrHlg = hdr.AddComponent<HorizontalLayoutGroup>();
+            hdrHlg.childAlignment = TextAnchor.MiddleLeft;
+            hdrHlg.childControlWidth = true;
+            hdrHlg.childControlHeight = true;
+            hdrHlg.childForceExpandWidth = false;
+
+            var tag = SelaUiTheme.CreateText("Tag", hdr.transform, "PERINGATAN KONTRAK", 13f, SelaUiTheme.WarningBrick, FontStyles.Bold);
+            SelaUiTheme.CreateFigmaIcon("WarnIcon", hdr.transform, "ic_warning", 20f);
+            hdr.transform.GetChild(hdr.transform.childCount - 1).SetAsFirstSibling();
+            tag.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            SelaUiTheme.CreateStamp(hdr.transform, "BERISIKO", SelaUiTheme.WarningBrick, -7f);
+
+            SelaUiTheme.CreateText("Title", card.transform, "Tawaran Akses Prima Berisiko", 24f, SelaUiTheme.InkDark, FontStyles.Bold);
+
+            AddRedFlagRow(card.transform, "01", "Tanpa wawancara resmi maupun detail tugas tertulis.");
+            AddRedFlagRow(card.transform, "02", "Menahan ijazah asli selama masa kontrak berlangsung.");
+            AddRedFlagRow(card.transform, "03", "Penalti finansial jika mengundurkan diri < 12 bulan.");
+
+            var noteBar = SelaUiTheme.CreatePanel("AltNote", card.transform, SelaUiTheme.AmberSoft, withGrain: false);
+            var nHlg = noteBar.gameObject.AddComponent<HorizontalLayoutGroup>();
+            nHlg.padding = new RectOffset(14, 14, 10, 10);
+            SelaUiTheme.CreateText("AltText", noteBar.transform, "Kamu masih bisa membatalkan dan memilih tawaran aman lain atau pulang.", 13.5f, SelaUiTheme.InkDark);
 
             var row = SelaUiTheme.CreateUIObject("ModalActions", card.transform);
             var hlg = row.AddComponent<HorizontalLayoutGroup>();
@@ -716,23 +782,54 @@ namespace SELA.UI
             hlg.childControlHeight = true;
             hlg.childForceExpandWidth = true;
 
-            var cancelBtn = SelaUiTheme.CreateButton("CancelRiskBtn", row.transform, "Batal, Tinjau Lagi", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 16f, 48f);
+            var cancelBtn = SelaUiTheme.CreateButton("CancelRiskBtn", row.transform, "Batal", SelaUiTheme.CardPaper, SelaUiTheme.InkDark, 16f, 48f);
             cancelBtn.onClick.AddListener(() => { PlayClick(); ShowRiskModal(false); });
 
-            var okBtn = SelaUiTheme.CreateButton("ConfirmRiskBtn", row.transform, "Saya Paham, Kunci", SelaUiTheme.WarningBrick, SelaUiTheme.CardPaper, 16f, 52f);
+            var okBtn = SelaUiTheme.CreateButton("ConfirmRiskBtn", row.transform, "Saya Paham, Kunci", SelaUiTheme.WarningBrick, SelaUiTheme.CardPaper, 16f, 48f);
             okBtn.onClick.AddListener(OnConfirmRiskyModalClicked);
 
             riskModal.SetActive(false);
+        }
+
+        static void AddRedFlagRow(Transform parent, string num, string text)
+        {
+            var box = SelaUiTheme.CreatePanel("Flag_" + num, parent, SelaUiTheme.WarningSoft, withGrain: false);
+            SelaUiTheme.AddBorder(box.gameObject, new Color(0.77f, 0.36f, 0.24f, 0.45f), 1f);
+            var hlg = box.gameObject.AddComponent<HorizontalLayoutGroup>();
+            hlg.padding = new RectOffset(14, 14, 10, 10);
+            hlg.spacing = 12f;
+            hlg.childAlignment = TextAnchor.MiddleLeft;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false;
+
+            var n = SelaUiTheme.CreateText("Num", box.transform, num, 15f, SelaUiTheme.WarningBrick, FontStyles.Bold);
+            n.gameObject.AddComponent<LayoutElement>().minWidth = 28f;
+            var t = SelaUiTheme.CreateText("Txt", box.transform, text, 15f, SelaUiTheme.InkDark, FontStyles.Bold);
+            t.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
         }
 
         void BuildEpiloguePage(Transform parent)
         {
             var cardRt = CreateCenteredLetterCard("EpilogueCard", parent, 920f, 660f);
             epiloguePage = cardRt.gameObject;
+            SelaUiTheme.AddMaskingTape(cardRt, new Vector2(0f, 1f), new Vector2(92f, 2f), 84f, 22f, -5f);
+            SelaUiTheme.AddMaskingTape(cardRt, new Vector2(1f, 1f), new Vector2(-92f, 2f), 84f, 22f, 4f);
+            SelaUiTheme.AddPaperShadow(epiloguePage, 6f, -8f, 0.36f);
 
-            SelaUiTheme.CreateText("Tag", cardRt, "EPILOG  ·  HARI 8", 14f, SelaUiTheme.Terracotta, FontStyles.Bold);
-            epilogueTitle = SelaUiTheme.CreateText("Title", cardRt, "Epilog", 28f, SelaUiTheme.InkDark, FontStyles.Bold);
-            epilogueMeta = SelaUiTheme.CreateText("Meta", cardRt, "", 15f, SelaUiTheme.MutedInk);
+            var topRow = SelaUiTheme.CreateUIObject("EpilogueHeaderRow", cardRt);
+            var tHlg = topRow.AddComponent<HorizontalLayoutGroup>();
+            tHlg.childAlignment = TextAnchor.MiddleLeft;
+            tHlg.childControlWidth = true;
+            tHlg.childControlHeight = true;
+            tHlg.childForceExpandWidth = false;
+
+            var tag = SelaUiTheme.CreateText("Tag", topRow.transform, "HARI 8  ·  PAGI  ·  SURAT KEBERANGKATAN", 13f, SelaUiTheme.Terracotta, FontStyles.Bold);
+            tag.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            SelaUiTheme.CreateKamar07Plate(topRow.transform);
+
+            epilogueTitle = SelaUiTheme.CreateText("Title", cardRt, "Langkah Pertama yang Jelas", 28f, SelaUiTheme.InkDark, FontStyles.Bold);
+            epilogueMeta = SelaUiTheme.CreateText("Meta", cardRt, "", 13.5f, SelaUiTheme.SageGreen, FontStyles.Bold);
 
             var content = CreateScrollBody(cardRt);
             var letterBox = SelaUiTheme.CreatePanel("LetterSurface", content, SelaUiTheme.PaperCream, withGrain: true);
@@ -740,39 +837,73 @@ namespace SELA.UI
             lVlg.padding = new RectOffset(28, 28, 24, 24);
             epilogueBody = SelaUiTheme.CreateText("EpilogueBody", letterBox.transform, "", 19f, SelaUiTheme.InkDark);
 
-            var nextBtn = SelaUiTheme.CreateButton("NextToReflectionBtn", cardRt, "Lanjut ke Refleksi & Catatan  >", SelaUiTheme.SlateAccent, SelaUiTheme.CardPaper, 18f, 54f);
+            var nextBtn = SelaUiTheme.CreateButton("NextToReflectionBtn", cardRt, "Lanjut ke Refleksi  ->", SelaUiTheme.SlateAccent, SelaUiTheme.CardPaper, 17f, 52f);
             nextBtn.onClick.AddListener(OnOpenReflectionClicked);
         }
 
         void BuildReflectionPage(Transform parent)
         {
-            var cardRt = CreateCenteredLetterCard("ReflectionCard", parent, 920f, 680f);
+            var cardRt = CreateCenteredLetterCard("ReflectionCard", parent, 1020f, 680f);
             reflectionPage = cardRt.gameObject;
+            cardRt.GetComponent<Image>().color = SelaUiTheme.PaperCream;
+            SelaUiTheme.AddPaperShadow(reflectionPage, 6f, -8f, 0.36f);
 
-            SelaUiTheme.CreateText("Tag", cardRt, "REFLEKSI & BANTUAN  ·  SELA", 14f, SelaUiTheme.SageGreen, FontStyles.Bold);
-            SelaUiTheme.CreateText("Title", cardRt, "Ringkasan Perjalananmu", 28f, SelaUiTheme.InkDark, FontStyles.Bold);
+            // Top Header with SELESAI stamp + KAMAR 07 plate (Figma v2 Screen 22)
+            var hdr = SelaUiTheme.CreateUIObject("RefHeader", cardRt);
+            var hHlg = hdr.AddComponent<HorizontalLayoutGroup>();
+            hHlg.spacing = 12f;
+            hHlg.childAlignment = TextAnchor.MiddleLeft;
+            hHlg.childControlWidth = true;
+            hHlg.childControlHeight = true;
+            hHlg.childForceExpandWidth = false;
 
+            var tCol = SelaUiTheme.CreateUIObject("Titles", hdr.transform);
+            tCol.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            var tVlg = tCol.AddComponent<VerticalLayoutGroup>();
+            tVlg.spacing = 2f;
+            tVlg.childControlWidth = true;
+            tVlg.childControlHeight = true;
+            SelaUiTheme.CreateText("Tag", tCol.transform, "SELA  ·  REFLEKSI PERJALANAN", 12.5f, SelaUiTheme.Terracotta, FontStyles.Bold);
+            SelaUiTheme.CreateText("Title", tCol.transform, "Tujuh Hari di Kamar 07", 28f, SelaUiTheme.InkDark, FontStyles.Bold);
+
+            SelaUiTheme.CreateStamp(hdr.transform, "SELESAI", SelaUiTheme.SageGreen, -6f);
+            SelaUiTheme.CreateKamar07Plate(hdr.transform);
+
+            // 3 Iconic Journey Stamp Cards (horizontal row)
+            var cardsRow = SelaUiTheme.CreateUIObject("JourneyCardsRow", cardRt);
+            var crLe = cardsRow.AddComponent<LayoutElement>();
+            crLe.minHeight = 216f;
+            crLe.preferredHeight = 224f;
+            var crHlg = cardsRow.AddComponent<HorizontalLayoutGroup>();
+            crHlg.spacing = 18f;
+            crHlg.childControlWidth = true;
+            crHlg.childControlHeight = true;
+            crHlg.childForceExpandWidth = true;
+            crHlg.childForceExpandHeight = true;
+
+            BuildJourneyStatCard(cardsRow.transform, "DURASI SEWA", SelaUiTheme.SageSoft, true, out refCardDaysNum, out refCardDaysBadge, out refCardDaysNote);
+            BuildJourneyStatCard(cardsRow.transform, "BUKTI PORTOFOLIO", SelaUiTheme.CardPaper, false, out refCardEvNum, out refCardEvBadge, out refCardEvNote);
+            BuildJourneyStatCard(cardsRow.transform, "MOMEN RETAKAN", SelaUiTheme.CardPaper, true, out refCardRiftNum, out refCardRiftBadge, out refCardRiftNote);
+
+            // Concise warm Amber closing note + support info
             var content = CreateScrollBody(cardRt);
+            var noteStrip = SelaUiTheme.CreatePanel("ClosingNoteStrip", content, SelaUiTheme.AmberSoft, withGrain: false);
+            SelaUiTheme.AddBorder(noteStrip.gameObject, SelaUiTheme.Ochre, 1f);
+            var nVlg = noteStrip.gameObject.AddComponent<VerticalLayoutGroup>();
+            nVlg.padding = new RectOffset(20, 20, 14, 14);
+            nVlg.spacing = 6f;
+            reflectionDisclaimerText = SelaUiTheme.CreateText("Disclaimer", noteStrip.transform, "", 14.5f, SelaUiTheme.InkDark, FontStyles.Bold);
+            reflectionSupportText = SelaUiTheme.CreateText("Support", noteStrip.transform, "", 14f, SelaUiTheme.MutedInk);
 
-            var sumBox = SelaUiTheme.CreatePanel("SummaryBox", content, SelaUiTheme.PaperCream, withGrain: true);
-            var sVlg = sumBox.gameObject.AddComponent<VerticalLayoutGroup>();
-            sVlg.padding = new RectOffset(22, 22, 18, 18);
-            sVlg.spacing = 6f;
-            SelaUiTheme.CreateText("SumTitle", sumBox.transform, "JEJAK 7 HARI DI KAMAR 07", 14f, SelaUiTheme.SlateAccent, FontStyles.Bold);
-            reflectionSummary = SelaUiTheme.CreateText("SumBody", sumBox.transform, "", 16f, SelaUiTheme.InkDark);
+            // Hidden compact summary reference kept for compatibility
+            reflectionSummary = SelaUiTheme.CreateText("SumBody", content, "", 12f, SelaUiTheme.MutedInk);
+            reflectionSummary.gameObject.SetActive(false);
 
-            var helpBox = SelaUiTheme.CreatePanel("SupportBox", content, SelaUiTheme.SageSoft, withGrain: false);
-            var hVlg = helpBox.gameObject.AddComponent<VerticalLayoutGroup>();
-            hVlg.padding = new RectOffset(22, 22, 18, 18);
-            hVlg.spacing = 8f;
-            SelaUiTheme.CreateText("HelpTitle", helpBox.transform, "CATATAN PENUTUP", 14f, SelaUiTheme.InkDark, FontStyles.Bold);
-            reflectionDisclaimerText = SelaUiTheme.CreateText("Disclaimer", helpBox.transform, "", 15f, SelaUiTheme.MutedInk);
-            reflectionSupportText = SelaUiTheme.CreateText("Support", helpBox.transform, "", 16f, SelaUiTheme.InkDark);
-
+            // Balanced 4-button footer
             var footer = SelaUiTheme.CreateUIObject("ReflectionActions", cardRt);
             var footerLe = footer.AddComponent<LayoutElement>();
-            footerLe.minHeight = 74f;
-            footerLe.preferredHeight = 74f;
+            footerLe.minHeight = 56f;
+            footerLe.preferredHeight = 56f;
             footerLe.flexibleHeight = 0f;
             var hlg = footer.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 12f;
@@ -781,18 +912,53 @@ namespace SELA.UI
             hlg.childForceExpandWidth = true;
             hlg.childForceExpandHeight = true;
 
-            var backBtn = SelaUiTheme.CreateButton("BackEpilogueBtn", footer.transform, "< Baca Epilog", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 15f, 50f);
+            var backBtn = SelaUiTheme.CreateButton("BackEpilogueBtn", footer.transform, "< Epilog", SelaUiTheme.CardPaper, SelaUiTheme.InkDark, 15f, 48f);
             backBtn.onClick.AddListener(OnBackToEpilogueClicked);
 
-            var reviewBtn = SelaUiTheme.CreateButton("ReloadLastBtn", footer.transform, "Tinjau Keputusan Terakhir", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 15f, 50f);
-            reviewBtn.GetComponent<LayoutElement>().minWidth = 245f;
+            var reviewBtn = SelaUiTheme.CreateButton("ReloadLastBtn", footer.transform, "Tinjau Keputusan", SelaUiTheme.CardPaper, SelaUiTheme.InkDark, 15f, 48f);
             reviewBtn.onClick.AddListener(OnReloadBeforeDecisionClicked);
 
-            var restartBtn = SelaUiTheme.CreateButton("NewGameBtn", footer.transform, "Mulai Baru", SelaUiTheme.Terracotta, SelaUiTheme.CardPaper, 15f, 50f);
+            var restartBtn = SelaUiTheme.CreateButton("NewGameBtn", footer.transform, "Mulai Baru", SelaUiTheme.Terracotta, SelaUiTheme.CardPaper, 15f, 48f);
             restartBtn.onClick.AddListener(OnRestartNewGameClicked);
 
-            var menuBtn = SelaUiTheme.CreateButton("MainMenuBtn", footer.transform, "Menu Utama", SelaUiTheme.SlateAccent, SelaUiTheme.CardPaper, 15f, 50f);
+            var menuBtn = SelaUiTheme.CreateButton("MainMenuBtn", footer.transform, "Menu Utama", SelaUiTheme.SlateAccent, SelaUiTheme.CardPaper, 15f, 48f);
             menuBtn.onClick.AddListener(OnReturnMainMenuClicked);
+        }
+
+        static void BuildJourneyStatCard(
+            Transform parent, string label, Color bg, bool useTape,
+            out TMP_Text bigNum, out TMP_Text badgeLabel, out TMP_Text noteText)
+        {
+            var card = SelaUiTheme.CreatePanel("StatCard_" + label, parent, bg, withGrain: true);
+            SelaUiTheme.AddBorder(card.gameObject, SelaUiTheme.CardBorder, 1.5f);
+            SelaUiTheme.AddPaperShadow(card.gameObject, 4f, -5f, 0.22f);
+            if (useTape) SelaUiTheme.AddMaskingTape(card.transform, new Vector2(0.5f, 1f), new Vector2(0f, 2f), 64f, 16f, -3f);
+            else SelaUiTheme.AddBrassClip(card.transform, new Vector2(0.5f, 1f), new Vector2(0f, 2f));
+
+            var vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.padding = new RectOffset(20, 20, 22, 18);
+            vlg.spacing = 10f;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+
+            var top = SelaUiTheme.CreateUIObject("Top", card.transform);
+            var thlg = top.AddComponent<HorizontalLayoutGroup>();
+            thlg.spacing = 6f;
+            thlg.childAlignment = TextAnchor.MiddleLeft;
+            thlg.childControlWidth = true;
+            thlg.childControlHeight = true;
+            thlg.childForceExpandWidth = false;
+
+            var lbl = SelaUiTheme.CreateText("Lbl", top.transform, label, 11f, SelaUiTheme.SlateAccent, FontStyles.Bold);
+            lbl.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            var badge = SelaUiTheme.CreateBadgePill(top.transform, "...", SelaUiTheme.PaperCream, SelaUiTheme.InkDark);
+            badgeLabel = badge.GetComponentInChildren<TMP_Text>();
+
+            bigNum = SelaUiTheme.CreateText("BigNum", card.transform, "0", 38f, SelaUiTheme.InkDark, FontStyles.Bold);
+            noteText = SelaUiTheme.CreateText("Note", card.transform, "", 13.5f, SelaUiTheme.MutedInk);
         }
     }
 }

@@ -74,10 +74,12 @@ namespace SELA.UI
         SaveSystem saveSystem;
         bool isTransitioning;
         GameObject contentNoticePanel;
+        SelaManualSaveModal manualSaveModal;
         CanvasGroup menuControls;
         TMP_Text noticeScaleBtnLabel;
         TMP_Text noticeMotionBtnLabel;
         TMP_Text noticeAtmoBtnLabel;
+        TMP_Text loadCountBadgeText;
 
         void Awake()
         {
@@ -94,8 +96,31 @@ namespace SELA.UI
             Cursor.visible = true;
             Time.timeScale = 1f;
 
+            NormalizeSettingsLabelsAndSliders();
             BindButtons();
             BindSettings();
+        }
+
+        void NormalizeSettingsLabelsAndSliders()
+        {
+            // Hide legacy Ambience slider row when present; merge into Volume SFX.
+            if (ambienceVolumeSlider != null && ambienceVolumeSlider.transform.parent != null)
+                ambienceVolumeSlider.transform.parent.gameObject.SetActive(false);
+
+            RenameRowLabel(bgmVolumeSlider, "Volume Musik");
+            RenameRowLabel(effectsVolumeSlider, "Volume SFX");
+        }
+
+        static void RenameRowLabel(UnityEngine.UI.Slider slider, string newLabel)
+        {
+            if (slider == null || slider.transform.parent == null) return;
+            var texts = slider.transform.parent.GetComponentsInChildren<TMP_Text>(true);
+            for (int i = 0; i < texts.Length; i++)
+            {
+                if (texts[i].name.IndexOf("Val", System.StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                texts[i].text = newLabel;
+                break;
+            }
         }
 
         void Start()
@@ -132,6 +157,9 @@ namespace SELA.UI
             var kb = Keyboard.current;
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
             {
+                if (manualSaveModal != null && manualSaveModal.HandleEscape())
+                    return;
+
                 if (HasOpenSubPanel())
                 {
                     PlayClick();
@@ -192,41 +220,51 @@ namespace SELA.UI
 
         public void RefreshSaveStateUI()
         {
-            var autoRes = saveSystem.LoadAutosave(allowFallbackToDayStart: false);
-            var dayRes = saveSystem.LoadDayStartCheckpoint();
+            bool hasSave = saveSystem.HasAnyManualSave();
+            var top = saveSystem.GetTopManualSlot();
+            int count = saveSystem.GetManualSaveCount();
 
-            bool canContinue = autoRes.Success || dayRes.Success;
-
+            // Per design: Continue & Load DO NOT appear when there is no manual save.
             if (continueButton)
-                continueButton.interactable = canContinue;
+            {
+                continueButton.gameObject.SetActive(hasSave);
+                continueButton.interactable = hasSave;
+            }
 
             if (continueSubtitleText)
             {
-                if (autoRes.Success && autoRes.State != null)
-                    continueSubtitleText.text = $"Hari {autoRes.State.day} · {autoRes.State.FormattedTime}";
-                else if (dayRes.Success && dayRes.State != null)
-                    continueSubtitleText.text = $"Hari {dayRes.State.day} · 08:00";
-                else
-                    continueSubtitleText.text = "Kosong";
+                continueSubtitleText.text = hasSave ? top.HeaderBadge : string.Empty;
             }
 
-            if (autosaveInfoText)
+            if (loadGameButton)
             {
-                autosaveInfoText.text = autoRes.Success && autoRes.State != null
-                    ? $"Hari {autoRes.State.day} · {autoRes.State.FormattedTime} ({autoRes.State.session})  ·  Tenaga {autoRes.State.energy}/4"
-                    : "Belum ada autosave.";
-            }
-            if (loadAutosaveButton)
-                loadAutosaveButton.interactable = autoRes.Success;
+                loadGameButton.gameObject.SetActive(hasSave);
+                loadGameButton.interactable = hasSave;
 
-            if (dayStartInfoText)
-            {
-                dayStartInfoText.text = dayRes.Success && dayRes.State != null
-                    ? $"Hari {dayRes.State.day} · 08:00 (Pagi)"
-                    : "Belum ada simpanan awal hari.";
+                if (loadCountBadgeText == null)
+                {
+                    var texts = loadGameButton.GetComponentsInChildren<TMP_Text>(true);
+                    if (texts.Length > 1) loadCountBadgeText = texts[1];
+                }
+                if (loadCountBadgeText != null)
+                    loadCountBadgeText.text = hasSave ? $"{count} SLOT" : string.Empty;
             }
-            if (loadDayStartButton)
-                loadDayStartButton.interactable = dayRes.Success;
+
+            // Match Figma 01B: when no manual save exists, highlight Mulai Baru as the primary card
+            if (newGameButton != null)
+            {
+                var ngImg = newGameButton.GetComponent<UnityEngine.UI.Image>();
+                if (ngImg != null)
+                {
+                    if (!hasSave)
+                        SelaUiTheme.ApplyFigmaSliced(ngImg, "card_focus_9s", SelaUiTheme.AmberSoft);
+                    else
+                        SelaUiTheme.ApplyFigmaSliced(ngImg, "card_white_9s", new Color(0.96f, 0.92f, 0.84f, 0.01f));
+                }
+            }
+
+            if (manualSaveModal != null && manualSaveModal.IsOpen)
+                manualSaveModal.Refresh();
         }
 
         void SyncSettingsUI()
@@ -237,9 +275,9 @@ namespace SELA.UI
             if (effectsVolumeSlider) effectsVolumeSlider.SetValueWithoutNotify(GameSettings.EffectsVolume);
             if (sensitivitySlider) sensitivitySlider.SetValueWithoutNotify(GameSettings.MouseSensitivity);
             if (fovSlider) fovSlider.SetValueWithoutNotify(GameSettings.FieldOfView);
-            if (invertYToggle) invertYToggle.SetIsOnWithoutNotify(GameSettings.InvertY);
-            if (reduceMotionToggle) reduceMotionToggle.SetIsOnWithoutNotify(GameSettings.ReduceMotion);
-            if (lowAtmosphereToggle) lowAtmosphereToggle.SetIsOnWithoutNotify(GameSettings.LowAtmosphere);
+            if (invertYToggle) { invertYToggle.SetIsOnWithoutNotify(GameSettings.InvertY); invertYToggle.GetComponent<SelaPillSwitch>()?.ApplyVisual(GameSettings.InvertY); }
+            if (reduceMotionToggle) { reduceMotionToggle.SetIsOnWithoutNotify(GameSettings.ReduceMotion); reduceMotionToggle.GetComponent<SelaPillSwitch>()?.ApplyVisual(GameSettings.ReduceMotion); }
+            if (lowAtmosphereToggle) { lowAtmosphereToggle.SetIsOnWithoutNotify(GameSettings.LowAtmosphere); lowAtmosphereToggle.GetComponent<SelaPillSwitch>()?.ApplyVisual(GameSettings.LowAtmosphere); }
             UpdateSettingsLabels();
         }
 
@@ -263,11 +301,7 @@ namespace SELA.UI
         public void OnNewGameClicked()
         {
             PlayClick();
-            if (saveSystem.HasAnySave() && confirmNewGamePanel != null)
-            {
-                ShowOnlyPanel(confirmNewGamePanel);
-                return;
-            }
+            // Manual saves are never overwritten by starting a new run.
             BeginNewGameOrShowNotice();
         }
 
@@ -323,12 +357,15 @@ namespace SELA.UI
             fitter.horizontalFit = UnityEngine.UI.ContentSizeFitter.FitMode.Unconstrained;
             fitter.verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
 
-            SelaUiTheme.CreateText("Tag", card.transform, "INFORMASI KONTEN & PENGATURAN AWAL", 13f, SelaUiTheme.Terracotta, FontStyles.Bold);
-            SelaUiTheme.CreateText("Title", card.transform, "Sebelum Memulai 7 Hari di Kamar 07", 24f, SelaUiTheme.InkDark, FontStyles.Bold);
+            SelaUiTheme.AddMaskingTape(card.transform, new Vector2(0.5f, 1f), new Vector2(0f, 2f), 88f, 22f, -2f);
+            SelaUiTheme.AddDogEar(card.transform, 20f);
+            SelaUiTheme.AddPaperShadow(card.gameObject, 6f, -8f, 0.36f);
+
+            SelaUiTheme.CreateText("Tag", card.transform, "SEBELUM MEMULAI · KAMAR 07", 12f, SelaUiTheme.Terracotta, FontStyles.Bold);
+            SelaUiTheme.CreateText("Title", card.transform, "Atur Kenyamanan Bermainmu", 24f, SelaUiTheme.InkDark, FontStyles.Bold);
             SelaUiTheme.CreateText("Body", card.transform,
-                "SELA adalah cerita interaktif tentang tekanan transisi kerja setelah lulus, keraguan diri, dan hak membaca syarat kerja secara sadar.\n\n" +
-                "Game ini tidak menggunakan jumpscare atau konten kekerasan. Saat tekanan tinggi, beberapa adegan reflektif (Retakan) dapat dilewati kapan saja lewat menu Jeda [Esc], dan seluruh isyarat penting tersedia dalam bentuk teks.",
-                15f, SelaUiTheme.InkDark);
+                "Cerita fiktif tentang tekanan transisi kerja. Tanpa jumpscare — adegan Retakan dapat dilewati kapan saja lewat [Esc].",
+                15f, SelaUiTheme.MutedInk);
 
             var optsRow = SelaUiTheme.CreateUIObject("QuickPrefsRow", card.transform);
             var rowHlg = optsRow.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
@@ -406,19 +443,62 @@ namespace SELA.UI
         public void OnContinueClicked()
         {
             PlayClick();
-            if (!saveSystem.HasAnySave())
+            int topSlot = saveSystem.GetTopManualSlotIndex();
+            if (topSlot < 1)
             {
-                SetToast("Belum ada simpanan yang dapat dilanjutkan.");
+                RefreshSaveStateUI();
+                SetToast("Belum ada simpanan manual yang dapat dilanjutkan.");
                 return;
             }
-            StartGameplay(BootLoadMode.ContinueAutosave);
+            GameSettings.PendingLoadSlotIndex = topSlot;
+            StartGameplay(BootLoadMode.LoadManualSlot);
         }
 
         public void OnOpenLoadPanel()
         {
             PlayClick();
-            RefreshSaveStateUI();
-            ShowOnlyPanel(loadPanel);
+            EnsureManualSaveModal();
+            HideSubPanels();
+            if (menuControls != null) menuControls.interactable = false;
+            manualSaveModal.Open(SelaManualSaveModal.Mode.Load);
+        }
+
+        void EnsureManualSaveModal()
+        {
+            if (manualSaveModal != null) return;
+            var canvas = GetComponentInParent<Canvas>();
+            Transform parent = canvas != null ? canvas.transform : transform;
+            manualSaveModal = new SelaManualSaveModal(
+                parent,
+                saveSystem,
+                onLoadSlot: slot =>
+                {
+                    manualSaveModal.Close();
+                    GameSettings.PendingLoadSlotIndex = slot;
+                    StartGameplay(BootLoadMode.LoadManualSlot);
+                },
+                onSaveSlot: null,
+                onDeleteSlot: slot =>
+                {
+                    RefreshSaveStateUI();
+                    SetToast($"Slot {slot:00} dihapus.");
+                },
+                onClosed: () =>
+                {
+                    if (menuControls != null) menuControls.interactable = true;
+                    RefreshSaveStateUI();
+                    FocusDefaultMenuButton();
+                },
+                playClick: PlayClick);
+
+            if (fadeOverlay != null)
+                fadeOverlay.transform.SetAsLastSibling();
+        }
+
+        void FocusDefaultMenuButton()
+        {
+            bool canCont = continueButton != null && continueButton.gameObject.activeSelf && continueButton.IsInteractable();
+            SelaUiTheme.FocusControl(canCont ? continueButton : newGameButton);
         }
 
         public void OnLoadAutosaveClicked()
@@ -492,12 +572,13 @@ namespace SELA.UI
         {
             HideSubPanels();
             if (menuControls != null) menuControls.interactable = true;
-            SelaUiTheme.FocusControl(continueButton != null && continueButton.IsInteractable() ? continueButton : newGameButton);
+            FocusDefaultMenuButton();
         }
 
         void HideSubPanels()
         {
             if (loadPanel) loadPanel.SetActive(false);
+            if (manualSaveModal != null && manualSaveModal.Root != null) manualSaveModal.Root.SetActive(false);
             if (settingsPanel) settingsPanel.SetActive(false);
             if (creditsPanel) creditsPanel.SetActive(false);
             if (confirmNewGamePanel) confirmNewGamePanel.SetActive(false);
@@ -507,6 +588,7 @@ namespace SELA.UI
         bool HasOpenSubPanel()
         {
             return (loadPanel && loadPanel.activeSelf) ||
+                   (manualSaveModal != null && manualSaveModal.IsOpen) ||
                    (settingsPanel && settingsPanel.activeSelf) ||
                    (creditsPanel && creditsPanel.activeSelf) ||
                    (confirmNewGamePanel && confirmNewGamePanel.activeSelf) ||

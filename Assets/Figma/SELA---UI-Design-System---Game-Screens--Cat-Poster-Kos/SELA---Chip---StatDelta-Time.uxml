@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Chip---StatDelta-Time.uss" />
+    <ui:VisualElement class="sela-chip-statdelta-time">
+        <ui:Label name="text-0" text="2 JAM" class="unity-label sela-chip-statdelta-time__e" />
+    </ui:VisualElement>
+</ui:UXML>

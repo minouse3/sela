@@ -1,0 +1,432 @@
+.sela-button-primary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-accent-slate);
+    border-color: var(--color-accent-slate-dark);
+    color: var(--color-text-on-dark);
+}
+
+.sela-button-primary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-button-secondary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+    color: var(--color-text-primary);
+}
+
+.sela-button-secondary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-button-warm {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-accent-terracotta);
+    border-color: var(--color-accent-terracotta);
+    color: var(--color-text-on-dark);
+}
+
+.sela-button-warm:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-button-danger {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-status-risk);
+    border-color: var(--color-status-risk);
+    color: var(--color-text-on-dark);
+}
+
+.sela-button-danger:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-button-disabled {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-bg-fold);
+    border-color: var(--color-border-default);
+    color: var(--color-text-secondary);
+}
+
+.sela-cat-poster-kos-design-system {
+    width: 1440px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > .sela-cat-poster-kos-design-system {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    width: auto;
+}
+
+.sela-cat-poster-kos-design-system-vars.sela-cat-poster-kos-design-system-vars.sela-cat-poster-kos-design-system-vars.sela-cat-poster-kos-design-system-vars.sela-cat-poster-kos-design-system-vars.sela-cat-poster-kos-design-system-vars {
+    background-color: var(--color-bg-canvas);
+}
+
+.systemheader-vars.systemheader-vars.systemheader-vars.systemheader-vars.systemheader-vars.systemheader-vars {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+.sela-cat-poster-kos-vars.sela-cat-poster-kos-vars.sela-cat-poster-kos-vars.sela-cat-poster-kos-vars.sela-cat-poster-kos-vars.sela-cat-poster-kos-vars {
+    color: var(--color-accent-terracotta);
+}
+
+.ui-design-system-visual-foundation-vars.ui-design-system-visual-foundation-vars.ui-design-system-visual-foundation-vars.ui-design-system-visual-foundation-vars.ui-design-system-visual-foundation-vars.ui-design-system-visual-foundation-vars {
+    color: var(--color-text-on-dark);
+}
+
+.kertas-hangat-matte-tinta-arang-hijau-sudut-terlipat-aksesibilitas-100-150-pada-1280-720-vars.kertas-hangat-matte-tinta-arang-hijau-sudut-terlipat-aksesibilitas-100-150-pada-1280-720-vars.kertas-hangat-matte-tinta-arang-hijau-sudut-terlipat-aksesibilitas-100-150-pada-1280-720-vars.kertas-hangat-matte-tinta-arang-hijau-sudut-terlipat-aksesibilitas-100-150-pada-1280-720-vars.kertas-hangat-matte-tinta-arang-hijau-sudut-terlipat-aksesibilitas-100-150-pada-1280-720-vars.kertas-hangat-matte-tinta-arang-hijau-sudut-terlipat-aksesibilitas-100-150-pada-1280-720-vars {
+    color: var(--color-text-on-dark);
+}
+
+._01-palet-warna-cat-poster-kos-60-kertas-30-hijau-biru-kelabu-10-aksen-hangat-vars._01-palet-warna-cat-poster-kos-60-kertas-30-hijau-biru-kelabu-10-aksen-hangat-vars._01-palet-warna-cat-poster-kos-60-kertas-30-hijau-biru-kelabu-10-aksen-hangat-vars._01-palet-warna-cat-poster-kos-60-kertas-30-hijau-biru-kelabu-10-aksen-hangat-vars._01-palet-warna-cat-poster-kos-60-kertas-30-hijau-biru-kelabu-10-aksen-hangat-vars._01-palet-warna-cat-poster-kos-60-kertas-30-hijau-biru-kelabu-10-aksen-hangat-vars {
+    color: var(--color-accent-terracotta);
+}
+
+.swatch-kertas-beras-vars.swatch-kertas-beras-vars.swatch-kertas-beras-vars.swatch-kertas-beras-vars.swatch-kertas-beras-vars.swatch-kertas-beras-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.rectangle-vars.rectangle-vars.rectangle-vars.rectangle-vars.rectangle-vars.rectangle-vars {
+    background-color: var(--color-bg-canvas);
+    border-color: var(--color-border-ink);
+}
+
+.kertas-beras-vars.kertas-beras-vars.kertas-beras-vars.kertas-beras-vars.kertas-beras-vars.kertas-beras-vars {
+    color: var(--color-text-primary);
+}
+
+.e9ddc4-vars.e9ddc4-vars.e9ddc4-vars.e9ddc4-vars.e9ddc4-vars.e9ddc4-vars {
+    color: var(--color-text-secondary);
+}
+
+.bidang-terang-utama-vars.bidang-terang-utama-vars.bidang-terang-utama-vars.bidang-terang-utama-vars.bidang-terang-utama-vars.bidang-terang-utama-vars {
+    color: var(--color-text-secondary);
+}
+
+.swatch-card-paper-vars.swatch-card-paper-vars.swatch-card-paper-vars.swatch-card-paper-vars.swatch-card-paper-vars.swatch-card-paper-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.rectangle-vars-2.rectangle-vars-2.rectangle-vars-2.rectangle-vars-2.rectangle-vars-2.rectangle-vars-2 {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.card-paper-vars.card-paper-vars.card-paper-vars.card-paper-vars.card-paper-vars.card-paper-vars {
+    color: var(--color-text-primary);
+}
+
+.f8f1e3-vars.f8f1e3-vars.f8f1e3-vars.f8f1e3-vars.f8f1e3-vars.f8f1e3-vars {
+    color: var(--color-text-secondary);
+}
+
+.permukaan-kartu-surat-vars.permukaan-kartu-surat-vars.permukaan-kartu-surat-vars.permukaan-kartu-surat-vars.permukaan-kartu-surat-vars.permukaan-kartu-surat-vars {
+    color: var(--color-text-secondary);
+}
+
+.swatch-hijau-meja-vars.swatch-hijau-meja-vars.swatch-hijau-meja-vars.swatch-hijau-meja-vars.swatch-hijau-meja-vars.swatch-hijau-meja-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.rectangle-vars-3.rectangle-vars-3.rectangle-vars-3.rectangle-vars-3.rectangle-vars-3.rectangle-vars-3 {
+    background-color: var(--color-accent-desk);
+    border-color: var(--color-border-ink);
+}
+
+.hijau-meja-vars.hijau-meja-vars.hijau-meja-vars.hijau-meja-vars.hijau-meja-vars.hijau-meja-vars {
+    color: var(--color-text-primary);
+}
+
+._718579-vars._718579-vars._718579-vars._718579-vars._718579-vars._718579-vars {
+    color: var(--color-text-secondary);
+}
+
+.furnitur-map-vars.furnitur-map-vars.furnitur-map-vars.furnitur-map-vars.furnitur-map-vars.furnitur-map-vars {
+    color: var(--color-text-secondary);
+}
+
+.swatch-tanah-tirai-vars.swatch-tanah-tirai-vars.swatch-tanah-tirai-vars.swatch-tanah-tirai-vars.swatch-tanah-tirai-vars.swatch-tanah-tirai-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.rectangle-vars-4.rectangle-vars-4.rectangle-vars-4.rectangle-vars-4.rectangle-vars-4.rectangle-vars-4 {
+    background-color: var(--color-accent-terracotta);
+    border-color: var(--color-border-ink);
+}
+
+.tanah-tirai-vars.tanah-tirai-vars.tanah-tirai-vars.tanah-tirai-vars.tanah-tirai-vars.tanah-tirai-vars {
+    color: var(--color-text-primary);
+}
+
+.ae7462-vars.ae7462-vars.ae7462-vars.ae7462-vars.ae7462-vars.ae7462-vars {
+    color: var(--color-text-secondary);
+}
+
+.aksen-hangat-tenaga-vars.aksen-hangat-tenaga-vars.aksen-hangat-tenaga-vars.aksen-hangat-tenaga-vars.aksen-hangat-tenaga-vars.aksen-hangat-tenaga-vars {
+    color: var(--color-text-secondary);
+}
+
+.swatch-biru-tinta-vars.swatch-biru-tinta-vars.swatch-biru-tinta-vars.swatch-biru-tinta-vars.swatch-biru-tinta-vars.swatch-biru-tinta-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.rectangle-vars-5.rectangle-vars-5.rectangle-vars-5.rectangle-vars-5.rectangle-vars-5.rectangle-vars-5 {
+    background-color: var(--color-accent-slate);
+    border-color: var(--color-border-ink);
+}
+
+.biru-tinta-vars.biru-tinta-vars.biru-tinta-vars.biru-tinta-vars.biru-tinta-vars.biru-tinta-vars {
+    color: var(--color-text-primary);
+}
+
+._596c80-vars._596c80-vars._596c80-vars._596c80-vars._596c80-vars._596c80-vars {
+    color: var(--color-text-secondary);
+}
+
+.aksi-utama-laptop-vars.aksi-utama-laptop-vars.aksi-utama-laptop-vars.aksi-utama-laptop-vars.aksi-utama-laptop-vars.aksi-utama-laptop-vars {
+    color: var(--color-text-secondary);
+}
+
+.swatch-arang-hijau-vars.swatch-arang-hijau-vars.swatch-arang-hijau-vars.swatch-arang-hijau-vars.swatch-arang-hijau-vars.swatch-arang-hijau-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.rectangle-vars-6.rectangle-vars-6.rectangle-vars-6.rectangle-vars-6.rectangle-vars-6.rectangle-vars-6 {
+    background-color: var(--color-bg-dark-chrome);
+    border-color: var(--color-border-ink);
+}
+
+.arang-hijau-vars.arang-hijau-vars.arang-hijau-vars.arang-hijau-vars.arang-hijau-vars.arang-hijau-vars {
+    color: var(--color-text-primary);
+}
+
+._303e38-vars._303e38-vars._303e38-vars._303e38-vars._303e38-vars._303e38-vars {
+    color: var(--color-text-secondary);
+}
+
+.teks-chrome-header-vars.teks-chrome-header-vars.teks-chrome-header-vars.teks-chrome-header-vars.teks-chrome-header-vars.teks-chrome-header-vars {
+    color: var(--color-text-secondary);
+}
+
+.swatch-kuning-kusam-vars.swatch-kuning-kusam-vars.swatch-kuning-kusam-vars.swatch-kuning-kusam-vars.swatch-kuning-kusam-vars.swatch-kuning-kusam-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.rectangle-vars-7.rectangle-vars-7.rectangle-vars-7.rectangle-vars-7.rectangle-vars-7.rectangle-vars-7 {
+    background-color: var(--color-accent-gold);
+    border-color: var(--color-border-ink);
+}
+
+.kuning-kusam-vars.kuning-kusam-vars.kuning-kusam-vars.kuning-kusam-vars.kuning-kusam-vars.kuning-kusam-vars {
+    color: var(--color-text-primary);
+}
+
+.c2a262-vars.c2a262-vars.c2a262-vars.c2a262-vars.c2a262-vars.c2a262-vars {
+    color: var(--color-text-secondary);
+}
+
+.kunci-07-pilihan-aktif-vars.kunci-07-pilihan-aktif-vars.kunci-07-pilihan-aktif-vars.kunci-07-pilihan-aktif-vars.kunci-07-pilihan-aktif-vars.kunci-07-pilihan-aktif-vars {
+    color: var(--color-text-secondary);
+}
+
+.swatch-merah-risiko-vars.swatch-merah-risiko-vars.swatch-merah-risiko-vars.swatch-merah-risiko-vars.swatch-merah-risiko-vars.swatch-merah-risiko-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.rectangle-vars-8.rectangle-vars-8.rectangle-vars-8.rectangle-vars-8.rectangle-vars-8.rectangle-vars-8 {
+    background-color: var(--color-status-risk);
+    border-color: var(--color-border-ink);
+}
+
+.merah-risiko-vars.merah-risiko-vars.merah-risiko-vars.merah-risiko-vars.merah-risiko-vars.merah-risiko-vars {
+    color: var(--color-text-primary);
+}
+
+.c45c3e-vars.c45c3e-vars.c45c3e-vars.c45c3e-vars.c45c3e-vars.c45c3e-vars {
+    color: var(--color-text-secondary);
+}
+
+.hanya-kontrak-berisiko-vars.hanya-kontrak-berisiko-vars.hanya-kontrak-berisiko-vars.hanya-kontrak-berisiko-vars.hanya-kontrak-berisiko-vars.hanya-kontrak-berisiko-vars {
+    color: var(--color-text-secondary);
+}
+
+._02-tipografi-resmi-noto-sans-1-keluarga-font-dukungan-penuh-bahasa-indonesia-skala-150-vars._02-tipografi-resmi-noto-sans-1-keluarga-font-dukungan-penuh-bahasa-indonesia-skala-150-vars._02-tipografi-resmi-noto-sans-1-keluarga-font-dukungan-penuh-bahasa-indonesia-skala-150-vars._02-tipografi-resmi-noto-sans-1-keluarga-font-dukungan-penuh-bahasa-indonesia-skala-150-vars._02-tipografi-resmi-noto-sans-1-keluarga-font-dukungan-penuh-bahasa-indonesia-skala-150-vars._02-tipografi-resmi-noto-sans-1-keluarga-font-dukungan-penuh-bahasa-indonesia-skala-150-vars {
+    color: var(--color-accent-terracotta);
+}
+
+.typecard-vars.typecard-vars.typecard-vars.typecard-vars.typecard-vars.typecard-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.display-title-vars.display-title-vars.display-title-vars.display-title-vars.display-title-vars.display-title-vars {
+    color: var(--color-text-secondary);
+}
+
+.s-e-l-a-tujuh-hari-di-kamar-07-vars.s-e-l-a-tujuh-hari-di-kamar-07-vars.s-e-l-a-tujuh-hari-di-kamar-07-vars.s-e-l-a-tujuh-hari-di-kamar-07-vars.s-e-l-a-tujuh-hari-di-kamar-07-vars.s-e-l-a-tujuh-hari-di-kamar-07-vars {
+    color: var(--color-text-primary);
+}
+
+.heading-h1-vars.heading-h1-vars.heading-h1-vars.heading-h1-vars.heading-h1-vars.heading-h1-vars {
+    color: var(--color-text-secondary);
+}
+
+.tentukan-langkahmu-selanjutnya-28px-bold-vars.tentukan-langkahmu-selanjutnya-28px-bold-vars.tentukan-langkahmu-selanjutnya-28px-bold-vars.tentukan-langkahmu-selanjutnya-28px-bold-vars.tentukan-langkahmu-selanjutnya-28px-bold-vars.tentukan-langkahmu-selanjutnya-28px-bold-vars {
+    color: var(--color-text-primary);
+}
+
+.heading-h2-vars.heading-h2-vars.heading-h2-vars.heading-h2-vars.heading-h2-vars.heading-h2-vars {
+    color: var(--color-text-secondary);
+}
+
+.studio-lajur-junior-ui-assistant-20px-bold-vars.studio-lajur-junior-ui-assistant-20px-bold-vars.studio-lajur-junior-ui-assistant-20px-bold-vars.studio-lajur-junior-ui-assistant-20px-bold-vars.studio-lajur-junior-ui-assistant-20px-bold-vars.studio-lajur-junior-ui-assistant-20px-bold-vars {
+    color: var(--color-text-primary);
+}
+
+.body-large-vars.body-large-vars.body-large-vars.body-large-vars.body-large-vars.body-large-vars {
+    color: var(--color-text-secondary);
+}
+
+.pagi-hari-8-datang-lebih-tenang-dari-yang-kubayangkan-18px-regular-vars.pagi-hari-8-datang-lebih-tenang-dari-yang-kubayangkan-18px-regular-vars.pagi-hari-8-datang-lebih-tenang-dari-yang-kubayangkan-18px-regular-vars.pagi-hari-8-datang-lebih-tenang-dari-yang-kubayangkan-18px-regular-vars.pagi-hari-8-datang-lebih-tenang-dari-yang-kubayangkan-18px-regular-vars.pagi-hari-8-datang-lebih-tenang-dari-yang-kubayangkan-18px-regular-vars {
+    color: var(--color-text-primary);
+}
+
+.body-regular-vars.body-regular-vars.body-regular-vars.body-regular-vars.body-regular-vars.body-regular-vars {
+    color: var(--color-text-secondary);
+}
+
+.susun-bukti-kerja-yang-rapi-dan-bisa-dipertanggungjawabkan-saat-wawancara-15px-regular-vars.susun-bukti-kerja-yang-rapi-dan-bisa-dipertanggungjawabkan-saat-wawancara-15px-regular-vars.susun-bukti-kerja-yang-rapi-dan-bisa-dipertanggungjawabkan-saat-wawancara-15px-regular-vars.susun-bukti-kerja-yang-rapi-dan-bisa-dipertanggungjawabkan-saat-wawancara-15px-regular-vars.susun-bukti-kerja-yang-rapi-dan-bisa-dipertanggungjawabkan-saat-wawancara-15px-regular-vars.susun-bukti-kerja-yang-rapi-dan-bisa-dipertanggungjawabkan-saat-wawancara-15px-regular-vars {
+    color: var(--color-text-primary);
+}
+
+.caption-vars.caption-vars.caption-vars.caption-vars.caption-vars.caption-vars {
+    color: var(--color-text-secondary);
+}
+
+.hari-4-13-00-siang-tenaga-3-4-tekanan-2-6-13px-medium-vars.hari-4-13-00-siang-tenaga-3-4-tekanan-2-6-13px-medium-vars.hari-4-13-00-siang-tenaga-3-4-tekanan-2-6-13px-medium-vars.hari-4-13-00-siang-tenaga-3-4-tekanan-2-6-13px-medium-vars.hari-4-13-00-siang-tenaga-3-4-tekanan-2-6-13px-medium-vars.hari-4-13-00-siang-tenaga-3-4-tekanan-2-6-13px-medium-vars {
+    color: var(--color-text-primary);
+}
+
+._03-komponen-inti-motif-visual-dog-ear-pelat-07-meter-stat-lencana-tombol-vars._03-komponen-inti-motif-visual-dog-ear-pelat-07-meter-stat-lencana-tombol-vars._03-komponen-inti-motif-visual-dog-ear-pelat-07-meter-stat-lencana-tombol-vars._03-komponen-inti-motif-visual-dog-ear-pelat-07-meter-stat-lencana-tombol-vars._03-komponen-inti-motif-visual-dog-ear-pelat-07-meter-stat-lencana-tombol-vars._03-komponen-inti-motif-visual-dog-ear-pelat-07-meter-stat-lencana-tombol-vars {
+    color: var(--color-accent-terracotta);
+}
+
+.metersandmotifs-vars.metersandmotifs-vars.metersandmotifs-vars.metersandmotifs-vars.metersandmotifs-vars.metersandmotifs-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.stat-meters-motif-kamar-07-vars.stat-meters-motif-kamar-07-vars.stat-meters-motif-kamar-07-vars.stat-meters-motif-kamar-07-vars.stat-meters-motif-kamar-07-vars.stat-meters-motif-kamar-07-vars {
+    color: var(--color-accent-slate);
+}
+
+.kondisi-permainan-bukan-diagnosis-vars.kondisi-permainan-bukan-diagnosis-vars.kondisi-permainan-bukan-diagnosis-vars.kondisi-permainan-bukan-diagnosis-vars.kondisi-permainan-bukan-diagnosis-vars.kondisi-permainan-bukan-diagnosis-vars {
+    color: var(--color-text-secondary);
+}
+
+.interaksi-vars.interaksi-vars.interaksi-vars.interaksi-vars.interaksi-vars.interaksi-vars {
+    color: var(--color-text-primary);
+}
+
+.catatan-vars.catatan-vars.catatan-vars.catatan-vars.catatan-vars.catatan-vars {
+    color: var(--color-text-primary);
+}
+
+.ponsel-vars.ponsel-vars.ponsel-vars.ponsel-vars.ponsel-vars.ponsel-vars {
+    color: var(--color-text-primary);
+}
+
+.kembali-vars.kembali-vars.kembali-vars.kembali-vars.kembali-vars.kembali-vars {
+    color: var(--color-text-primary);
+}
+
+.buttonsandbadges-vars.buttonsandbadges-vars.buttonsandbadges-vars.buttonsandbadges-vars.buttonsandbadges-vars.buttonsandbadges-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.status-badges-button-variants-vars.status-badges-button-variants-vars.status-badges-button-variants-vars.status-badges-button-variants-vars.status-badges-button-variants-vars.status-badges-button-variants-vars {
+    color: var(--color-accent-slate);
+}
+

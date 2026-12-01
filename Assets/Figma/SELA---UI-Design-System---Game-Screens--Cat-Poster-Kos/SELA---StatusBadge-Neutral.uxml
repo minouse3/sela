@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---StatusBadge-Neutral.uss" />
+    <ui:VisualElement class="sela-statusbadge-neutral">
+        <ui:Label name="text-0" text="Tahap 1/2" class="unity-label sela-statusbadge-neutral__e" />
+    </ui:VisualElement>
+</ui:UXML>

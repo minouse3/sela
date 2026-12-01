@@ -69,10 +69,13 @@ public class GameLoopController : MonoBehaviour
         if (Instance != null && Instance.State != null && Instance.State.activeRiftIndex > 0)
             resolvedIndex = Instance.State.activeRiftIndex;
 
+        if (Instance != null && Instance.State != null)
+            GameSettings.PendingRiftStateJson = JsonUtility.ToJson(Instance.State);
+
         GameSettings.PendingRiftSceneIndex = 0;
         GameSettings.PendingCompletedRiftIndex = Mathf.Clamp(resolvedIndex, 1, 3);
         GameSettings.PendingCompletedRiftSkipped = skippedViaHelp;
-        GameSettings.PendingBootMode = BootLoadMode.ContinueAutosave;
+        GameSettings.PendingBootMode = BootLoadMode.Default;
 
         Time.timeScale = 1f;
         PlayerInteractor.Blocked = false;
@@ -96,7 +99,7 @@ public class GameLoopController : MonoBehaviour
         IsLoadingRiftScene = false;
 
         GameSettings.ApplyAudio();
-        Engine = new GameLoopEngine();
+        Engine = new GameLoopEngine { AutoSaveEnabled = false };
         Engine.OnStateChanged += HandleStateChanged;
         if (!IsInRiftScene)
             Engine.OnRiftTriggered += HandleRiftTriggered;
@@ -125,9 +128,17 @@ public class GameLoopController : MonoBehaviour
 
         if (IsInRiftScene)
         {
-            // Never overwrite saves while loading a standalone Retakan scene.
-            if (Engine.Save.HasAnySave())
-                Engine.LoadAutosave(true);
+            // Restore in-memory Rift transition state without touching manual saves.
+            if (!string.IsNullOrEmpty(GameSettings.PendingRiftStateJson))
+            {
+                var restored = JsonUtility.FromJson<GameState>(GameSettings.PendingRiftStateJson);
+                if (restored != null)
+                    Engine.RestoreStateInMemory(restored);
+                else
+                    Engine.StartNewGame(saveInitialCheckpoints: false);
+            }
+            else if (Engine.Save.HasAnyManualSave())
+                Engine.LoadTopManualSlot();
             else
                 Engine.StartNewGame(saveInitialCheckpoints: false);
 
@@ -143,25 +154,48 @@ public class GameLoopController : MonoBehaviour
         }
 
         BootLoadMode boot = GameSettings.PendingBootMode;
+        int requestedSlot = GameSettings.PendingLoadSlotIndex;
+        string riftReturnJson = GameSettings.PendingRiftStateJson;
         GameSettings.PendingBootMode = BootLoadMode.Default;
+        GameSettings.PendingLoadSlotIndex = -1;
+        GameSettings.PendingRiftStateJson = null;
 
         int completedRift = GameSettings.PendingCompletedRiftIndex;
         bool completedSkipped = GameSettings.PendingCompletedRiftSkipped;
         GameSettings.PendingCompletedRiftIndex = 0;
         GameSettings.PendingCompletedRiftSkipped = false;
 
-        if (boot == BootLoadMode.NewGame)
+        if (!string.IsNullOrEmpty(riftReturnJson))
         {
-            Engine.StartNewGame(saveInitialCheckpoints: true);
+            var restored = JsonUtility.FromJson<GameState>(riftReturnJson);
+            if (restored != null) Engine.RestoreStateInMemory(restored);
+            else Engine.StartNewGame(saveInitialCheckpoints: false);
         }
-        else if (boot == BootLoadMode.ContinueAutosave && Engine.Save.HasAnySave())
-            Engine.LoadAutosave(true);
+        else if (boot == BootLoadMode.NewGame)
+        {
+            Engine.StartNewGame(saveInitialCheckpoints: false);
+        }
+        else if (boot == BootLoadMode.LoadManualSlot && requestedSlot > 0)
+        {
+            var res = Engine.LoadManualSlot(requestedSlot);
+            if (!res.Success) Engine.StartNewGame(saveInitialCheckpoints: false);
+        }
+        else if (boot == BootLoadMode.ContinueAutosave && Engine.Save.HasAnyManualSave())
+        {
+            Engine.LoadTopManualSlot();
+        }
         else if (boot == BootLoadMode.LoadDayStart && Engine.Save.HasDayStartCheckpoint())
+        {
             Engine.LoadDayStartCheckpoint();
-        else if (autoLoadSaveOnStart && Engine.Save.HasAnySave())
-            Engine.LoadAutosave(true);
+        }
+        else if (autoLoadSaveOnStart && Engine.Save.HasAnyManualSave())
+        {
+            Engine.LoadTopManualSlot();
+        }
         else
-            Engine.StartNewGame(saveInitialCheckpoints: !Engine.Save.HasAnySave());
+        {
+            Engine.StartNewGame(saveInitialCheckpoints: false);
+        }
 
         if (completedRift > 0)
         {
@@ -275,6 +309,8 @@ public class GameLoopController : MonoBehaviour
         screenFadeAlpha = 1f;
 
         yield return new WaitForSecondsRealtime(RiftSceneGuard.HoldDuration(0.75f));
+        if (State != null)
+            GameSettings.PendingRiftStateJson = JsonUtility.ToJson(State);
         GameSettings.PendingRiftSceneIndex = riftIndex;
         Time.timeScale = 1f;
         PlayerInteractor.Blocked = false;

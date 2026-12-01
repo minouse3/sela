@@ -11,6 +11,8 @@ namespace SELA.UI
         public static SleepMenuController Instance { get; private set; }
         public static bool IsOpen { get; private set; }
         public static bool IsSleeping { get; private set; }
+        public static float SleepOverlayAlpha { get; private set; }
+        public static string CurrentWakeCaption { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
@@ -18,6 +20,8 @@ namespace SELA.UI
             Instance = null;
             IsOpen = false;
             IsSleeping = false;
+            SleepOverlayAlpha = 0f;
+            CurrentWakeCaption = null;
         }
 
         [Header("Panels & Fade")]
@@ -63,13 +67,62 @@ namespace SELA.UI
             if (morningButton) morningButton.onClick.AddListener(() => OnChooseSleep(SleepTarget.UntilMorning));
             if (cancelButton) cancelButton.onClick.AddListener(CloseDialog);
 
-            if (dialogRoot) dialogRoot.SetActive(false);
+            if (dialogRoot)
+            {
+                ApplyFigmaV2SleepCraft();
+                dialogRoot.SetActive(false);
+            }
             if (fadeOverlay)
             {
                 fadeOverlay.alpha = 0f;
                 fadeOverlay.blocksRaycasts = false;
                 fadeOverlay.gameObject.SetActive(false);
             }
+        }
+
+        void ApplyFigmaV2SleepCraft()
+        {
+            if (dialogRoot == null) return;
+            var imgs = dialogRoot.GetComponentsInChildren<UnityEngine.UI.Image>(true);
+            for (int i = 0; i < imgs.Length; i++)
+            {
+                var img = imgs[i];
+                if (img == null) continue;
+                if (img.name == "DogEar")
+                {
+                    img.gameObject.SetActive(false);
+                    continue;
+                }
+                if (img.name == "SleepSheet" || (img.color.a >= 0.85f && img.rectTransform.rect.width >= 380f))
+                {
+                    SelaUiTheme.ApplyFigmaSliced(img, "card_manila_9s", Color.white);
+                    var ol = img.GetComponent<UnityEngine.UI.Outline>();
+                    if (ol != null) ol.enabled = false;
+                    if (img.transform.Find("Craft_BrassClip") == null)
+                        SelaUiTheme.AddBrassClip(img.transform, new Vector2(1f, 1f), new Vector2(-42f, 4f), 34f, 34f);
+                    SelaUiTheme.AddPaperShadow(img.gameObject, 6f, -8f, 0.36f);
+                }
+            }
+
+            StyleSleepCardBtn(noonButton, "card_paper_9s");
+            StyleSleepCardBtn(nightButton, "card_paper_9s");
+            StyleSleepCardBtn(morningButton, "card_focus_9s");
+            StyleSleepCardBtn(cancelButton, "btn_secondary_9s");
+        }
+
+        static void StyleSleepCardBtn(UnityEngine.UI.Button btn, string figmaSprite)
+        {
+            if (btn == null) return;
+            var img = btn.GetComponent<UnityEngine.UI.Image>();
+            if (img != null) SelaUiTheme.ApplyFigmaSliced(img, figmaSprite, Color.white);
+            var colors = btn.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(0.95f, 0.93f, 0.88f, 1f);
+            colors.pressedColor = new Color(0.86f, 0.84f, 0.79f, 1f);
+            colors.selectedColor = new Color(0.96f, 0.94f, 0.89f, 1f);
+            btn.colors = colors;
+            var oldOutline = btn.GetComponent<UnityEngine.UI.Outline>();
+            if (oldOutline != null) oldOutline.enabled = false;
         }
 
         void Start()
@@ -137,9 +190,11 @@ namespace SELA.UI
             Cursor.visible = true;
 
             RefreshOptions();
-            if (dialogRoot) dialogRoot.SetActive(true);
-            FocusOptions();
+            if (dialogRoot) dialogRoot.SetActive(!GameSettings.UseFigmaToolkitUI);
+            if (!GameSettings.UseFigmaToolkitUI) FocusOptions();
         }
+
+        public void ChooseSleep(SleepTarget target) => OnChooseSleep(target);
 
         internal void FocusOptions()
         {
@@ -207,9 +262,12 @@ namespace SELA.UI
             }
             else
             {
-                string miss = p.WillMissScheduledInterview ? "  ·  Lewatkan interview!" : "";
-                string note = !string.IsNullOrEmpty(p.PressureNote) ? $"  ·  {p.PressureNote}" : "";
-                detailTxt.text = $"Tenaga {p.EnergyBefore}→{p.EnergyAfter}  ·  Tekanan {p.PressureBefore}→{p.PressureAfter}{miss}{note}";
+                int eDelta = p.EnergyAfter - p.EnergyBefore;
+                int pDelta = p.PressureAfter - p.PressureBefore;
+                string eStr = eDelta >= 0 ? $"+{eDelta} TENAGA" : $"{eDelta} TENAGA";
+                string pStr = pDelta >= 0 ? $"+{pDelta} TEKANAN" : $"{pDelta} TEKANAN";
+                string miss = p.WillMissScheduledInterview ? "  ·  [GUGUR INTERVIEW]" : "";
+                detailTxt.text = $"{eStr}  ·  {pStr}{miss}";
             }
         }
 
@@ -231,6 +289,8 @@ namespace SELA.UI
         IEnumerator SleepRoutine(SleepTarget target)
         {
             IsSleeping = true;
+            CurrentWakeCaption = string.Empty;
+            SleepOverlayAlpha = 0f;
             PlayerInteractor.Blocked = true;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -238,7 +298,17 @@ namespace SELA.UI
             float fadeTime = GameSettings.ReduceMotion ? 0.05f : fadeDuration;
             float holdTime = GameSettings.ReduceMotion ? 0.35f : holdBlackDuration;
 
-            if (fadeOverlay)
+            if (GameSettings.UseFigmaToolkitUI)
+            {
+                if (fadeOverlay)
+                {
+                    fadeOverlay.alpha = 0f;
+                    fadeOverlay.blocksRaycasts = false;
+                    fadeOverlay.gameObject.SetActive(false);
+                }
+                yield return FadeToolkitAlpha(0f, 1f, fadeTime);
+            }
+            else if (fadeOverlay)
             {
                 fadeOverlay.gameObject.SetActive(true);
                 fadeOverlay.blocksRaycasts = true;
@@ -248,8 +318,12 @@ namespace SELA.UI
 
             var res = GameLoopController.Instance.Engine.SleepUntil(target);
 
-            if (wakeCaptionText && res.Executed)
-                wakeCaptionText.text = res.WakeCaption;
+            if (res.Executed)
+            {
+                CurrentWakeCaption = res.WakeCaption;
+                if (wakeCaptionText && !GameSettings.UseFigmaToolkitUI)
+                    wakeCaptionText.text = res.WakeCaption;
+            }
 
             yield return new WaitForSecondsRealtime(holdTime);
 
@@ -258,13 +332,19 @@ namespace SELA.UI
             if (seat != null && seat.pose == SeatInteraction.Pose.Kasur && !res.OpenedFinalDecision)
                 seat.StandUp();
 
-            if (fadeOverlay)
+            if (GameSettings.UseFigmaToolkitUI)
+            {
+                yield return FadeToolkitAlpha(1f, 0f, fadeTime);
+            }
+            else if (fadeOverlay)
             {
                 yield return FadeAlpha(1f, 0f, fadeTime);
                 fadeOverlay.blocksRaycasts = false;
                 fadeOverlay.gameObject.SetActive(false);
             }
 
+            CurrentWakeCaption = null;
+            SleepOverlayAlpha = 0f;
             IsSleeping = false;
 
             // If FinalDecision / Rift / Jeda opened, CoreLoopDebugUI takes over cursor/blocking.
@@ -277,6 +357,23 @@ namespace SELA.UI
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
             }
+        }
+
+        IEnumerator FadeToolkitAlpha(float from, float to, float duration)
+        {
+            if (duration <= 0f)
+            {
+                SleepOverlayAlpha = to;
+                yield break;
+            }
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.unscaledDeltaTime / duration;
+                SleepOverlayAlpha = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
+                yield return null;
+            }
+            SleepOverlayAlpha = to;
         }
 
         IEnumerator FadeAlpha(float from, float to, float duration)

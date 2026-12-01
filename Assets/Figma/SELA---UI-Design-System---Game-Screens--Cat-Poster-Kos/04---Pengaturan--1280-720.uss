@@ -1,0 +1,226 @@
+.sela-button-primary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-accent-slate);
+    border-color: var(--color-accent-slate-dark);
+    color: var(--color-text-on-dark);
+}
+
+.sela-button-primary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+._04-pengaturan-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._04-pengaturan-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+.dimbackdrop-vars-3.dimbackdrop-vars-3.dimbackdrop-vars-3.dimbackdrop-vars-3.dimbackdrop-vars-3.dimbackdrop-vars-3 {
+    background-color: var(--color-bg-backdrop);
+}
+
+.settingscard-vars.settingscard-vars.settingscard-vars.settingscard-vars.settingscard-vars.settingscard-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.pengaturan-vars-2.pengaturan-vars-2.pengaturan-vars-2.pengaturan-vars-2.pengaturan-vars-2.pengaturan-vars-2 {
+    color: var(--color-text-primary);
+}
+
+.rectangle-vars-11.rectangle-vars-11.rectangle-vars-11.rectangle-vars-11.rectangle-vars-11.rectangle-vars-11 {
+    background-color: var(--color-border-default);
+}
+
+.volume-utama-vars.volume-utama-vars.volume-utama-vars.volume-utama-vars.volume-utama-vars.volume-utama-vars {
+    color: var(--color-text-primary);
+}
+
+.rectangle-vars-12.rectangle-vars-12.rectangle-vars-12.rectangle-vars-12.rectangle-vars-12.rectangle-vars-12 {
+    background-color: var(--color-bg-fold);
+}
+
+.rectangle-vars-13.rectangle-vars-13.rectangle-vars-13.rectangle-vars-13.rectangle-vars-13.rectangle-vars-13 {
+    background-color: var(--color-accent-slate);
+}
+
+.rectangle-vars-14.rectangle-vars-14.rectangle-vars-14.rectangle-vars-14.rectangle-vars-14.rectangle-vars-14 {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+._85-vars._85-vars._85-vars._85-vars._85-vars._85-vars {
+    color: var(--color-text-primary);
+}
+
+.volume-musik-vars.volume-musik-vars.volume-musik-vars.volume-musik-vars.volume-musik-vars.volume-musik-vars {
+    color: var(--color-text-primary);
+}
+
+.rectangle-vars-15.rectangle-vars-15.rectangle-vars-15.rectangle-vars-15.rectangle-vars-15.rectangle-vars-15 {
+    background-color: var(--color-bg-fold);
+}
+
+.rectangle-vars-16.rectangle-vars-16.rectangle-vars-16.rectangle-vars-16.rectangle-vars-16.rectangle-vars-16 {
+    background-color: var(--color-accent-slate);
+}
+
+.rectangle-vars-17.rectangle-vars-17.rectangle-vars-17.rectangle-vars-17.rectangle-vars-17.rectangle-vars-17 {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+._100-vars-2._100-vars-2._100-vars-2._100-vars-2._100-vars-2._100-vars-2 {
+    color: var(--color-text-primary);
+}
+
+.volume-sfx-vars.volume-sfx-vars.volume-sfx-vars.volume-sfx-vars.volume-sfx-vars.volume-sfx-vars {
+    color: var(--color-text-primary);
+}
+
+.rectangle-vars-18.rectangle-vars-18.rectangle-vars-18.rectangle-vars-18.rectangle-vars-18.rectangle-vars-18 {
+    background-color: var(--color-bg-fold);
+}
+
+.rectangle-vars-19.rectangle-vars-19.rectangle-vars-19.rectangle-vars-19.rectangle-vars-19.rectangle-vars-19 {
+    background-color: var(--color-accent-slate);
+}
+
+.rectangle-vars-20.rectangle-vars-20.rectangle-vars-20.rectangle-vars-20.rectangle-vars-20.rectangle-vars-20 {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+._100-vars-3._100-vars-3._100-vars-3._100-vars-3._100-vars-3._100-vars-3 {
+    color: var(--color-text-primary);
+}
+
+.sensitivitas-vars.sensitivitas-vars.sensitivitas-vars.sensitivitas-vars.sensitivitas-vars.sensitivitas-vars {
+    color: var(--color-text-primary);
+}
+
+.rectangle-vars-21.rectangle-vars-21.rectangle-vars-21.rectangle-vars-21.rectangle-vars-21.rectangle-vars-21 {
+    background-color: var(--color-bg-fold);
+}
+
+.rectangle-vars-22.rectangle-vars-22.rectangle-vars-22.rectangle-vars-22.rectangle-vars-22.rectangle-vars-22 {
+    background-color: var(--color-accent-slate);
+}
+
+.rectangle-vars-23.rectangle-vars-23.rectangle-vars-23.rectangle-vars-23.rectangle-vars-23.rectangle-vars-23 {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+._0-10-vars._0-10-vars._0-10-vars._0-10-vars._0-10-vars._0-10-vars {
+    color: var(--color-text-primary);
+}
+
+.fov-vars.fov-vars.fov-vars.fov-vars.fov-vars.fov-vars {
+    color: var(--color-text-primary);
+}
+
+.rectangle-vars-24.rectangle-vars-24.rectangle-vars-24.rectangle-vars-24.rectangle-vars-24.rectangle-vars-24 {
+    background-color: var(--color-bg-fold);
+}
+
+.rectangle-vars-25.rectangle-vars-25.rectangle-vars-25.rectangle-vars-25.rectangle-vars-25.rectangle-vars-25 {
+    background-color: var(--color-accent-slate);
+}
+
+.rectangle-vars-26.rectangle-vars-26.rectangle-vars-26.rectangle-vars-26.rectangle-vars-26.rectangle-vars-26 {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+._65-vars._65-vars._65-vars._65-vars._65-vars._65-vars {
+    color: var(--color-text-primary);
+}
+
+.balik-sumbu-y-vars.balik-sumbu-y-vars.balik-sumbu-y-vars.balik-sumbu-y-vars.balik-sumbu-y-vars.balik-sumbu-y-vars {
+    color: var(--color-text-primary);
+}
+
+.switch-vars.switch-vars.switch-vars.switch-vars.switch-vars.switch-vars {
+    background-color: var(--color-bg-fold);
+}
+
+.mati-vars.mati-vars.mati-vars.mati-vars.mati-vars.mati-vars {
+    color: var(--color-text-secondary);
+}
+
+.kurangi-gerak-kamera-vars.kurangi-gerak-kamera-vars.kurangi-gerak-kamera-vars.kurangi-gerak-kamera-vars.kurangi-gerak-kamera-vars.kurangi-gerak-kamera-vars {
+    color: var(--color-text-primary);
+}
+
+.switch-vars-2.switch-vars-2.switch-vars-2.switch-vars-2.switch-vars-2.switch-vars-2 {
+    background-color: var(--color-accent-sage);
+}
+
+.aktif-vars.aktif-vars.aktif-vars.aktif-vars.aktif-vars.aktif-vars {
+    color: var(--color-text-on-dark);
+}
+
+.atmosfer-tenang-vars.atmosfer-tenang-vars.atmosfer-tenang-vars.atmosfer-tenang-vars.atmosfer-tenang-vars.atmosfer-tenang-vars {
+    color: var(--color-text-primary);
+}
+
+.switch-vars-3.switch-vars-3.switch-vars-3.switch-vars-3.switch-vars-3.switch-vars-3 {
+    background-color: var(--color-bg-fold);
+}
+
+.mati-vars-2.mati-vars-2.mati-vars-2.mati-vars-2.mati-vars-2.mati-vars-2 {
+    color: var(--color-text-secondary);
+}
+
+.ukuran-teks-vars-3.ukuran-teks-vars-3.ukuran-teks-vars-3.ukuran-teks-vars-3.ukuran-teks-vars-3.ukuran-teks-vars-3 {
+    color: var(--color-text-primary);
+}
+
+._100-vars-4._100-vars-4._100-vars-4._100-vars-4._100-vars-4._100-vars-4 {
+    background-color: var(--color-accent-slate);
+    border-color: var(--color-border-ink);
+}
+
+._100-vars-5._100-vars-5._100-vars-5._100-vars-5._100-vars-5._100-vars-5 {
+    color: var(--color-text-on-dark);
+}
+
+._125-vars._125-vars._125-vars._125-vars._125-vars._125-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-ink);
+}
+
+._125-vars-2._125-vars-2._125-vars-2._125-vars-2._125-vars-2._125-vars-2 {
+    color: var(--color-text-primary);
+}
+
+._150-vars._150-vars._150-vars._150-vars._150-vars._150-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-ink);
+}
+
+._150-vars-2._150-vars-2._150-vars-2._150-vars-2._150-vars-2._150-vars-2 {
+    color: var(--color-text-primary);
+}
+

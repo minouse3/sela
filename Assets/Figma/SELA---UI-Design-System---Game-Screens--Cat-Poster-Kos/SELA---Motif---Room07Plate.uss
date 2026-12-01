@@ -1,0 +1,53 @@
+.sela-motif-room07plate {
+    width: 112px;
+    height: 36px;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 11px;
+    -unity-font-style: bold;
+    letter-spacing: 0.66px;
+    white-space: nowrap;
+    color: var(--color-text-primary);
+}
+
+.sela-motif-room07plate__e.sela-motif-room07plate__e.sela-motif-room07plate__e.sela-motif-room07plate__e.sela-motif-room07plate__e.sela-motif-room07plate__e.sela-motif-room07plate__e {
+    width: 96px;
+    height: 36px;
+    overflow: hidden;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+}
+
+.sela-motif-room07plate__e-2.sela-motif-room07plate__e-2.sela-motif-room07plate__e-2.sela-motif-room07plate__e-2.sela-motif-room07plate__e-2.sela-motif-room07plate__e-2.sela-motif-room07plate__e-2 {
+    position: absolute;
+    left: 1.042%;
+    right: 1.042%;
+    top: 2.778%;
+    bottom: 2.778%;
+    background-image: url("project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-d721473a91ed11b4fa206cc5269e003c-184.svg?fileID=7388822144124034973&guid=d7d821d578df1f54799c968e395a6fbc&type=3#img-d721473a91ed11b4fa206cc5269e003c-184");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.sela-motif-room07plate__e-3.sela-motif-room07plate__e-3.sela-motif-room07plate__e-3.sela-motif-room07plate__e-3.sela-motif-room07plate__e-3.sela-motif-room07plate__e-3.sela-motif-room07plate__e-3 {
+    -unity-background-image-tint-color: #303E38;
+    position: absolute;
+    left: 7.813%;
+    right: 86.979%;
+    top: 43.056%;
+    bottom: 43.056%;
+    background-image: url("project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-746626c9d6d1c810b2928bfd8e001830-236.svg?fileID=7388822144124034973&guid=2a91cfb1a0fd5d548b15d96fb77c0954&type=3#img-746626c9d6d1c810b2928bfd8e001830-236");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.sela-motif-room07plate__e-4.sela-motif-room07plate__e-4.sela-motif-room07plate__e-4.sela-motif-room07plate__e-4.sela-motif-room07plate__e-4.sela-motif-room07plate__e-4.sela-motif-room07plate__e-4 {
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 11px;
+    -unity-font-style: bold;
+    letter-spacing: 0.66px;
+    white-space: nowrap;
+    position: absolute;
+    left: 20px;
+    top: 10px;
+    color: var(--color-text-primary);
+}
+

@@ -1,0 +1,68 @@
+.sela-button-primary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-accent-slate);
+    border-color: var(--color-accent-slate-dark);
+    color: var(--color-text-on-dark);
+}
+
+.sela-button-primary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-craft-maskingtape {
+    width: 74px;
+    height: 22px;
+}
+
+._09b-jeda-singkat-6-6-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._09b-jeda-singkat-6-6-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+.dimbackdrop-vars-13.dimbackdrop-vars-13.dimbackdrop-vars-13.dimbackdrop-vars-13.dimbackdrop-vars-13.dimbackdrop-vars-13 {
+    background-color: var(--color-bg-backdrop);
+}
+
+.jedacadangancard-vars.jedacadangancard-vars.jedacadangancard-vars.jedacadangancard-vars.jedacadangancard-vars.jedacadangancard-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.tekanan-6-6-jeda-singkat-vars.tekanan-6-6-jeda-singkat-vars.tekanan-6-6-jeda-singkat-vars.tekanan-6-6-jeda-singkat-vars.tekanan-6-6-jeda-singkat-vars.tekanan-6-6-jeda-singkat-vars {
+    color: var(--color-accent-terracotta);
+}
+
+.tarik-napas-dulu-vars.tarik-napas-dulu-vars.tarik-napas-dulu-vars.tarik-napas-dulu-vars.tarik-napas-dulu-vars.tarik-napas-dulu-vars {
+    color: var(--color-text-primary);
+}
+
+.duduk-sebentar-agar-pikiran-kembali-tenang-sebelum-melanjutkan-hari-vars.duduk-sebentar-agar-pikiran-kembali-tenang-sebelum-melanjutkan-hari-vars.duduk-sebentar-agar-pikiran-kembali-tenang-sebelum-melanjutkan-hari-vars.duduk-sebentar-agar-pikiran-kembali-tenang-sebelum-melanjutkan-hari-vars.duduk-sebentar-agar-pikiran-kembali-tenang-sebelum-melanjutkan-hari-vars.duduk-sebentar-agar-pikiran-kembali-tenang-sebelum-melanjutkan-hari-vars {
+    color: var(--color-text-secondary);
+}
+

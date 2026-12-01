@@ -826,5 +826,53 @@ namespace SELA.Core.Tests
             Assert.AreEqual(0, resumed.State.activeRiftIndex);
             Assert.IsTrue(resumed.State.IsRiftSolved(3));
         }
+
+        [Test]
+        public void ManualSaveSlots_SupportSaveLoadTopSlotContinueAndDelete()
+        {
+            var manualEngine = new GameLoopEngine(saveSystem) { AutoSaveEnabled = false };
+            manualEngine.StartNewGame(saveInitialCheckpoints: false);
+
+            // Initially no manual save exists -> Continue should not be shown.
+            Assert.IsFalse(saveSystem.HasAnyManualSave());
+            Assert.AreEqual(-1, saveSystem.GetTopManualSlotIndex());
+            Assert.AreEqual(0, saveSystem.GetManualSaveCount());
+
+            // Advance Day 1 and save to Slot 2
+            Assert.IsTrue(manualEngine.ExecuteActivity(new ActivityRequest(ActivityType.Rest)).Executed);
+            Assert.IsTrue(manualEngine.SaveManualSlot(2).Success);
+            Assert.IsTrue(saveSystem.HasAnyManualSave());
+            Assert.AreEqual(2, saveSystem.GetTopManualSlotIndex());
+            Assert.AreEqual(1, saveSystem.GetManualSaveCount());
+
+            // Advance further to Day 2 and save to Slot 1 -> Slot 1 becomes top-most slot!
+            manualEngine.State.day = 2;
+            manualEngine.State.currentHour = 14;
+            manualEngine.State.energy = 3;
+            Assert.IsTrue(manualEngine.SaveManualSlot(1).Success);
+            Assert.AreEqual(1, saveSystem.GetTopManualSlotIndex());
+            Assert.AreEqual(2, saveSystem.GetManualSaveCount());
+
+            // Continue (LoadTopManualSlot) loads Slot 1 (Day 2 · 14:00)
+            var loadedTop = new GameLoopEngine(saveSystem) { AutoSaveEnabled = false };
+            Assert.IsTrue(loadedTop.LoadTopManualSlot().Success);
+            Assert.AreEqual(2, loadedTop.State.day);
+            Assert.AreEqual(14, loadedTop.State.currentHour);
+
+            // Explicit Load Slot 2 restores Day 1 · 10:00
+            Assert.IsTrue(loadedTop.LoadManualSlot(2).Success);
+            Assert.AreEqual(1, loadedTop.State.day);
+            Assert.AreEqual(10, loadedTop.State.currentHour);
+
+            // Deleting Slot 1 promotes Slot 2 back to top-most
+            Assert.IsTrue(loadedTop.DeleteManualSlot(1));
+            Assert.AreEqual(2, saveSystem.GetTopManualSlotIndex());
+            Assert.AreEqual(1, saveSystem.GetManualSaveCount());
+
+            // Deleting Slot 2 leaves zero manual saves
+            Assert.IsTrue(loadedTop.DeleteManualSlot(2));
+            Assert.IsFalse(saveSystem.HasAnyManualSave());
+            Assert.AreEqual(-1, saveSystem.GetTopManualSlotIndex());
+        }
     }
 }

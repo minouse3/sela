@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---KeyCap.uss" />
+    <ui:VisualElement class="sela-keycap">
+        <ui:Label name="text-0" text="E" class="unity-label sela-keycap__e" />
+    </ui:VisualElement>
+</ui:UXML>

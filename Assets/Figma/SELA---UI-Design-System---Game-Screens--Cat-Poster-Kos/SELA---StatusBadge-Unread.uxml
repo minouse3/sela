@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---StatusBadge-Unread.uss" />
+    <ui:VisualElement class="sela-statusbadge-unread">
+        <ui:Label name="text-0" text="Pesan Baru [P]" class="unity-label sela-statusbadge-unread__e" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,167 @@
+.sela-button-secondary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+    color: var(--color-text-primary);
+}
+
+.sela-button-secondary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+._12-kalender-dinding-7-hari-kamar-07-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._12-kalender-dinding-7-hari-kamar-07-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+._12-kalender-dinding-7-hari-kamar-07-1280-720-vars._12-kalender-dinding-7-hari-kamar-07-1280-720-vars._12-kalender-dinding-7-hari-kamar-07-1280-720-vars._12-kalender-dinding-7-hari-kamar-07-1280-720-vars._12-kalender-dinding-7-hari-kamar-07-1280-720-vars._12-kalender-dinding-7-hari-kamar-07-1280-720-vars {
+    background-color: var(--color-bg-backdrop);
+}
+
+.wallcalendar-vars.wallcalendar-vars.wallcalendar-vars.wallcalendar-vars.wallcalendar-vars.wallcalendar-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.calheader-vars.calheader-vars.calheader-vars.calheader-vars.calheader-vars.calheader-vars {
+    background-color: var(--color-accent-terracotta);
+}
+
+.kamar-07-sewa-7-hari-terakhir-vars.kamar-07-sewa-7-hari-terakhir-vars.kamar-07-sewa-7-hari-terakhir-vars.kamar-07-sewa-7-hari-terakhir-vars.kamar-07-sewa-7-hari-terakhir-vars.kamar-07-sewa-7-hari-terakhir-vars {
+    color: var(--color-text-on-dark);
+}
+
+.hari-2-11-00-pagi-vars.hari-2-11-00-pagi-vars.hari-2-11-00-pagi-vars.hari-2-11-00-pagi-vars.hari-2-11-00-pagi-vars.hari-2-11-00-pagi-vars {
+    color: var(--color-text-on-dark);
+}
+
+.hari_01-vars.hari_01-vars.hari_01-vars.hari_01-vars.hari_01-vars.hari_01-vars {
+    background-color: var(--color-bg-fold);
+    border-color: var(--color-border-default);
+}
+
+._01-vars._01-vars._01-vars._01-vars._01-vars._01-vars {
+    color: var(--color-text-primary);
+}
+
+.e1-selesai-lamar-studio-lajur-vars.e1-selesai-lamar-studio-lajur-vars.e1-selesai-lamar-studio-lajur-vars.e1-selesai-lamar-studio-lajur-vars.e1-selesai-lamar-studio-lajur-vars.e1-selesai-lamar-studio-lajur-vars {
+    color: var(--color-text-primary);
+}
+
+.hari_02-vars.hari_02-vars.hari_02-vars.hari_02-vars.hari_02-vars.hari_02-vars {
+    background-color: var(--color-bg-amber-tint);
+    border-color: var(--color-border-focus);
+}
+
+._02-vars._02-vars._02-vars._02-vars._02-vars._02-vars {
+    color: var(--color-text-primary);
+}
+
+._13-00-interview-nara-studio-lajur-vars._13-00-interview-nara-studio-lajur-vars._13-00-interview-nara-studio-lajur-vars._13-00-interview-nara-studio-lajur-vars._13-00-interview-nara-studio-lajur-vars._13-00-interview-nara-studio-lajur-vars {
+    color: var(--color-text-primary);
+}
+
+.hari_03-vars.hari_03-vars.hari_03-vars.hari_03-vars.hari_03-vars.hari_03-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+._03-vars._03-vars._03-vars._03-vars._03-vars._03-vars {
+    color: var(--color-text-primary);
+}
+
+.koperasi-pijar-buka-studio-lajur-tutup-22-00-vars.koperasi-pijar-buka-studio-lajur-tutup-22-00-vars.koperasi-pijar-buka-studio-lajur-tutup-22-00-vars.koperasi-pijar-buka-studio-lajur-tutup-22-00-vars.koperasi-pijar-buka-studio-lajur-tutup-22-00-vars.koperasi-pijar-buka-studio-lajur-tutup-22-00-vars {
+    color: var(--color-text-primary);
+}
+
+.hari_04-vars.hari_04-vars.hari_04-vars.hari_04-vars.hari_04-vars.hari_04-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+._04-vars._04-vars._04-vars._04-vars._04-vars._04-vars {
+    color: var(--color-text-primary);
+}
+
+.map-tawaran-akses-prima-masuk-vars.map-tawaran-akses-prima-masuk-vars.map-tawaran-akses-prima-masuk-vars.map-tawaran-akses-prima-masuk-vars.map-tawaran-akses-prima-masuk-vars.map-tawaran-akses-prima-masuk-vars {
+    color: var(--color-text-primary);
+}
+
+.hari_05-vars.hari_05-vars.hari_05-vars.hari_05-vars.hari_05-vars.hari_05-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+._05-vars._05-vars._05-vars._05-vars._05-vars._05-vars {
+    color: var(--color-text-primary);
+}
+
+.koperasi-pijar-tutup-22-00-vars.koperasi-pijar-tutup-22-00-vars.koperasi-pijar-tutup-22-00-vars.koperasi-pijar-tutup-22-00-vars.koperasi-pijar-tutup-22-00-vars.koperasi-pijar-tutup-22-00-vars {
+    color: var(--color-text-primary);
+}
+
+.hari_06-vars.hari_06-vars.hari_06-vars.hari_06-vars.hari_06-vars.hari_06-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+._06-vars._06-vars._06-vars._06-vars._06-vars._06-vars {
+    color: var(--color-text-primary);
+}
+
+.sisa-2-hari-di-kamar-07-vars.sisa-2-hari-di-kamar-07-vars.sisa-2-hari-di-kamar-07-vars.sisa-2-hari-di-kamar-07-vars.sisa-2-hari-di-kamar-07-vars.sisa-2-hari-di-kamar-07-vars {
+    color: var(--color-text-primary);
+}
+
+.hari_07-vars.hari_07-vars.hari_07-vars.hari_07-vars.hari_07-vars.hari_07-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+._07-vars._07-vars._07-vars._07-vars._07-vars._07-vars {
+    color: var(--color-text-risk);
+}
+
+.hari-terakhir-sewa-kamar-kos-vars.hari-terakhir-sewa-kamar-kos-vars.hari-terakhir-sewa-kamar-kos-vars.hari-terakhir-sewa-kamar-kos-vars.hari-terakhir-sewa-kamar-kos-vars.hari-terakhir-sewa-kamar-kos-vars {
+    color: var(--color-text-primary);
+}
+
+.hari_08-vars.hari_08-vars.hari_08-vars.hari_08-vars.hari_08-vars.hari_08-vars {
+    background-color: var(--color-bg-sage-tint);
+    border-color: var(--color-accent-sage);
+}
+
+._08-vars._08-vars._08-vars._08-vars._08-vars._08-vars {
+    color: var(--color-accent-sage);
+}
+
+.tiket-bus-pagi-sudah-dibeli-ibu-vars.tiket-bus-pagi-sudah-dibeli-ibu-vars.tiket-bus-pagi-sudah-dibeli-ibu-vars.tiket-bus-pagi-sudah-dibeli-ibu-vars.tiket-bus-pagi-sudah-dibeli-ibu-vars.tiket-bus-pagi-sudah-dibeli-ibu-vars {
+    color: var(--color-text-primary);
+}
+

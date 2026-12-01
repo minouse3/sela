@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Craft---InkStamp-Risky.uss" />
+    <ui:VisualElement class="sela-craft-inkstamp-risky">
+        <ui:Label name="text-0" text="BERISIKO" class="unity-label sela-craft-inkstamp-risky__e" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,133 @@
+.sela-button-secondary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+    color: var(--color-text-primary);
+}
+
+.sela-button-secondary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-button-primary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-accent-slate);
+    border-color: var(--color-accent-slate-dark);
+    color: var(--color-text-on-dark);
+}
+
+.sela-button-primary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-craft-maskingtape {
+    width: 74px;
+    height: 22px;
+}
+
+._03-informasi-konten-aksesibilitas-awal-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._03-informasi-konten-aksesibilitas-awal-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+.dimbackdrop-vars-2.dimbackdrop-vars-2.dimbackdrop-vars-2.dimbackdrop-vars-2.dimbackdrop-vars-2.dimbackdrop-vars-2 {
+    background-color: var(--color-bg-backdrop);
+}
+
+.compactcontentnotice-vars.compactcontentnotice-vars.compactcontentnotice-vars.compactcontentnotice-vars.compactcontentnotice-vars.compactcontentnotice-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.sebelum-memulai-kamar-07-vars.sebelum-memulai-kamar-07-vars.sebelum-memulai-kamar-07-vars.sebelum-memulai-kamar-07-vars.sebelum-memulai-kamar-07-vars.sebelum-memulai-kamar-07-vars {
+    color: var(--color-accent-terracotta);
+}
+
+.atur-kenyamanan-bermainmu-vars.atur-kenyamanan-bermainmu-vars.atur-kenyamanan-bermainmu-vars.atur-kenyamanan-bermainmu-vars.atur-kenyamanan-bermainmu-vars.atur-kenyamanan-bermainmu-vars {
+    color: var(--color-text-primary);
+}
+
+.cerita-fiktif-tentang-tekanan-transisi-kerja-tanpa-jumpscare-adegan-retakan-dapat-dilewati-kapan-saja-lewat-esc-vars.cerita-fiktif-tentang-tekanan-transisi-kerja-tanpa-jumpscare-adegan-retakan-dapat-dilewati-kapan-saja-lewat-esc-vars.cerita-fiktif-tentang-tekanan-transisi-kerja-tanpa-jumpscare-adegan-retakan-dapat-dilewati-kapan-saja-lewat-esc-vars.cerita-fiktif-tentang-tekanan-transisi-kerja-tanpa-jumpscare-adegan-retakan-dapat-dilewati-kapan-saja-lewat-esc-vars.cerita-fiktif-tentang-tekanan-transisi-kerja-tanpa-jumpscare-adegan-retakan-dapat-dilewati-kapan-saja-lewat-esc-vars.cerita-fiktif-tentang-tekanan-transisi-kerja-tanpa-jumpscare-adegan-retakan-dapat-dilewati-kapan-saja-lewat-esc-vars {
+    color: var(--color-text-secondary);
+}
+
+.ukuran-teks-vars.ukuran-teks-vars.ukuran-teks-vars.ukuran-teks-vars.ukuran-teks-vars.ukuran-teks-vars {
+    background-color: var(--color-bg-amber-tint);
+    border-color: var(--color-accent-gold);
+}
+
+.ukuran-teks-vars-2.ukuran-teks-vars-2.ukuran-teks-vars-2.ukuran-teks-vars-2.ukuran-teks-vars-2.ukuran-teks-vars-2 {
+    color: var(--color-text-secondary);
+}
+
+._100-vars._100-vars._100-vars._100-vars._100-vars._100-vars {
+    color: var(--color-text-primary);
+}
+
+.gerak-kamera-vars.gerak-kamera-vars.gerak-kamera-vars.gerak-kamera-vars.gerak-kamera-vars.gerak-kamera-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+.gerak-kamera-vars-2.gerak-kamera-vars-2.gerak-kamera-vars-2.gerak-kamera-vars-2.gerak-kamera-vars-2.gerak-kamera-vars-2 {
+    color: var(--color-text-secondary);
+}
+
+.normal-vars.normal-vars.normal-vars.normal-vars.normal-vars.normal-vars {
+    color: var(--color-text-primary);
+}
+
+.atmosfer-vars.atmosfer-vars.atmosfer-vars.atmosfer-vars.atmosfer-vars.atmosfer-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+.atmosfer-vars-2.atmosfer-vars-2.atmosfer-vars-2.atmosfer-vars-2.atmosfer-vars-2.atmosfer-vars-2 {
+    color: var(--color-text-secondary);
+}
+
+.normal-vars-2.normal-vars-2.normal-vars-2.normal-vars-2.normal-vars-2.normal-vars-2 {
+    color: var(--color-text-primary);
+}
+

@@ -1,0 +1,92 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="04---Pengaturan--1280-720.uss" />
+    <ui:VisualElement class="_04-pengaturan-1280-720" style="overflow: hidden;">
+        <ui:VisualElement class="dimbackdrop-vars-3" style="width: 1280px; height: 720px; position: absolute; left: 0px; top: 0px;" />
+        <ui:VisualElement class="settingscard-vars" style="display: flex; width: 620px; height: 610px; padding: 26px 32px 24px; flex-direction: column; align-items: flex-start; border-radius: 4px; border-width: 2px; position: absolute; left: 330px; top: 55px;">
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Pengaturan" class="unity-label pengaturan-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: nowrap;" />
+                <ui:VisualElement style="height: 4px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="rectangle-vars-11" style="height: 2px; flex-shrink: 0; align-self: stretch;" />
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Volume Utama" class="unity-label volume-utama-vars" style="width: 136px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: normal;" />
+                <ui:VisualElement style="height: 16px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;">
+                    <ui:VisualElement class="rectangle-vars-12" style="width: 310px; height: 6px; border-radius: 3px; position: absolute; left: 0px; top: 5px;" />
+                    <ui:VisualElement class="rectangle-vars-13" style="width: 264px; height: 6px; border-radius: 3px; position: absolute; left: 0px; top: 5px;" />
+                    <ui:VisualElement class="rectangle-vars-14" style="width: 14px; height: 16px; border-radius: 2px; position: absolute; left: 257px; top: 0px;" />
+                </ui:VisualElement>
+                <ui:Label text="85%" class="unity-label _85-vars" style="width: 48px; height: 20px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; -unity-text-align: middle-right; white-space: normal;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Volume Musik" class="unity-label volume-musik-vars" style="width: 136px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: normal;" />
+                <ui:VisualElement style="height: 16px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;">
+                    <ui:VisualElement class="rectangle-vars-15" style="width: 310px; height: 6px; border-radius: 3px; position: absolute; left: 0px; top: 5px;" />
+                    <ui:VisualElement class="rectangle-vars-16" style="width: 310px; height: 6px; border-radius: 3px; position: absolute; left: 0px; top: 5px;" />
+                    <ui:VisualElement class="rectangle-vars-17" style="width: 14px; height: 16px; border-radius: 2px; position: absolute; left: 303px; top: 0px;" />
+                </ui:VisualElement>
+                <ui:Label text="100%" class="unity-label _100-vars-2" style="width: 48px; height: 20px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; -unity-text-align: middle-right; white-space: normal;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Volume SFX" class="unity-label volume-sfx-vars" style="width: 136px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: normal;" />
+                <ui:VisualElement style="height: 16px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;">
+                    <ui:VisualElement class="rectangle-vars-18" style="width: 310px; height: 6px; border-radius: 3px; position: absolute; left: 0px; top: 5px;" />
+                    <ui:VisualElement class="rectangle-vars-19" style="width: 310px; height: 6px; border-radius: 3px; position: absolute; left: 0px; top: 5px;" />
+                    <ui:VisualElement class="rectangle-vars-20" style="width: 14px; height: 16px; border-radius: 2px; position: absolute; left: 303px; top: 0px;" />
+                </ui:VisualElement>
+                <ui:Label text="100%" class="unity-label _100-vars-3" style="width: 48px; height: 20px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; -unity-text-align: middle-right; white-space: normal;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Sensitivitas" class="unity-label sensitivitas-vars" style="width: 136px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: normal;" />
+                <ui:VisualElement style="height: 16px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;">
+                    <ui:VisualElement class="rectangle-vars-21" style="width: 310px; height: 6px; border-radius: 3px; position: absolute; left: 0px; top: 5px;" />
+                    <ui:VisualElement class="rectangle-vars-22" style="width: 109px; height: 6px; border-radius: 3px; position: absolute; left: 0px; top: 5px;" />
+                    <ui:VisualElement class="rectangle-vars-23" style="width: 14px; height: 16px; border-radius: 2px; position: absolute; left: 102px; top: 0px;" />
+                </ui:VisualElement>
+                <ui:Label text="0.10" class="unity-label _0-10-vars" style="width: 48px; height: 20px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; -unity-text-align: middle-right; white-space: normal;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="FOV" class="unity-label fov-vars" style="width: 136px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: normal;" />
+                <ui:VisualElement style="height: 16px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;">
+                    <ui:VisualElement class="rectangle-vars-24" style="width: 310px; height: 6px; border-radius: 3px; position: absolute; left: 0px; top: 5px;" />
+                    <ui:VisualElement class="rectangle-vars-25" style="width: 140px; height: 6px; border-radius: 3px; position: absolute; left: 0px; top: 5px;" />
+                    <ui:VisualElement class="rectangle-vars-26" style="width: 14px; height: 16px; border-radius: 2px; position: absolute; left: 133px; top: 0px;" />
+                </ui:VisualElement>
+                <ui:Label text="65°" class="unity-label _65-vars" style="width: 48px; height: 20px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; -unity-text-align: middle-right; white-space: normal;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Balik Sumbu Y" class="unity-label balik-sumbu-y-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; white-space: normal;" />
+                <ui:VisualElement class="switch-vars" style="display: flex; padding: 4px 12px; align-items: flex-start; flex-shrink: 0; border-radius: 999px; overflow: hidden; flex-direction: row;">
+                    <ui:Label text="Mati" class="unity-label mati-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Kurangi Gerak Kamera" class="unity-label kurangi-gerak-kamera-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; white-space: normal;" />
+                <ui:VisualElement class="switch-vars-2" style="display: flex; padding: 4px 12px; align-items: flex-start; flex-shrink: 0; border-radius: 999px; overflow: hidden; flex-direction: row;">
+                    <ui:Label text="Aktif" class="unity-label aktif-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Atmosfer Tenang" class="unity-label atmosfer-tenang-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; white-space: normal;" />
+                <ui:VisualElement class="switch-vars-3" style="display: flex; padding: 4px 12px; align-items: flex-start; flex-shrink: 0; border-radius: 999px; overflow: hidden; flex-direction: row;">
+                    <ui:Label text="Mati" class="unity-label mati-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Ukuran Teks" class="unity-label ukuran-teks-vars-3" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: normal;" />
+                <ui:VisualElement class="_100-vars-4" style="display: flex; padding: 6px 14px; align-items: flex-start; flex-shrink: 0; border-radius: 3px; border-width: 1px; flex-direction: row;">
+                    <ui:Label text="100%" class="unity-label _100-vars-5" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                </ui:VisualElement>
+                <ui:VisualElement class="_125-vars" style="display: flex; padding: 6px 14px; align-items: flex-start; flex-shrink: 0; border-radius: 3px; border-width: 1px; flex-direction: row;">
+                    <ui:Label text="125%" class="unity-label _125-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                </ui:VisualElement>
+                <ui:VisualElement class="_150-vars" style="display: flex; padding: 6px 14px; align-items: flex-start; flex-shrink: 0; border-radius: 3px; border-width: 1px; flex-direction: row;">
+                    <ui:Label text="150%" class="unity-label _150-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement style="width: 10px; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;" />
+            <ui:Button text="Simpan &amp; Kembali" class="sela-button-primary unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" />
+            <ui:VisualElement style="width: 22px; height: 22px; position: absolute; left: 596px; top: -2px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-0fb59be2cb7c17aa6b669aa1d08b9ce0-356.svg?fileID=7388822144124034973&amp;guid=3d68bb0811c225c4897d1afa96055b76&amp;type=3#img-0fb59be2cb7c17aa6b669aa1d08b9ce0-356&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

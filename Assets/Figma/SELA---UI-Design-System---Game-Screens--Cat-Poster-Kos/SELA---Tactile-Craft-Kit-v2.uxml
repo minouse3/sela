@@ -1,0 +1,47 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Tactile-Craft-Kit-v2.uss" />
+    <Template name="SELA---Craft---InkStamp-Safe" src="SELA---Craft---InkStamp-Safe.uxml" />
+    <Template name="SELA---Craft---InkStamp-Offered" src="SELA---Craft---InkStamp-Offered.uxml" />
+    <Template name="SELA---Craft---InkStamp-Scheduled" src="SELA---Craft---InkStamp-Scheduled.uxml" />
+    <Template name="SELA---Craft---InkStamp-Risky" src="SELA---Craft---InkStamp-Risky.uxml" />
+    <Template name="SELA---Chip---StatDelta-Time" src="SELA---Chip---StatDelta-Time.uxml" />
+    <Template name="SELA---Chip---StatDelta-EnergyUp" src="SELA---Chip---StatDelta-EnergyUp.uxml" />
+    <Template name="SELA---Chip---StatDelta-EnergyDown" src="SELA---Chip---StatDelta-EnergyDown.uxml" />
+    <Template name="SELA---Chip---StatDelta-PressureUp" src="SELA---Chip---StatDelta-PressureUp.uxml" />
+    <Template name="SELA---Chip---StatDelta-PressureDown" src="SELA---Chip---StatDelta-PressureDown.uxml" />
+    <ui:VisualElement class="sela-tactile-craft-kit-v2 sela-tactile-craft-kit-v2-vars" style="display: flex; padding: 28px 40px; flex-direction: column; align-items: flex-start; border-radius: 6px; border-width: 2px; overflow: hidden;">
+        <ui:Label text="04 · ELEMEN CRAFT KHAS KAMAR 07 (SELOTIP · KLIP KUNINGAN · STEMPEL TINTA · CHIP STAT · IKON EDITORIAL)" class="unity-label _04-elemen-craft-khas-kamar-07-selotip-klip-kuningan-stempel-tinta-chip-stat-ikon-editorial-vars" style="flex-shrink: 0; font-size: 14px; -unity-font-style: bold; letter-spacing: 1.12px; white-space: nowrap;" />
+        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+            <ui:VisualElement class="sela-craft-maskingtape" style="flex-shrink: 0; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-fc550a4b561e6ed744215440fdd26abe-387.svg?fileID=7388822144124034973&amp;guid=fc1e143b47274c543b4660e88093ffe4&amp;type=3#img-fc550a4b561e6ed744215440fdd26abe-387&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            <ui:VisualElement class="sela-craft-brassclip" style="flex-shrink: 0; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-1859d33fd74aab17b84a3c4b68966895-593.svg?fileID=7388822144124034973&amp;guid=2d33788446f6863429f053cb874459c1&amp;type=3#img-1859d33fd74aab17b84a3c4b68966895-593&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            <ui:Instance template="SELA---Craft---InkStamp-Safe" style="flex-shrink: 0; margin-left: 0.792px; margin-right: 0.792px; margin-top: 3.246px; margin-bottom: 3.246px; rotate: 3.999deg;">
+                <AttributeOverrides element-name="text-0" text="TERPASANG" />
+            </ui:Instance>
+            <ui:Instance template="SELA---Craft---InkStamp-Offered" style="flex-shrink: 0; margin-left: 0.804px; margin-right: 0.804px; margin-top: 2.898px; margin-bottom: 2.898px; rotate: 3.999deg;">
+                <AttributeOverrides element-name="text-0" text="DITERIMA" />
+            </ui:Instance>
+            <ui:Instance template="SELA---Craft---InkStamp-Scheduled" style="flex-shrink: 0; margin-left: 0.793px; margin-right: 0.793px; margin-top: 3.211px; margin-bottom: 3.211px; rotate: 3.999deg;">
+                <AttributeOverrides element-name="text-0" text="TERJADWAL" />
+            </ui:Instance>
+            <ui:Instance template="SELA---Craft---InkStamp-Risky" style="flex-shrink: 0; margin-left: 0.809px; margin-right: 0.809px; margin-top: 2.758px; margin-bottom: 2.758px; rotate: 3.999deg;">
+                <AttributeOverrides element-name="text-0" text="BERISIKO" />
+            </ui:Instance>
+            <ui:Instance template="SELA---Chip---StatDelta-Time" style="flex-shrink: 0;">
+                <AttributeOverrides element-name="text-0" text="2 JAM" />
+            </ui:Instance>
+            <ui:Instance template="SELA---Chip---StatDelta-EnergyUp" style="flex-shrink: 0;">
+                <AttributeOverrides element-name="text-0" text="+2 TENAGA" />
+            </ui:Instance>
+            <ui:Instance template="SELA---Chip---StatDelta-EnergyDown" style="flex-shrink: 0;">
+                <AttributeOverrides element-name="text-0" text="-1 TENAGA" />
+            </ui:Instance>
+            <ui:Instance template="SELA---Chip---StatDelta-PressureUp" style="flex-shrink: 0;">
+                <AttributeOverrides element-name="text-0" text="+1 TEKANAN" />
+            </ui:Instance>
+            <ui:Instance template="SELA---Chip---StatDelta-PressureDown" style="flex-shrink: 0;">
+                <AttributeOverrides element-name="text-0" text="-2 TEKANAN" />
+            </ui:Instance>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

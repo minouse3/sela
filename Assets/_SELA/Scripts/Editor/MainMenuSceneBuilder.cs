@@ -218,64 +218,74 @@ namespace SELA.EditorTools
             var controller = canvasGo.AddComponent<MainMenuController>();
             var so = new SerializedObject(controller);
 
+            // Tilted backing paper sheet behind the main poster card (Figma v2)
+            var backPaper = CreateFigmaSlicedPanel("LayeredBackingPaper", canvasGo.transform, "card_manila_9s", Color.white, true);
+            var bpRt = backPaper.GetComponent<RectTransform>();
+            bpRt.anchorMin = new Vector2(0f, 0.5f);
+            bpRt.anchorMax = new Vector2(0f, 0.5f);
+            bpRt.pivot = new Vector2(0f, 0.5f);
+            bpRt.anchoredPosition = new Vector2(54f, -4f);
+            bpRt.sizeDelta = new Vector2(396f, 580f);
+            bpRt.localRotation = Quaternion.Euler(0f, 0f, -1.6f);
+
+            // Main Poster Card (Figma v2: real Figma poster_border_9s + craft_tape + craft_dogear)
+            var posterCard = CreateFigmaSlicedPanel("MainMenuPosterCard", canvasGo.transform, "poster_border_9s", Color.white, true);
+            var posterRt = posterCard.GetComponent<RectTransform>();
+            posterRt.anchorMin = new Vector2(0f, 0.5f);
+            posterRt.anchorMax = new Vector2(0f, 0.5f);
+            posterRt.pivot = new Vector2(0f, 0.5f);
+            posterRt.anchoredPosition = new Vector2(64f, 0f);
+            posterRt.sizeDelta = new Vector2(396f, 580f);
+            SelaUiTheme.AddPaperShadow(posterCard, 6f, -8f, 0.34f);
+            SelaUiTheme.AddDogEar(posterCard.transform, 24f);
+            SelaUiTheme.AddMaskingTape(posterCard.transform, new Vector2(0.5f, 1f), new Vector2(0f, 2f), 92f, 26f, -2f);
+
             var stackGo = new GameObject("MenuColumn", typeof(RectTransform));
-            stackGo.transform.SetParent(canvasGo.transform, false);
+            stackGo.transform.SetParent(posterCard.transform, false);
             var stackRt = stackGo.GetComponent<RectTransform>();
-            stackRt.anchorMin = new Vector2(0f, 0.5f);
-            stackRt.anchorMax = new Vector2(0f, 0.5f);
-            stackRt.pivot = new Vector2(0f, 0.5f);
-            stackRt.anchoredPosition = new Vector2(56f, 0f);
-            stackRt.sizeDelta = new Vector2(360f, 580f);
+            stackRt.anchorMin = Vector2.zero;
+            stackRt.anchorMax = Vector2.one;
+            stackRt.offsetMin = new Vector2(34f, 28f);
+            stackRt.offsetMax = new Vector2(-34f, -38f);
 
             var vlg = stackGo.AddComponent<VerticalLayoutGroup>();
-            vlg.spacing = 10f;
+            vlg.spacing = 6f;
             vlg.childAlignment = TextAnchor.UpperLeft;
             vlg.childControlWidth = true;
             vlg.childControlHeight = false;
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
 
-            var titleCard = CreatePaperCard("TitlePlaque", stackGo.transform, ColPaper, 180f, withDogEar: true);
-            var titlePad = new GameObject("Inner", typeof(RectTransform));
-            titlePad.transform.SetParent(titleCard.transform, false);
-            var tpRt = titlePad.GetComponent<RectTransform>();
-            tpRt.anchorMin = Vector2.zero;
-            tpRt.anchorMax = Vector2.one;
-            tpRt.offsetMin = new Vector2(22f, 14f);
-            tpRt.offsetMax = new Vector2(-28f, -14f);
+            var titleText = CreateText("TitleText", stackGo.transform, "S  E  L  A", font, 46f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
+            SetHeight(titleText.gameObject, 60f);
 
-            var titleVlg = titlePad.AddComponent<VerticalLayoutGroup>();
-            titleVlg.spacing = 5f;
-            titleVlg.childAlignment = TextAnchor.MiddleLeft;
-            titleVlg.childControlWidth = true;
-            titleVlg.childControlHeight = false;
-            titleVlg.childForceExpandWidth = true;
-
-            var titleText = CreateText("TitleText", titlePad.transform, "SELA", font, 52f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
-            SetHeight(titleText.gameObject, 94f);
-
-            var rule = CreatePanel("TitleRule", titlePad.transform, ColClay, false);
+            var rule = CreatePanel("TitleRule", stackGo.transform, ColClay, false);
             SetHeight(rule, 3f);
 
-            var tagline = CreateText("TaglineText", titlePad.transform, "Tujuh hari di Kamar 07.", font, 17f, FontStyles.Normal, ColMutedInk, TextAlignmentOptions.Left);
-            SetHeight(tagline.gameObject, 36f);
+            AddSpacer("TitleGap", stackGo.transform, 16f);
 
-            AddSpacer("TitleGap", stackGo.transform, 10f);
-
-            // Clean stacked cream paper buttons (no AI subtitles!)
-            var btnNew = CreatePaperMenuButton("NewGameButton", stackGo.transform, "Mulai Baru", null, font, ColBtnNormal, out _);
-            var btnContinue = CreatePaperMenuButton("ContinueButton", stackGo.transform, "Lanjutkan", "...", font, ColBtnNormal, out var continueSub);
-            var btnLoad = CreatePaperMenuButton("LoadGameButton", stackGo.transform, "Muat Simpanan", null, font, ColBtnNormal, out _);
-            var btnSettings = CreatePaperMenuButton("SettingsButton", stackGo.transform, "Pengaturan", null, font, ColBtnNormal, out _);
-            var btnCredits = CreatePaperMenuButton("CreditsButton", stackGo.transform, "Kredit", null, font, ColBtnNormal, out _);
-            var btnQuit = CreatePaperMenuButton("QuitGameButton", stackGo.transform, "Keluar", null, font, ColBtnQuit, out _);
+            // Editorial Figma v2 Nav Rows (zero overlapping tags, real badge_9s pills!)
+            var btnContinue = CreateEditorialNavButton("ContinueButton", stackGo.transform, "Lanjutkan", "SLOT 01", font, isFeatured: true, isMuted: false, out var continueSub);
+            var btnLoad = CreateEditorialNavButton("LoadGameButton", stackGo.transform, "Muat Simpanan", "2 SLOT", font, isFeatured: false, isMuted: false, out _);
+            var btnNew = CreateEditorialNavButton("NewGameButton", stackGo.transform, "Mulai Baru", null, font, isFeatured: false, isMuted: false, out _);
+            var btnSettings = CreateEditorialNavButton("SettingsButton", stackGo.transform, "Pengaturan", null, font, isFeatured: false, isMuted: false, out _);
+            var btnCredits = CreateEditorialNavButton("CreditsButton", stackGo.transform, "Kredit", null, font, isFeatured: false, isMuted: false, out _);
+            var btnQuit = CreateEditorialNavButton("QuitGameButton", stackGo.transform, "Keluar", null, font, isFeatured: false, isMuted: true, out _);
 
             AddSpacer("ToastGap", stackGo.transform, 10f);
-            var toast = CreateText("StatusToast", stackGo.transform, "", font, 18f, FontStyles.Bold, ColPaper, TextAlignmentOptions.Left);
-            var toastShadow = toast.gameObject.AddComponent<Shadow>();
-            toastShadow.effectColor = new Color(0.10f, 0.14f, 0.12f, 0.85f);
-            toastShadow.effectDistance = new Vector2(1.5f, -1.5f);
-            SetHeight(toast.gameObject, 28f);
+            var toast = CreateText("StatusToast", stackGo.transform, "", font, 14f, FontStyles.Bold, ColClay, TextAlignmentOptions.Left);
+            SetHeight(toast.gameObject, 24f);
+
+            // Bottom-right keyboard hints pill (Figma v2)
+            var hints = CreateFigmaSlicedPanel("KeyHintsBar", canvasGo.transform, "card_white_9s", SelaUiTheme.Charcoal, false);
+            var hRt = hints.GetComponent<RectTransform>();
+            hRt.anchorMin = new Vector2(1f, 0f);
+            hRt.anchorMax = new Vector2(1f, 0f);
+            hRt.pivot = new Vector2(1f, 0f);
+            hRt.anchoredPosition = new Vector2(-32f, 24f);
+            hRt.sizeDelta = new Vector2(246f, 38f);
+            var hTxt = CreateText("HintsText", hints.transform, "[Panah] Pilih   ·   [Enter] Buka", font, 13f, FontStyles.Bold, ColBtnNormal, TextAlignmentOptions.Center);
+            StretchFull(hTxt.rectTransform);
 
             // Sub-Panels (Cat Poster paper sheets)
             var loadPanel = BuildLoadPanel(canvasGo.transform, font,
@@ -286,7 +296,7 @@ namespace SELA.EditorTools
 
             var settingsPanel = BuildSettingsPanel(canvasGo.transform, font,
                 out var masterSlider, out var masterVal,
-                out var ambSlider, out var ambVal,
+                out var bgmSlider, out var bgmVal,
                 out var sfxSlider, out var sfxVal,
                 out var sensSlider, out var sensVal,
                 out var fovSlider, out var fovVal,
@@ -330,8 +340,8 @@ namespace SELA.EditorTools
 
             so.FindProperty("masterVolumeSlider").objectReferenceValue = masterSlider;
             so.FindProperty("masterVolumeValue").objectReferenceValue = masterVal;
-            so.FindProperty("ambienceVolumeSlider").objectReferenceValue = ambSlider;
-            so.FindProperty("ambienceVolumeValue").objectReferenceValue = ambVal;
+            so.FindProperty("bgmVolumeSlider").objectReferenceValue = bgmSlider;
+            so.FindProperty("bgmVolumeValue").objectReferenceValue = bgmVal;
             so.FindProperty("effectsVolumeSlider").objectReferenceValue = sfxSlider;
             so.FindProperty("effectsVolumeValue").objectReferenceValue = sfxVal;
             so.FindProperty("sensitivitySlider").objectReferenceValue = sensSlider;
@@ -401,7 +411,7 @@ namespace SELA.EditorTools
         static GameObject BuildSettingsPanel(
             Transform parent, TMP_FontAsset font,
             out Slider masterSlider, out TMP_Text masterVal,
-            out Slider ambSlider, out TMP_Text ambVal,
+            out Slider bgmSlider, out TMP_Text bgmVal,
             out Slider sfxSlider, out TMP_Text sfxVal,
             out Slider sensSlider, out TMP_Text sensVal,
             out Slider fovSlider, out TMP_Text fovVal,
@@ -411,25 +421,27 @@ namespace SELA.EditorTools
             out Button textScaleBtn, out TMP_Text textScaleVal,
             out Button closeBtn)
         {
-            var panel = CreateModalSheet("SettingsPanel", parent, "Pengaturan", font, 640f, 570f, out var body);
+            var panel = CreateModalSheet("SettingsPanel", parent, "Pengaturan", font, 640f, 604f, out var body);
 
             CreateSliderRow(body, "Volume Utama", font, 0f, 1f, 0.85f, out masterSlider, out masterVal);
-            CreateSliderRow(body, "Suasana", font, 0f, 1f, 0.80f, out ambSlider, out ambVal);
-            CreateSliderRow(body, "Efek Suara", font, 0f, 1f, 0.90f, out sfxSlider, out sfxVal);
-            CreateSliderRow(body, "Sensitivitas Mouse", font, 0.03f, 0.35f, 0.10f, out sensSlider, out sensVal);
-            CreateSliderRow(body, "Sudut Pandang (FOV)", font, 60f, 90f, 70f, out fovSlider, out fovVal);
+            CreateSliderRow(body, "Volume Musik", font, 0f, 1f, 1.00f, out bgmSlider, out bgmVal);
+            CreateSliderRow(body, "Volume SFX", font, 0f, 1f, 0.90f, out sfxSlider, out sfxVal);
+            CreateSliderRow(body, "Sensitivitas", font, 0.03f, 0.35f, 0.10f, out sensSlider, out sensVal);
+            CreateSliderRow(body, "FOV", font, 60f, 90f, 70f, out fovSlider, out fovVal);
 
             invertToggle = CreateToggleRow(body, "Balik Sumbu Y", font);
             reduceToggle = CreateToggleRow(body, "Kurangi Gerak Kamera", font);
-            lowAtmosToggle = CreateToggleRow(body, "Atmosfer Lebih Tenang", font);
+            lowAtmosToggle = CreateToggleRow(body, "Atmosfer Tenang", font);
 
             var row = CreateHorizontalRow("TextScaleRow", body, 36f);
-            var lbl = CreateText("Label", row.transform, "Ukuran Teks", font, 17f, FontStyles.Normal, ColInk, TextAlignmentOptions.Left);
+            var lbl = CreateText("Label", row.transform, "Ukuran Teks", font, 17f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
             SetFlexWidth(lbl.gameObject, 1f);
             textScaleBtn = CreateCompactPaperButton("TextScaleButton", row.transform, "100%", font, 120f, out textScaleVal);
 
-            AddSpacer("SettingsFooterGap", body, 4f);
-            closeBtn = CreatePaperActionButton("CloseSettingsButton", body, "Simpan & Kembali", font, ColBtnNormal);
+            AddSpacer("SettingsFooterGap", body, 6f);
+            closeBtn = CreatePaperActionButton("CloseSettingsButton", body, "Simpan & Kembali", font, ColInkBlue);
+            var closeLbl = closeBtn.GetComponentInChildren<TMP_Text>(true);
+            if (closeLbl != null) closeLbl.color = ColBtnNormal;
 
             panel.SetActive(false);
             return panel;
@@ -437,27 +449,29 @@ namespace SELA.EditorTools
 
         static GameObject BuildCreditsPanel(Transform parent, TMP_FontAsset font, out Button closeBtn)
         {
-            var panel = CreateModalSheet("CreditsPanel", parent, "Kredit", font, 720f, 600f, out var body);
+            var panel = CreateModalSheet("CreditsPanel", parent, "Kredit", font, 580f, 380f, out var body);
 
-            string creditsBody =
-                "<b>Kelompok VI — Grafika Komputer</b>\n" +
-                "Steven Bong — Gameplay & Sistem\n" +
-                "Luhur Pangaribowo Handaruaji — Narasi & UI\n" +
-                "Naila Rifda Rahmah — 3D & Audio\n\n" +
-                "<b>Sumber</b>\n" +
-                "Kos dan properti: Kelompok VI (Blender)\n" +
-                "Karakter: Ren (RoloArt) dan Casual1 (AnimeGirls)\n" +
-                "Audio: Docs/AUDIO_CREDITS.md. Atribusi masih perlu konfirmasi.\n\n" +
-                "Rujukan: UN SDG 3, UN SDG 8, WHO Mental Health at Work.";
+            var teamTag = CreateText("TeamTag", body, "KELOMPOK VI — GRAFIKA KOMPUTER", font, 13f, FontStyles.Bold, ColClay, TextAlignmentOptions.Left);
+            SetHeight(teamTag.gameObject, 24f);
 
-            var txt = CreateText("CreditsBodyText", body, creditsBody, font, 14f, FontStyles.Normal, ColInk, TextAlignmentOptions.TopLeft);
-            txt.textWrappingMode = TextWrappingModes.Normal;
-            SetHeight(txt.gameObject, 420f);
+            AddCreditRow(body, font, "Steven Bong", "Gameplay & Sistem");
+            AddCreditRow(body, font, "Luhur Pangaribowo H.", "Narasi & UI");
+            AddCreditRow(body, font, "Naila Rifda Rahmah", "3D & Audio");
 
-            closeBtn = CreatePaperActionButton("CloseCreditsButton", body, "Kembali", font, ColPaperFold);
+            AddSpacer("CreditsFooterGap", body, 16f);
+            closeBtn = CreatePaperActionButton("CloseCreditsButton", body, "Kembali", font, ColBtnNormal);
 
             panel.SetActive(false);
             return panel;
+        }
+
+        static void AddCreditRow(Transform parent, TMP_FontAsset font, string memberName, string role)
+        {
+            var row = CreateHorizontalRow("Credit_" + memberName, parent, 36f);
+            var nameTxt = CreateText("Name", row.transform, memberName, font, 17f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
+            SetFlexWidth(nameTxt.gameObject, 1f);
+            var roleTxt = CreateText("Role", row.transform, role, font, 15f, FontStyles.Normal, ColMutedInk, TextAlignmentOptions.Right);
+            SetFlexWidth(roleTxt.gameObject, 0.85f);
         }
 
         static GameObject CreatePaperCard(string name, Transform parent, Color fill, float height, bool withDogEar)
@@ -479,148 +493,157 @@ namespace SELA.EditorTools
             return go;
         }
 
+        static GameObject CreateFigmaSlicedPanel(string name, Transform parent, string spriteName, Color tint, bool raycastTarget)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var img = go.AddComponent<Image>();
+            img.raycastTarget = raycastTarget;
+            SelaUiTheme.ApplyFigmaSliced(img, spriteName, tint);
+            return go;
+        }
+
+        static Button CreateEditorialNavButton(
+            string name, Transform parent, string label, string rightTag,
+            TMP_FontAsset font, bool isFeatured, bool isMuted, out TMP_Text rightTagComp)
+        {
+            var go = CreateFigmaSlicedPanel(
+                name, parent,
+                isFeatured ? "card_focus_9s" : "card_white_9s",
+                isFeatured ? SelaUiTheme.AmberSoft : new Color(0.96f, 0.92f, 0.84f, 0.01f),
+                true);
+            SetHeight(go, isFeatured ? 52f : 44f);
+
+            var img = go.GetComponent<Image>();
+            var btn = go.AddComponent<Button>();
+            btn.targetGraphic = img;
+            btn.colors = isFeatured
+                ? MakeColorBlock(Color.white, new Color(0.97f, 0.95f, 0.90f, 1f), new Color(0.90f, 0.87f, 0.80f, 1f))
+                : MakeColorBlock(new Color(0.95f, 0.91f, 0.80f, 0.01f), SelaUiTheme.AmberSoft, ColPaperFold);
+
+            var hlg = go.AddComponent<HorizontalLayoutGroup>();
+            hlg.padding = new RectOffset(14, 14, 6, 6);
+            hlg.spacing = 10f;
+            hlg.childAlignment = TextAnchor.MiddleLeft;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false;
+            hlg.childForceExpandHeight = false;
+
+            if (isFeatured)
+            {
+                var bar = CreateFigmaSlicedPanel("AccentBar", go.transform, "pill_9s", ColClay, false);
+                var barLe = bar.AddComponent<LayoutElement>();
+                barLe.minWidth = 4f; barLe.preferredWidth = 4f;
+                barLe.minHeight = 22f; barLe.preferredHeight = 22f;
+            }
+
+            var mainTxt = CreateText("Label", go.transform, label, font, isFeatured ? 20f : 18f, FontStyles.Bold, isMuted ? ColMutedInk : ColInk, TextAlignmentOptions.Left);
+            mainTxt.textWrappingMode = TextWrappingModes.NoWrap;
+            var mainLe = mainTxt.gameObject.AddComponent<LayoutElement>();
+            mainLe.flexibleWidth = 1f;
+
+            rightTagComp = null;
+            if (rightTag != null)
+            {
+                var pill = CreateFigmaSlicedPanel("SaveBadge", go.transform, "badge_9s", isFeatured ? SelaUiTheme.AmberSoft : SelaUiTheme.PaperCream, false);
+                var pillLe = pill.AddComponent<LayoutElement>();
+                pillLe.minHeight = 26f;
+                pillLe.preferredHeight = 26f;
+                var pHlg = pill.AddComponent<HorizontalLayoutGroup>();
+                pHlg.padding = new RectOffset(10, 10, 3, 3);
+                pHlg.childAlignment = TextAnchor.MiddleCenter;
+                pHlg.childControlWidth = true;
+                pHlg.childControlHeight = true;
+
+                rightTagComp = CreateText("SaveTag", pill.transform, rightTag, font, 11.5f, FontStyles.Bold, isFeatured ? ColInk : ColMutedInk, TextAlignmentOptions.Center);
+                rightTagComp.textWrappingMode = TextWrappingModes.NoWrap;
+            }
+
+            return btn;
+        }
+
         static void AddDogEar(Transform parent, float size)
         {
-            var ear = CreatePanel("DogEar", parent, ColPaperFold, false);
-            var rt = ear.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(1f, 1f);
-            rt.anchorMax = new Vector2(1f, 1f);
-            rt.pivot = new Vector2(1f, 1f);
-            rt.anchoredPosition = Vector2.zero;
-            rt.sizeDelta = new Vector2(size, size);
-
-            var foldLine = ear.AddComponent<Outline>();
-            foldLine.effectColor = ColInk;
-            foldLine.effectDistance = new Vector2(-1.5f, -1.5f);
+            SelaUiTheme.AddDogEar(parent, size);
         }
 
         static GameObject CreateModalSheet(string name, Transform parent, string heading, TMP_FontAsset font, float width, float height, out Transform bodyTransform)
         {
-            var overlay = CreatePanel(name, parent, new Color(0.11f, 0.14f, 0.13f, 0.45f), true);
+            var overlay = CreatePanel(name, parent, SelaUiTheme.BackdropDark, true);
             StretchFull(overlay.GetComponent<RectTransform>());
 
-            var card = CreatePanel("Sheet", overlay.transform, ColPaper, true);
+            var card = CreateFigmaSlicedPanel("Sheet", overlay.transform, "poster_border_9s", Color.white, true);
             var cardRt = card.GetComponent<RectTransform>();
             cardRt.anchorMin = new Vector2(0.5f, 0.5f);
             cardRt.anchorMax = new Vector2(0.5f, 0.5f);
             cardRt.pivot = new Vector2(0.5f, 0.5f);
-            cardRt.anchoredPosition = new Vector2(150f, 0f);
+            cardRt.anchoredPosition = Vector2.zero;
             cardRt.sizeDelta = new Vector2(width, height);
-
-            var outline = card.AddComponent<Outline>();
-            outline.effectColor = ColInk;
-            outline.effectDistance = new Vector2(2f, -2f);
-
-            var shadow = card.AddComponent<Shadow>();
-            shadow.effectColor = ColShadow;
-            shadow.effectDistance = new Vector2(6f, -6f);
-
-            AddDogEar(card.transform, 22f);
+            SelaUiTheme.AddPaperShadow(card, 6f, -8f, 0.38f);
+            SelaUiTheme.AddDogEar(card.transform, 24f);
 
             var bodyGo = new GameObject("Body", typeof(RectTransform));
             bodyGo.transform.SetParent(card.transform, false);
             var bodyRt = bodyGo.GetComponent<RectTransform>();
             bodyRt.anchorMin = Vector2.zero;
             bodyRt.anchorMax = Vector2.one;
-            bodyRt.offsetMin = new Vector2(28f, 22f);
-            bodyRt.offsetMax = new Vector2(-28f, -24f);
+            bodyRt.offsetMin = new Vector2(32f, 24f);
+            bodyRt.offsetMax = new Vector2(-32f, -26f);
 
             var vlg = bodyGo.AddComponent<VerticalLayoutGroup>();
-            vlg.spacing = 9f;
+            vlg.spacing = 10f;
             vlg.childAlignment = TextAnchor.UpperLeft;
             vlg.childControlWidth = true;
             vlg.childControlHeight = false;
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
 
-            var title = CreateText("Heading", bodyGo.transform, heading, font, 26f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
-            SetHeight(title.gameObject, 51f);
+            var title = CreateText("Heading", bodyGo.transform, heading, font, 28f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
+            SetHeight(title.gameObject, 42f);
 
-            var div = CreatePanel("Divider", bodyGo.transform, new Color(0.176f, 0.227f, 0.204f, 0.25f), false);
-            SetHeight(div, 2f);
+            var div = CreatePanel("Divider", bodyGo.transform, new Color(0.74f, 0.70f, 0.61f, 0.75f), false);
+            SetHeight(div, 1.5f);
 
             bodyTransform = bodyGo.transform;
             return overlay;
         }
 
-        static Button CreatePaperMenuButton(
-            string name, Transform parent, string label, string rightTag,
-            TMP_FontAsset font, Color normalColor, out TMP_Text rightTagComp)
-        {
-            var go = CreatePanel(name, parent, Color.white, true);
-            SetHeight(go, 48f);
-
-            var outline = go.AddComponent<Outline>();
-            outline.effectColor = ColInk;
-            outline.effectDistance = new Vector2(2f, -2f);
-
-            var shadow = go.AddComponent<Shadow>();
-            shadow.effectColor = ColShadow;
-            shadow.effectDistance = new Vector2(3f, -3f);
-
-            var img = go.GetComponent<Image>();
-            var btn = go.AddComponent<Button>();
-            btn.targetGraphic = img;
-            btn.colors = MakeColorBlock(normalColor, ColBtnHover, ColBtnPressed);
-
-            var mainTxt = CreateText("Label", go.transform, label, font, 19f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
-            var mainRt = mainTxt.rectTransform;
-            mainRt.anchorMin = Vector2.zero;
-            mainRt.anchorMax = Vector2.one;
-            mainRt.offsetMin = new Vector2(18f, 0f);
-            mainRt.offsetMax = new Vector2(rightTag != null ? -145f : -18f, 0f);
-
-            rightTagComp = null;
-            if (rightTag != null)
-            {
-                rightTagComp = CreateText("SaveTag", go.transform, rightTag, font, 14f, FontStyles.Normal, ColMutedInk, TextAlignmentOptions.Right);
-                var subRt = rightTagComp.rectTransform;
-                subRt.anchorMin = Vector2.zero;
-                subRt.anchorMax = Vector2.one;
-                subRt.offsetMin = new Vector2(18f, 0f);
-                subRt.offsetMax = new Vector2(-16f, 0f);
-            }
-
-            return btn;
-        }
-
         static Button CreatePaperActionButton(string name, Transform parent, string label, TMP_FontAsset font, Color normalColor)
         {
-            var go = CreatePanel(name, parent, Color.white, true);
-            SetHeight(go, 42f);
+            string spr = normalColor == ColInkBlue ? "btn_primary_9s"
+                : normalColor == ColClay ? "btn_warm_9s"
+                : normalColor == ColPaperFold ? "btn_subtle_9s"
+                : "btn_secondary_9s";
 
-            var outline = go.AddComponent<Outline>();
-            outline.effectColor = ColInk;
-            outline.effectDistance = new Vector2(1.5f, -1.5f);
+            var go = CreateFigmaSlicedPanel(name, parent, spr, Color.white, true);
+            SetHeight(go, 44f);
 
             var img = go.GetComponent<Image>();
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
-            btn.colors = MakeColorBlock(normalColor, ColBtnHover, ColBtnPressed);
+            btn.colors = MakeColorBlock(Color.white, new Color(0.94f, 0.92f, 0.89f, 1f), new Color(0.85f, 0.83f, 0.79f, 1f));
 
-            var txt = CreateText("Label", go.transform, label, font, 17f, FontStyles.Bold, ColInk, TextAlignmentOptions.Center);
+            Color textCol = (normalColor == ColInkBlue || normalColor == ColClay) ? ColBtnNormal : ColInk;
+            var txt = CreateText("Label", go.transform, label, font, 16f, FontStyles.Bold, textCol, TextAlignmentOptions.Center);
             StretchFull(txt.rectTransform);
             return btn;
         }
 
         static Button CreateCompactPaperButton(string name, Transform parent, string label, TMP_FontAsset font, float width, out TMP_Text textComp)
         {
-            var go = CreatePanel(name, parent, Color.white, true);
+            var go = CreateFigmaSlicedPanel(name, parent, "btn_primary_9s", Color.white, true);
             var le = go.AddComponent<LayoutElement>();
             le.preferredWidth = width;
             le.minWidth = width;
-            le.preferredHeight = 34f;
-
-            var outline = go.AddComponent<Outline>();
-            outline.effectColor = ColInk;
-            outline.effectDistance = new Vector2(1.5f, -1.5f);
+            le.preferredHeight = 36f;
 
             var img = go.GetComponent<Image>();
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
-            btn.colors = MakeColorBlock(ColBtnNormal, ColBtnHover, ColBtnPressed);
+            btn.colors = MakeColorBlock(Color.white, new Color(0.92f, 0.92f, 0.94f, 1f), new Color(0.82f, 0.84f, 0.88f, 1f));
 
-            textComp = CreateText("Label", go.transform, label, font, 16f, FontStyles.Bold, ColInk, TextAlignmentOptions.Center);
+            textComp = CreateText("Label", go.transform, label, font, 15f, FontStyles.Bold, ColBtnNormal, TextAlignmentOptions.Center);
             StretchFull(textComp.rectTransform);
             return btn;
         }
@@ -632,9 +655,9 @@ namespace SELA.EditorTools
         {
             var row = CreateHorizontalRow(labelText.Replace(" ", "") + "Row", parent, 36f);
 
-            var lbl = CreateText("Label", row.transform, labelText, font, 17f, FontStyles.Normal, ColInk, TextAlignmentOptions.Left);
+            var lbl = CreateText("Label", row.transform, labelText, font, 16f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
             var lblLe = lbl.gameObject.AddComponent<LayoutElement>();
-            lblLe.preferredWidth = 260f;
+            lblLe.preferredWidth = 176f;
 
             var sliderGo = new GameObject("Slider", typeof(RectTransform));
             sliderGo.transform.SetParent(row.transform, false);
@@ -642,31 +665,31 @@ namespace SELA.EditorTools
             sliderLe.flexibleWidth = 1f;
             sliderLe.preferredHeight = 22f;
 
-            var bg = CreatePanel("Background", sliderGo.transform, new Color(0.176f, 0.227f, 0.204f, 0.22f), false);
+            var bg = CreateFigmaSlicedPanel("Background", sliderGo.transform, "pill_9s", SelaUiTheme.PaperFold, false);
             var bgRt = bg.GetComponent<RectTransform>();
-            bgRt.anchorMin = new Vector2(0f, 0.36f);
-            bgRt.anchorMax = new Vector2(1f, 0.64f);
+            bgRt.anchorMin = new Vector2(0f, 0.34f);
+            bgRt.anchorMax = new Vector2(1f, 0.66f);
             bgRt.offsetMin = Vector2.zero;
             bgRt.offsetMax = Vector2.zero;
 
             var fillArea = new GameObject("Fill Area", typeof(RectTransform));
             fillArea.transform.SetParent(sliderGo.transform, false);
             var faRt = fillArea.GetComponent<RectTransform>();
-            faRt.anchorMin = new Vector2(0f, 0.36f);
-            faRt.anchorMax = new Vector2(1f, 0.64f);
+            faRt.anchorMin = new Vector2(0f, 0.34f);
+            faRt.anchorMax = new Vector2(1f, 0.66f);
             faRt.offsetMin = Vector2.zero;
             faRt.offsetMax = Vector2.zero;
 
-            var fill = CreatePanel("Fill", fillArea.transform, ColClay, false);
+            var fill = CreateFigmaSlicedPanel("Fill", fillArea.transform, "pill_9s", ColInkBlue, false);
             StretchFull(fill.GetComponent<RectTransform>());
 
             var handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
             handleArea.transform.SetParent(sliderGo.transform, false);
             StretchFull(handleArea.GetComponent<RectTransform>());
 
-            var handle = CreatePanel("Handle", handleArea.transform, ColInk, true);
+            var handle = CreateFigmaSlicedPanel("Handle", handleArea.transform, "badge_9s", ColInk, true);
             var handleRt = handle.GetComponent<RectTransform>();
-            handleRt.sizeDelta = new Vector2(15f, 20f);
+            handleRt.sizeDelta = new Vector2(16f, 20f);
 
             slider = sliderGo.AddComponent<Slider>();
             slider.fillRect = fill.GetComponent<RectTransform>();
@@ -676,41 +699,37 @@ namespace SELA.EditorTools
             slider.maxValue = max;
             slider.value = initial;
 
-            valueText = CreateText("Value", row.transform, "", font, 16f, FontStyles.Bold, ColInk, TextAlignmentOptions.Right);
+            valueText = CreateText("Value", row.transform, "", font, 15f, FontStyles.Normal, ColInk, TextAlignmentOptions.Right);
             var valLe = valueText.gameObject.AddComponent<LayoutElement>();
-            valLe.preferredWidth = 88f;
+            valLe.preferredWidth = 68f;
         }
 
         static Toggle CreateToggleRow(Transform parent, string labelText, TMP_FontAsset font)
         {
-            var row = CreateHorizontalRow(labelText.Replace(" ", "") + "Row", parent, 34f);
+            var row = CreateHorizontalRow(labelText.Replace(" ", "") + "Row", parent, 36f);
 
-            var lbl = CreateText("Label", row.transform, labelText, font, 17f, FontStyles.Normal, ColInk, TextAlignmentOptions.Left);
+            var lbl = CreateText("Label", row.transform, labelText, font, 16f, FontStyles.Normal, ColInk, TextAlignmentOptions.Left);
             SetFlexWidth(lbl.gameObject, 1f);
 
+            // Figma v2 rounded pill switch driven cleanly by SelaPillSwitch (no overlapping Mati/Aktif text!)
             var toggleGo = new GameObject("Toggle", typeof(RectTransform));
             toggleGo.transform.SetParent(row.transform, false);
             var tLe = toggleGo.AddComponent<LayoutElement>();
-            tLe.preferredWidth = 26f;
-            tLe.preferredHeight = 26f;
+            tLe.preferredWidth = 74f;
+            tLe.preferredHeight = 28f;
 
-            var bg = CreatePanel("Background", toggleGo.transform, ColBtnNormal, true);
+            var bg = CreateFigmaSlicedPanel("Background", toggleGo.transform, "pill_9s", SelaUiTheme.PaperFold, true);
             StretchFull(bg.GetComponent<RectTransform>());
-            var bgOut = bg.AddComponent<Outline>();
-            bgOut.effectColor = ColInk;
-            bgOut.effectDistance = new Vector2(1.5f, -1.5f);
-
-            var check = CreatePanel("Checkmark", bg.transform, ColClay, false);
-            var checkRt = check.GetComponent<RectTransform>();
-            checkRt.anchorMin = Vector2.zero;
-            checkRt.anchorMax = Vector2.one;
-            checkRt.offsetMin = new Vector2(5f, 5f);
-            checkRt.offsetMax = new Vector2(-5f, -5f);
+            var stateTxt = CreateText("StateLabel", bg.transform, "Mati", font, 12f, FontStyles.Bold, ColMutedInk, TextAlignmentOptions.Center);
+            StretchFull(stateTxt.rectTransform);
 
             var toggle = toggleGo.AddComponent<Toggle>();
             toggle.targetGraphic = bg.GetComponent<Image>();
-            toggle.graphic = check.GetComponent<Image>();
+            toggle.graphic = null;
             toggle.isOn = false;
+
+            var pillSwitch = toggleGo.AddComponent<SelaPillSwitch>();
+            pillSwitch.Configure(bg.GetComponent<Image>(), stateTxt);
             return toggle;
         }
 

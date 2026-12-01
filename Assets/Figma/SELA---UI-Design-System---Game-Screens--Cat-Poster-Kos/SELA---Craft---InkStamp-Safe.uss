@@ -1,0 +1,27 @@
+.sela-craft-inkstamp-safe {
+    display: flex;
+    padding: 3px 10px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 2px;
+    border-width: 2px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 11px;
+    -unity-font-style: bold;
+    letter-spacing: 0.66px;
+    white-space: nowrap;
+    border-color: var(--color-accent-sage);
+    color: var(--color-accent-sage);
+}
+
+.sela-craft-inkstamp-safe__e.sela-craft-inkstamp-safe__e.sela-craft-inkstamp-safe__e.sela-craft-inkstamp-safe__e.sela-craft-inkstamp-safe__e.sela-craft-inkstamp-safe__e.sela-craft-inkstamp-safe__e {
+    flex-shrink: 0;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 11px;
+    -unity-font-style: bold;
+    letter-spacing: 0.66px;
+    white-space: nowrap;
+    color: var(--color-accent-sage);
+}
+

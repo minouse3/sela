@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Item---WorkEmail.uss" />
+    <Template name="SELA---StatusBadge-Scheduled" src="SELA---StatusBadge-Scheduled.uxml" />
+    <Template name="SELA---Chip---StatDelta-Time" src="SELA---Chip---StatDelta-Time.uxml" />
+    <ui:VisualElement class="sela-item-workemail">
+        <ui:VisualElement class="sela-item-workemail__e">
+            <ui:Label name="text-0" text="Studio Lajur · Nara" class="unity-label sela-item-workemail__e-2" />
+            <ui:Instance template="SELA---StatusBadge-Scheduled" name="instance-0" class="sela-item-workemail__e-3">
+                <AttributeOverrides element-name="text-0" text="H2 · 13:00" />
+            </ui:Instance>
+        </ui:VisualElement>
+        <ui:Label name="text-2" text="Undangan Wawancara Video — Junior UI Assistant" class="unity-label sela-item-workemail__e-4" />
+        <ui:Label name="text-3" text="Halo Raka, kami tertarik melihat contoh E1 di CV kamu. Mari ngobrol santai pukul 13:00." class="unity-label sela-item-workemail__e-5" />
+        <ui:VisualElement class="sela-item-workemail__e-6">
+            <ui:Instance template="SELA---Chip---StatDelta-Time" name="instance-1" class="sela-item-workemail__e-7">
+                <AttributeOverrides element-name="text-0" text="2 JAM" />
+            </ui:Instance>
+            <ui:Button name="text-5" text="Masuk Wawancara -&gt;" class="sela-button-primary unity-button sela-item-workemail__e-8" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

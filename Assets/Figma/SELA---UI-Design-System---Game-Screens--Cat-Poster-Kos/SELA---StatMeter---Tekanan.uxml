@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---StatMeter---Tekanan.uss" />
+    <ui:VisualElement class="sela-statmeter-tekanan">
+        <ui:Label name="text-0" text="TEKANAN" class="unity-label sela-statmeter-tekanan__e" />
+        <ui:VisualElement class="sela-statmeter-tekanan__e-2">
+            <ui:VisualElement class="sela-statmeter-tekanan__e-3" />
+            <ui:VisualElement class="sela-statmeter-tekanan__e-4" />
+            <ui:VisualElement class="sela-statmeter-tekanan__e-5" />
+            <ui:VisualElement class="sela-statmeter-tekanan__e-6" />
+            <ui:VisualElement class="sela-statmeter-tekanan__e-7" />
+            <ui:VisualElement class="sela-statmeter-tekanan__e-8" />
+        </ui:VisualElement>
+        <ui:Label name="text-1" text="2/6" class="unity-label sela-statmeter-tekanan__e-9" />
+    </ui:VisualElement>
+</ui:UXML>

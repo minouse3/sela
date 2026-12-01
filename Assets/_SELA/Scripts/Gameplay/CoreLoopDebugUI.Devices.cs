@@ -29,7 +29,7 @@ public partial class CoreLoopDebugUI
     string deviceClockText;
     public static bool HasUnreadPhoneMessages(GameState state)
     {
-        return HasUnreadMessages(state, PhoneContact.Mother) || HasUnreadMessages(state, PhoneContact.Dita);
+        return PhoneChatContent.GetUnreadCount(state) > 0;
     }
 
     static bool HasUnreadMessages(GameState state, PhoneContact contact)
@@ -40,6 +40,7 @@ public partial class CoreLoopDebugUI
     void DrawLaptopDevice(GameLoopEngine engine, GameState state, float width, float height)
     {
         EnsureDeviceStyles();
+        EnsureJobPortalStyles();
         var shell = new Rect(0f, 0f, width, height);
         var screen = new Rect(8f, 10f, width - 16f, height - 20f);
         var desktop = new Rect(screen.x, screen.y, screen.width, screen.height - 42f);
@@ -57,37 +58,135 @@ public partial class CoreLoopDebugUI
         if (appOpen)
             DrawLaptopWindow(engine, state, desktop, page, appName, inDialogue, confirming);
         else
-            DrawLaptopLauncher(desktop);
+            DrawLaptopLauncher(desktop, state);
 
-        DeviceFill(taskbar, DesktopBar);
-        DeviceFill(new Rect(taskbar.x + 16f, taskbar.center.y - 4f, 8f, 8f), appOpen ? DesktopGold : DevicePaper, 2f);
-        GUI.Label(new Rect(taskbar.x + 32f, taskbar.y, 200f, taskbar.height), appOpen ? appName : "Desktop", deviceLightLabel);
-        float clockX = taskbar.xMax - (appOpen ? 76f : 252f);
-        DeviceFill(new Rect(clockX - 10f, taskbar.y + 11f, 1f, 20f), DesktopBlue);
-        GUI.Label(new Rect(clockX, taskbar.y, 62f, taskbar.height), DeviceTime(state), deviceLightLabel);
-        if (!appOpen && PanelButton(new Rect(taskbar.xMax - 172f, taskbar.y + 7f, 162f, 28f), "Tutup laptop [Esc]", buttonStyle))
-            ClosePanel();
+        // Figma v2: KAMAR 07 OS Taskbar with quick-switch tabs
+        DeviceFill(taskbar, DeviceChassis);
+        var osPill = new Rect(taskbar.x + 14f, taskbar.y + 8f, 108f, 26f);
+        DeviceFill(osPill, new Color32(113, 133, 121, 255), 4f);
+        GUI.Label(osPill, "KAMAR 07 OS", deviceLightLabel);
+
+        float tabX = osPill.xMax + 10f;
+        DrawTaskbarTab(ref tabX, taskbar.y + 8f, "Desktop", !appOpen, () => SetLaptopPage(LaptopPage.Home));
+        DrawTaskbarTab(ref tabX, taskbar.y + 8f, "KerjaLokal", page == LaptopPage.Applications, () => SetLaptopPage(LaptopPage.Applications));
+        DrawTaskbarTab(ref tabX, taskbar.y + 8f, "CV Builder", page == LaptopPage.CvBuilder, () => SetLaptopPage(LaptopPage.CvBuilder));
+        DrawTaskbarTab(ref tabX, taskbar.y + 8f, "Email", page == LaptopPage.WorkMessages, () => SetLaptopPage(LaptopPage.WorkMessages));
+
+        float closeW = 112f;
+        var closeRect = new Rect(taskbar.xMax - closeW - 14f, taskbar.y + 7f, closeW, 28f);
+        GUI.Label(new Rect(closeRect.x - 130f, taskbar.y, 120f, taskbar.height), $"Hari {state.day} · {DeviceTime(state)}", deviceLightLabel);
+        if (PanelButton(closeRect, appOpen ? "Kembali [Esc]" : "Tutup [Esc]", buttonStyle))
+        {
+            if (appOpen) BackOrClose();
+            else ClosePanel();
+        }
     }
 
-    void DrawLaptopLauncher(Rect desktop)
+    void DrawTaskbarTab(ref float x, float y, string label, bool active, System.Action onClick)
     {
-        float x = desktop.x + 30f;
-        float y = desktop.y + 30f;
-        if (DrawLaptopTile(new Rect(x, y, 196f, 58f), LaptopPage.Applications))
+        float w = Mathf.Max(74f, label.Length * 8.2f + 18f);
+        var r = new Rect(x, y, w, 26f);
+        DeviceFill(r, active ? DevicePaper : new Color32(59, 75, 68, 255), 4f);
+        GUI.Label(r, label, active ? portalBadgeStyle : deviceLightLabel);
+        if (PanelButton(r, GUIContent.none, GUIStyle.none))
+            onClick?.Invoke();
+        x += w + 8f;
+    }
+
+    void DrawLaptopLauncher(Rect desktop, GameState state)
+    {
+        // Figma v2 Screen 16: Top header bar + Left 2x2 Tactile App Cards + Right Taped Amber Sticky Note
+        GUI.Label(new Rect(desktop.x + 36f, desktop.y + 24f, 340f, 28f), "LAPTOP RAKA  ·  KAMAR 07", deviceLightLabel);
+
+        var cvPill = new Rect(desktop.xMax - 226f, desktop.y + 22f, 190f, 28f);
+        DeviceFill(cvPill, DeviceChassis, 4f);
+        GUI.Label(cvPill, $"CV Terpasang: {state.EvidenceSummary}", deviceLightLabel);
+
+        float leftX = desktop.x + 36f;
+        float gridY = desktop.y + 76f;
+        float gap = 18f;
+        float leftAreaW = Mathf.Min(desktop.width * 0.54f, 580f);
+        float cardW = (leftAreaW - gap) * 0.5f;
+        float cardH = Mathf.Min(164f, (desktop.height - 120f - gap) * 0.5f);
+
+        bool hasInterviewToday = state.HasScheduledInterviewOn(state.day, out _);
+        string klBadge = hasInterviewToday ? "INTERVIEW 13:00" : "3 LOWONGAN";
+        string emailBadge = state.HasOffer(CompanyId.AksesPrima) || hasInterviewToday ? "BARU" : "KOTAK MASUK";
+        string cvBadge = state.cvDraft.HasExaggeratedClaim ? "CEK KLAIM" : "SIAP KIRIM";
+
+        if (DrawFigmaDesktopCard(new Rect(leftX, gridY, cardW, cardH), LaptopPage.Applications,
+            "KerjaLokal.id", "3 lowongan · Verifikasi kontrak", klBadge, hasInterviewToday ? PortalAmberBg : PortalSafeBg, true))
             SetLaptopPage(LaptopPage.Applications);
-        if (DrawLaptopTile(new Rect(x, y + 70f, 196f, 58f), LaptopPage.CvBuilder))
-            SetLaptopPage(LaptopPage.CvBuilder);
-        if (DrawLaptopTile(new Rect(x, y + 140f, 196f, 58f), LaptopPage.WorkMessages))
+
+        if (DrawFigmaDesktopCard(new Rect(leftX + cardW + gap, gridY, cardW, cardH), LaptopPage.WorkMessages,
+            "Email Kerja", "Undangan Nara & Akses Prima", emailBadge, PortalWarnBg, false))
             SetLaptopPage(LaptopPage.WorkMessages);
-        if (DrawLaptopTile(new Rect(x, y + 210f, 196f, 58f), LaptopPage.Notes))
+
+        if (DrawFigmaDesktopCard(new Rect(leftX, gridY + cardH + gap, cardW, cardH), LaptopPage.CvBuilder,
+            "CV Builder", $"Lampiran {state.EvidenceSummary}", cvBadge, PortalSafeBg, false))
+            SetLaptopPage(LaptopPage.CvBuilder);
+
+        if (DrawFigmaDesktopCard(new Rect(leftX + cardW + gap, gridY + cardH + gap, cardW, cardH), LaptopPage.Notes,
+            "Catatan & Jadwal", "Ringkasan target & bukti", $"HARI {state.day}", PortalBadgeBg, false))
             SetLaptopPage(LaptopPage.Notes);
+
+        // Right Taped Amber Sticky Note ("PENGINGAT MEJA KERJA")
+        float noteX = leftX + leftAreaW + 28f;
+        float noteW = Mathf.Max(260f, desktop.xMax - noteX - 36f);
+        float noteH = cardH * 2f + gap;
+        var noteRect = new Rect(noteX, gridY, noteW, noteH);
+
+        DeviceFill(new Rect(noteRect.x + 4f, noteRect.y + 5f, noteRect.width, noteRect.height), DeviceShadow, 5f);
+        DeviceFill(new Rect(noteRect.x - 1.5f, noteRect.y - 1.5f, noteRect.width + 3f, noteRect.height + 3f), DesktopGold, 5f);
+        DeviceFill(noteRect, PortalAmberBg, 4f);
+
+        var tape = SELA.UI.SelaUiTheme.GetFigmaTexture("craft_tape");
+        if (tape != null)
+            GUI.DrawTexture(new Rect(noteRect.center.x - 42f, noteRect.y - 11f, 84f, 24f), tape, ScaleMode.ScaleToFit);
+
+        GUILayout.BeginArea(new Rect(noteRect.x + 20f, noteRect.y + 20f, noteRect.width - 40f, noteRect.height - 36f));
+        GUILayout.Label("PENGINGAT MEJA KERJA", portalSmallStyle);
+        GUILayout.Label("Jadwal & Batas Lamaran", headerStyle);
+        GUILayout.Space(8);
+        DrawDesktopMemoRow("Studio Lajur", "Tutup H3 · 22:00");
+        GUILayout.Space(6);
+        DrawDesktopMemoRow("Koperasi Pijar", "Buka H3 – H5");
+        GUILayout.Space(6);
+        DrawDesktopMemoRow("Batas Akhir Sewa", "Hari 7 · 22:00");
+        GUILayout.FlexibleSpace();
+        if (PanelButton("Buka KerjaLokal.id  ->", portalPrimaryBtnStyle, GUILayout.Height(40)))
+            SetLaptopPage(LaptopPage.Applications);
+        GUILayout.EndArea();
     }
 
-    bool DrawLaptopTile(Rect rect, LaptopPage page)
+    void DrawDesktopMemoRow(string leftText, string rightBadge)
     {
-        DeviceFill(rect, rect.Contains(Event.current.mousePosition) ? DesktopTileHover : DesktopTile, 5f);
-        DrawDesktopIcon(new Rect(rect.x + 12f, rect.y + 12f, 34f, 34f), page);
-        GUI.Label(new Rect(rect.x + 56f, rect.y, rect.width - 62f, rect.height), DesktopAppName(page), deviceLightLabel);
+        GUILayout.BeginHorizontal(cardStyle);
+        GUILayout.Label(leftText, bodyStyle);
+        GUILayout.FlexibleSpace();
+        GUILayout.Label(rightBadge, portalSmallStyle);
+        GUILayout.EndHorizontal();
+    }
+
+    bool DrawFigmaDesktopCard(Rect rect, LaptopPage page, string title, string subtitle, string badge, Color badgeBg, bool highlight)
+    {
+        bool hover = rect.Contains(Event.current.mousePosition);
+        Color border = (hover || highlight) ? new Color32(42, 117, 194, 255) : new Color32(189, 178, 155, 255);
+        DeviceFill(new Rect(rect.x + 3f, rect.y + 4f, rect.width, rect.height), DeviceShadow, 8f);
+        DeviceFill(new Rect(rect.x - 2f, rect.y - 2f, rect.width + 4f, rect.height + 4f), border, 8f);
+        DeviceFill(rect, DeviceLight, 6f);
+
+        // Top row: icon box + badge pill
+        DrawDesktopIcon(new Rect(rect.x + 16f, rect.y + 16f, 40f, 40f), page);
+        float bw = Mathf.Clamp(badge.Length * 7.5f + 16f, 68f, 132f);
+        var bRect = new Rect(rect.xMax - bw - 16f, rect.y + 22f, bw, 24f);
+        DeviceFill(bRect, badgeBg, 4f);
+        GUI.Label(bRect, badge, portalBadgeStyle);
+
+        // Bottom text
+        GUI.Label(new Rect(rect.x + 16f, rect.yMax - 64f, rect.width - 32f, 26f), title, headerStyle);
+        GUI.Label(new Rect(rect.x + 16f, rect.yMax - 36f, rect.width - 32f, 24f), subtitle, portalSmallStyle);
+
         return PanelButton(rect, GUIContent.none, GUIStyle.none);
     }
 
@@ -132,6 +231,22 @@ public partial class CoreLoopDebugUI
     static void DrawDesktopIcon(Rect rect, LaptopPage page)
     {
         var center = rect.center;
+        string figmaIcon = null;
+        switch (page)
+        {
+            case LaptopPage.Applications: figmaIcon = "ic_briefcase"; break;
+            case LaptopPage.CvBuilder: figmaIcon = "ic_note"; break;
+            case LaptopPage.WorkMessages: figmaIcon = "ic_mail"; break;
+            case LaptopPage.Notes: figmaIcon = "ic_ticket"; break;
+        }
+        var figTex = SELA.UI.SelaUiTheme.GetFigmaTexture(figmaIcon);
+        if (figTex != null)
+        {
+            DeviceFill(rect, DevicePaper, 6f);
+            GUI.DrawTexture(new Rect(center.x - 11f, center.y - 11f, 22f, 22f), figTex, ScaleMode.ScaleToFit);
+            return;
+        }
+
         switch (page)
         {
             case LaptopPage.Applications:
@@ -168,19 +283,13 @@ public partial class CoreLoopDebugUI
     static void DrawLaptopWallpaper(Rect rect)
     {
         if (Event.current.type != EventType.Repaint) return;
-        var dusk = new Color32(103, 125, 140, 255);
-        var roof = new Color32(77, 98, 116, 255);
-        var sun = new Color32(177, 163, 129, 255);
-        float disk = rect.height * 0.22f;
-        DeviceFill(rect, DesktopBlue);
-        DeviceFill(new Rect(rect.x + rect.width * 0.70f, rect.y + rect.height * 0.15f, disk, disk), sun, disk * 0.5f);
-        DeviceFill(new Rect(rect.x, rect.y + rect.height * 0.53f, rect.width, rect.height * 0.47f), dusk);
-        DeviceFill(new Rect(rect.x + rect.width * 0.49f, rect.y + rect.height * 0.68f, rect.width * 0.51f, rect.height * 0.32f), roof);
-        DeviceFill(new Rect(rect.x + rect.width * 0.57f, rect.y + rect.height * 0.58f, rect.width * 0.16f, rect.height * 0.12f), roof);
-        DeviceFill(new Rect(rect.x + rect.width * 0.76f, rect.y + rect.height * 0.72f, rect.width * 0.24f, rect.height * 0.28f), DesktopTile);
-        DeviceFill(new Rect(rect.x + rect.width * 0.82f, rect.y + rect.height * 0.64f, rect.width * 0.18f, rect.height * 0.10f), DesktopTile);
-        for (int i = 0; i < 3; i++)
-            DeviceFill(new Rect(rect.x + rect.width * (0.84f + 0.05f * i), rect.y + rect.height * 0.78f, 6f, 12f), dusk);
+        // Figma v2: Cozy Hijau Meja (#718579) wallpaper with warm morning light patches
+        var tableGreen = new Color32(113, 133, 121, 255);
+        var lightWash = new Color(0.914f, 0.867f, 0.769f, 0.14f);
+        var amberWash = new Color(0.957f, 0.910f, 0.776f, 0.12f);
+        DeviceFill(rect, tableGreen);
+        DeviceFill(new Rect(rect.x + rect.width * 0.52f, rect.y, rect.width * 0.48f, rect.height * 0.62f), lightWash);
+        DeviceFill(new Rect(rect.x + rect.width * 0.64f, rect.y + rect.height * 0.44f, rect.width * 0.36f, rect.height * 0.56f), amberWash);
     }
 
     void DrawPhoneDevice(GameState state, float width, float height)
@@ -331,23 +440,30 @@ public partial class CoreLoopDebugUI
         float h = Mathf.Min(580f, height - 36f);
         var panel = new Rect((width - w) * 0.5f, (height - h) * 0.5f, w, h);
 
-        // Paper wall-calendar backing (matching SELA paper UI)
-        DeviceFill(new Rect(panel.x + 5f, panel.y + 6f, panel.width, panel.height), DeviceShadow, 4f);
-        DeviceFill(new Rect(panel.x - 2f, panel.y - 2f, panel.width + 4f, panel.height + 4f), DeviceChassis, 4f);
-        DeviceFill(panel, DevicePaper, 3f);
+        // Figma v2: Wall Calendar with top brass wire spiral rings & terracotta header
+        DeviceFill(new Rect(panel.x + 5f, panel.y + 6f, panel.width, panel.height), DeviceShadow, 5f);
+        DeviceFill(new Rect(panel.x - 2f, panel.y - 2f, panel.width + 4f, panel.height + 4f), new Color32(189, 178, 155, 255), 5f);
+        DeviceFill(panel, DeviceLight, 4f);
 
-        // Top header bar
-        var headerBar = new Rect(panel.x, panel.y, panel.width, 62f);
-        DeviceFill(headerBar, DeviceChassis);
-        DeviceFill(new Rect(panel.x, headerBar.yMax - 3f, panel.width, 3f), PhoneClay);
+        // Top brass spiral wire loops
+        for (int r = 0; r < 9; r++)
+        {
+            float rx = panel.x + 80f + r * ((panel.width - 160f) / 8f);
+            DeviceFill(new Rect(rx - 5f, panel.y - 12f, 10f, 22f), DeviceChassis, 4f);
+            DeviceFill(new Rect(rx - 3f, panel.y - 10f, 6f, 16f), DesktopGold, 3f);
+        }
 
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 8f, panel.width - 180f, 24f),
-            "KALENDER KAMAR 07  ·  7 HARI TERAKHIR", deviceLightLabel);
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 33f, panel.width - 180f, 24f),
-            $"Hari {state.day} dari {GameState.MaxDay}  ·  {state.FormattedTime} ({state.session})",
+        // Warm terracotta calendar header
+        var headerBar = new Rect(panel.x, panel.y, panel.width, 64f);
+        DeviceFill(headerBar, PhoneClay);
+
+        GUI.Label(new Rect(panel.x + 22f, panel.y + 10f, panel.width - 180f, 24f),
+            "KAMAR 07  ·  SEWA 7 HARI TERAKHIR", deviceLightLabel);
+        GUI.Label(new Rect(panel.x + 22f, panel.y + 34f, panel.width - 180f, 24f),
+            $"Hari {state.day}  ·  {state.FormattedTime} ({state.session})",
             calendarHeaderSubStyle);
 
-        bool close = PanelButton(new Rect(panel.xMax - 142f, panel.y + 15f, 124f, 30f), "Tutup [Esc]", buttonStyle);
+        bool close = PanelButton(new Rect(panel.xMax - 144f, panel.y + 16f, 124f, 32f), "Tutup [Esc]", buttonStyle);
 
         // 4 x 2 Grid (Days 1-7 + Today's Summary Card)
         float padX = 16f;
@@ -436,26 +552,25 @@ public partial class CoreLoopDebugUI
 
     void DrawCalendarSummaryCard(Rect rect, GameState state)
     {
-        DeviceFill(new Rect(rect.x - 1f, rect.y - 1f, rect.width + 2f, rect.height + 2f), DesktopTile, 4f);
-        DeviceFill(rect, PortalSidebar, 3f);
-        DeviceFill(new Rect(rect.x, rect.y, rect.width, 30f), DesktopBar, 2f);
-        GUI.Label(new Rect(rect.x + 10f, rect.y, rect.width - 20f, 30f), "RINGKASAN", deviceLightLabel);
+        // Figma v2: 8th slot — "08 BUS PULANG" in Soft Sage
+        DeviceFill(new Rect(rect.x - 1.5f, rect.y - 1.5f, rect.width + 3f, rect.height + 3f), PortalSage, 4f);
+        DeviceFill(rect, PortalSafeBg, 3f);
+        DeviceFill(new Rect(rect.x, rect.y, rect.width, 30f), PortalSage, 2f);
+        GUI.Label(new Rect(rect.x + 10f, rect.y, rect.width - 20f, 30f), "08  ·  BUS PULANG", deviceLightLabel);
 
         int daysLeft = Mathf.Max(0, GameState.MaxDay - state.day);
-        string countdown = daysLeft == 0 ? "Hari terakhir di kos." : $"Sisa {daysLeft} hari sebelum batas kos.";
-        string hint = ActivitySystem.GetObjectiveHint(state);
-
+        string countdown = daysLeft == 0 ? "Hari terakhir di Kamar 07." : $"Sisa {daysLeft} hari di Kamar 07.";
         string offerLabel = FormatOfferChoiceLabel(state.offerChoice);
 
         var inner = new Rect(rect.x + 10f, rect.y + 36f, rect.width - 20f, rect.height - 44f);
         GUILayout.BeginArea(inner);
-        GUILayout.Label(countdown, subStyle);
+        GUILayout.Label("Tiket bus pagi sudah dibeli Ibu.", subStyle);
         GUILayout.Space(4);
-        GUILayout.Label(hint, deviceMessageStyle);
+        GUILayout.Label(countdown, deviceMessageStyle);
         GUILayout.FlexibleSpace();
         string footerText = $"Pilihan: {offerLabel}";
         var footerRect = GUILayoutUtility.GetRect(new GUIContent(footerText), calendarPillStyle, GUILayout.ExpandWidth(true));
-        DeviceFill(footerRect, DevicePaper, 3f);
+        DeviceFill(footerRect, DeviceLight, 3f);
         GUI.Label(footerRect, footerText, calendarPillStyle);
         GUILayout.EndArea();
     }

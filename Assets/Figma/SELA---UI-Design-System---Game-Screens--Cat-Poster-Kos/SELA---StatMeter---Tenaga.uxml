@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---StatMeter---Tenaga.uss" />
+    <ui:VisualElement class="sela-statmeter-tenaga">
+        <ui:Label name="text-0" text="TENAGA" class="unity-label sela-statmeter-tenaga__e" />
+        <ui:VisualElement class="sela-statmeter-tenaga__e-2">
+            <ui:VisualElement class="sela-statmeter-tenaga__e-3" />
+            <ui:VisualElement class="sela-statmeter-tenaga__e-4" />
+            <ui:VisualElement class="sela-statmeter-tenaga__e-5" />
+            <ui:VisualElement class="sela-statmeter-tenaga__e-6" />
+        </ui:VisualElement>
+        <ui:Label name="text-1" text="3/4" class="unity-label sela-statmeter-tenaga__e-7" />
+    </ui:VisualElement>
+</ui:UXML>

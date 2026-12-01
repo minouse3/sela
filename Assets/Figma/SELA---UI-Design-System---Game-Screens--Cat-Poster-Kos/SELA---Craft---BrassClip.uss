@@ -1,0 +1,46 @@
+.sela-craft-brassclip {
+    width: 36px;
+    height: 30px;
+}
+
+.sela-craft-brassclip__e.sela-craft-brassclip__e.sela-craft-brassclip__e.sela-craft-brassclip__e.sela-craft-brassclip__e.sela-craft-brassclip__e.sela-craft-brassclip__e {
+    width: 36px;
+    height: 30px;
+    overflow: hidden;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+}
+
+.sela-craft-brassclip__e-2.sela-craft-brassclip__e-2.sela-craft-brassclip__e-2.sela-craft-brassclip__e-2.sela-craft-brassclip__e-2.sela-craft-brassclip__e-2.sela-craft-brassclip__e-2 {
+    -unity-background-image-tint-color: #303E38;
+    position: absolute;
+    left: 33.333%;
+    right: 33.333%;
+    top: 3.333%;
+    bottom: 60%;
+    background-image: url("project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-6fdae51735a7ddbd5f716966fc221e60-189.svg?fileID=7388822144124034973&guid=9e82fa7a230e97f4d9a737174a3b1dcf&type=3#img-6fdae51735a7ddbd5f716966fc221e60-189");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.sela-craft-brassclip__e-3.sela-craft-brassclip__e-3.sela-craft-brassclip__e-3.sela-craft-brassclip__e-3.sela-craft-brassclip__e-3.sela-craft-brassclip__e-3.sela-craft-brassclip__e-3 {
+    position: absolute;
+    left: 8.333%;
+    right: 8.333%;
+    top: 33.333%;
+    bottom: 10%;
+    background-image: url("project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-c4750d27919a27fd1faf85800f2b9c5a-380.svg?fileID=7388822144124034973&guid=dc55fc37dfb7db844a69e8b53d251ebd&type=3#img-c4750d27919a27fd1faf85800f2b9c5a-380");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.sela-craft-brassclip__e-4.sela-craft-brassclip__e-4.sela-craft-brassclip__e-4.sela-craft-brassclip__e-4.sela-craft-brassclip__e-4.sela-craft-brassclip__e-4.sela-craft-brassclip__e-4 {
+    height: 0px;
+    -unity-background-image-tint-color: rgba(48, 62, 56, 0.40);
+    position: absolute;
+    left: 22.222%;
+    right: 22.222%;
+    top: 22px;
+    background-image: url("project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-8e39f70d1bd30401fa01a5fb9f90948f-158.svg?fileID=7388822144124034973&guid=84affc045e7da884eb0329a75b601972&type=3#img-8e39f70d1bd30401fa01a5fb9f90948f-158");
+    -unity-background-scale-mode: scale-to-fit;
+}
+

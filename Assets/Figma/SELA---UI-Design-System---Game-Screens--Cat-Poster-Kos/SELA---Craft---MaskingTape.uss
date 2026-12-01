@@ -1,0 +1,35 @@
+.sela-craft-maskingtape {
+    width: 74px;
+    height: 22px;
+}
+
+.sela-craft-maskingtape__e.sela-craft-maskingtape__e.sela-craft-maskingtape__e.sela-craft-maskingtape__e.sela-craft-maskingtape__e.sela-craft-maskingtape__e.sela-craft-maskingtape__e {
+    width: 74px;
+    height: 22px;
+    overflow: hidden;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+}
+
+.sela-craft-maskingtape__e-2.sela-craft-maskingtape__e-2.sela-craft-maskingtape__e-2.sela-craft-maskingtape__e-2.sela-craft-maskingtape__e-2.sela-craft-maskingtape__e-2.sela-craft-maskingtape__e-2 {
+    position: absolute;
+    left: 0%;
+    right: 1.351%;
+    top: 4.545%;
+    bottom: 4.545%;
+    background-image: url("project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-7d8e280a7ea9d3a9c6eb938d37a79c6c-262.svg?fileID=7388822144124034973&guid=5d12a947ba74fe549ad3c42b6b6c16ca&type=3#img-7d8e280a7ea9d3a9c6eb938d37a79c6c-262");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.sela-craft-maskingtape__e-3.sela-craft-maskingtape__e-3.sela-craft-maskingtape__e-3.sela-craft-maskingtape__e-3.sela-craft-maskingtape__e-3.sela-craft-maskingtape__e-3.sela-craft-maskingtape__e-3 {
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.35);
+    position: absolute;
+    left: 16.216%;
+    right: 16.216%;
+    top: 25%;
+    bottom: 72.727%;
+    background-image: url("project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-ccf223af2057ddb102e213b3dc130353-153.svg?fileID=7388822144124034973&guid=3d928ae129117ca4097a8282dc9c9a25&type=3#img-ccf223af2057ddb102e213b3dc130353-153");
+    -unity-background-scale-mode: scale-to-fit;
+}
+

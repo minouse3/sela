@@ -46,9 +46,9 @@ namespace SELA.Gameplay
             if (ui != null)
             {
                 string caption = kind == ApplianceKind.Fan
-                    ? (isOn ? "[Suara kipas berputar pelan]" : "[Kipas berhenti — kamar lebih sunyi]")
-                    : (isOn ? "[Klik saklar — lampu menyala]" : "[Klik saklar — lampu padam]");
-                ui.ShowNoticeThought(caption);
+                    ? (isOn ? "Kipas kembali berputar pelan." : "Kipas dimatikan. Kamar terasa lebih sunyi.")
+                    : (isOn ? "Lampu menyala." : "Lampu dipadamkan.");
+                ui.ShowAmbientCaption(caption);
             }
         }
 

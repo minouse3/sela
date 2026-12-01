@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="02C---Modal-Konfirmasi-Slot--1280-720.uss" />
+    <ui:VisualElement class="_02c-modal-konfirmasi-slot-1280-720" style="overflow: hidden;">
+        <ui:VisualElement class="dimbackdrop-vars-8" style="width: 1280px; height: 720px; position: absolute; left: 0px; top: 0px;" />
+        <ui:VisualElement style="display: flex; width: 432px; height: 320px; padding: 26px; flex-direction: column; justify-content: space-between; align-items: flex-start; border-radius: 8px; border-width: 2px; border-color: #C45C3E; background-color: #F8F1E3; position: absolute; left: 424px; top: 200px;">
+            <ui:VisualElement style="display: flex; width: 380px; flex-direction: column; align-items: flex-start; flex-shrink: 0;">
+                <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; flex-direction: row;">
+                    <ui:VisualElement class="sela-icon-warning" style="width: 20px; height: 20px; flex-shrink: 0; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-03f9a5040a578cd4c5be427fd7c40482-458.svg?fileID=7388822144124034973&amp;guid=5ba5eda85d26bcd47a6a7d12f2b03a8f&amp;type=3#img-03f9a5040a578cd4c5be427fd7c40482-458&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                    <ui:Label text="KONFIRMASI HAPUS" class="unity-label" style="flex-shrink: 0; color: #C45C3E; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 14px; -unity-font-style: bold; letter-spacing: 1.12px; white-space: nowrap;" />
+                </ui:VisualElement>
+                <ui:Label text="Hapus Slot 02?" class="unity-label" style="flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 20px; -unity-font-style: bold; white-space: nowrap;" />
+                <ui:VisualElement style="display: flex; width: 380px; padding: 12px; flex-direction: column; align-items: flex-start; flex-shrink: 0; border-radius: 5px; border-width: 1px; border-color: rgba(196, 92, 62, 0.40); background-color: #F2D5CA;">
+                    <ui:Label text="Slot 02 · Hari 1 · 18:00 (Sore)" class="unity-label" style="flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: nowrap;" />
+                    <ui:Label text="Data simpanan yang dihapus tidak dapat dikembalikan." class="unity-label" style="width: 356px; flex-shrink: 0; color: #5A6660; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; width: 380px; align-items: flex-start; flex-shrink: 0; flex-direction: row;">
+                <ui:Button text="Batal" class="sela-button-secondary unity-button" style="width: 184px; flex-shrink: 0;" />
+                <ui:Button text="Ya, Hapus" class="sela-button-danger unity-button" style="width: 184px; flex-shrink: 0;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="sela-craft-maskingtape" style="width: 75.05px; height: 25.843px; position: absolute; left: 166.849px; top: -12px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-2c0e33d9bc953260293eebba2277bcaa-544.svg?fileID=7388822144124034973&amp;guid=b277c1425b302ca4686346716abab172&amp;type=3#img-2c0e33d9bc953260293eebba2277bcaa-544&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

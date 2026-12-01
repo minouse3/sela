@@ -1,0 +1,88 @@
+.sela-craft-maskingtape {
+    width: 74px;
+    height: 22px;
+}
+
+._01-main-menu-ada-simpanan-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._01-main-menu-ada-simpanan-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+.dimbackdrop-vars.dimbackdrop-vars.dimbackdrop-vars.dimbackdrop-vars.dimbackdrop-vars.dimbackdrop-vars {
+    background-color: var(--color-bg-backdrop);
+}
+
+.layeredbackingpaper-vars.layeredbackingpaper-vars.layeredbackingpaper-vars.layeredbackingpaper-vars.layeredbackingpaper-vars.layeredbackingpaper-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+.mainmenupostercard-vars.mainmenupostercard-vars.mainmenupostercard-vars.mainmenupostercard-vars.mainmenupostercard-vars.mainmenupostercard-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.s-e-l-a-vars.s-e-l-a-vars.s-e-l-a-vars.s-e-l-a-vars.s-e-l-a-vars.s-e-l-a-vars {
+    color: var(--color-text-primary);
+}
+
+.rectangle-vars-9.rectangle-vars-9.rectangle-vars-9.rectangle-vars-9.rectangle-vars-9.rectangle-vars-9 {
+    background-color: var(--color-accent-terracotta);
+}
+
+.nav-lanjutkan-vars.nav-lanjutkan-vars.nav-lanjutkan-vars.nav-lanjutkan-vars.nav-lanjutkan-vars.nav-lanjutkan-vars {
+    background-color: var(--color-bg-amber-tint);
+    border-color: var(--color-border-focus);
+}
+
+.rectangle-vars-10.rectangle-vars-10.rectangle-vars-10.rectangle-vars-10.rectangle-vars-10.rectangle-vars-10 {
+    background-color: var(--color-accent-terracotta);
+}
+
+.lanjutkan-vars.lanjutkan-vars.lanjutkan-vars.lanjutkan-vars.lanjutkan-vars.lanjutkan-vars {
+    color: var(--color-text-primary);
+}
+
+.muat-simpanan-vars.muat-simpanan-vars.muat-simpanan-vars.muat-simpanan-vars.muat-simpanan-vars.muat-simpanan-vars {
+    color: var(--color-text-primary);
+}
+
+.mulai-baru-vars.mulai-baru-vars.mulai-baru-vars.mulai-baru-vars.mulai-baru-vars.mulai-baru-vars {
+    color: var(--color-text-primary);
+}
+
+.pengaturan-vars.pengaturan-vars.pengaturan-vars.pengaturan-vars.pengaturan-vars.pengaturan-vars {
+    color: var(--color-text-primary);
+}
+
+.kredit-vars.kredit-vars.kredit-vars.kredit-vars.kredit-vars.kredit-vars {
+    color: var(--color-text-primary);
+}
+
+.keluar-vars.keluar-vars.keluar-vars.keluar-vars.keluar-vars.keluar-vars {
+    color: var(--color-text-secondary);
+}
+
+.keyhints-vars.keyhints-vars.keyhints-vars.keyhints-vars.keyhints-vars.keyhints-vars {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+.pilih-vars.pilih-vars.pilih-vars.pilih-vars.pilih-vars.pilih-vars {
+    color: var(--color-text-on-dark);
+}
+
+.buka-vars.buka-vars.buka-vars.buka-vars.buka-vars.buka-vars {
+    color: var(--color-text-on-dark);
+}
+

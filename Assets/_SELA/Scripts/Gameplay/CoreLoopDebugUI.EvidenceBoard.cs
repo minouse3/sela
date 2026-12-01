@@ -12,26 +12,30 @@ public partial class CoreLoopDebugUI
         float h = Mathf.Min(560f, height - 48f);
         var panel = new Rect((width - w) * 0.5f, (height - h) * 0.5f, w, h);
 
-        // Wooden frame & warm cork/paper board surface
-        DeviceFill(new Rect(panel.x + 5f, panel.y + 6f, panel.width, panel.height), DeviceShadow, 5f);
-        DeviceFill(new Rect(panel.x - 3f, panel.y - 3f, panel.width + 6f, panel.height + 6f), DeviceChassis, 5f);
-        DeviceFill(panel, DevicePaper, 3f);
+        // Figma v2: Wooden-framed Corkboard (Papan Gabus Kamar 07)
+        Color woodFrame = new Color32(74, 57, 44, 255);
+        Color corkSurface = new Color32(154, 128, 96, 255);
+        Color tapeStrip = new Color32(228, 217, 191, 215);
 
-        // Top header bar
-        var headerBar = new Rect(panel.x, panel.y, panel.width, 64f);
-        DeviceFill(headerBar, DeviceChassis);
-        DeviceFill(new Rect(panel.x, headerBar.yMax - 3f, panel.width, 3f), PhoneClay);
+        DeviceFill(new Rect(panel.x + 6f, panel.y + 8f, panel.width, panel.height), DeviceShadow, 8f);
+        DeviceFill(new Rect(panel.x - 8f, panel.y - 8f, panel.width + 16f, panel.height + 16f), woodFrame, 8f);
+        DeviceFill(panel, corkSurface, 4f);
 
         bool confirming = pendingRequest.HasValue;
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 8f, panel.width - 190f, 24f),
-            confirming ? "PAPAN BUKTI  ·  KONFIRMASI" : "PAPAN BUKTI  ·  PORTOFOLIO RAKA", deviceLightLabel);
-        GUI.Label(new Rect(panel.x + 20f, panel.y + 34f, panel.width - 190f, 24f),
-            "Susun bukti kerja yang rapi dan bisa dipertanggungjawabkan saat interview.", calendarHeaderSubStyle);
+        // Taped cream header slip at top-left using real Figma craft_tape.png
+        var labelSlip = new Rect(panel.x + 22f, panel.y + 18f, 340f, 44f);
+        DeviceFill(new Rect(labelSlip.x + 2f, labelSlip.y + 3f, labelSlip.width, labelSlip.height), DeviceShadow, 3f);
+        DeviceFill(labelSlip, DeviceLight, 3f);
+        var tapeTex = SELA.UI.SelaUiTheme.GetFigmaTexture("craft_tape");
+        if (tapeTex != null) GUI.DrawTexture(new Rect(labelSlip.x + 126f, labelSlip.y - 9f, 82f, 22f), tapeTex, ScaleMode.ScaleToFit);
+        else DeviceFill(new Rect(labelSlip.x + 128f, labelSlip.y - 6f, 76f, 14f), tapeStrip, 2f);
+        GUI.Label(new Rect(labelSlip.x + 16f, labelSlip.y + 10f, labelSlip.width - 32f, 24f),
+            confirming ? "PAPAN BUKTI  ·  KONFIRMASI" : $"PAPAN BUKTI   ·   CV: {state.EvidenceSummary}", subStyle);
 
         string backText = confirming ? "Kembali [Esc]" : "Tutup [Esc]";
-        bool close = PanelButton(new Rect(panel.xMax - 146f, panel.y + 16f, 128f, 30f), backText, buttonStyle);
+        bool close = PanelButton(new Rect(panel.xMax - 150f, panel.y + 22f, 128f, 34f), backText, buttonStyle);
 
-        var bodyRect = new Rect(panel.x + 18f, panel.y + 74f, panel.width - 36f, panel.height - 90f);
+        var bodyRect = new Rect(panel.x + 18f, panel.y + 78f, panel.width - 36f, panel.height - 94f);
         if (confirming)
         {
             GUILayout.BeginArea(bodyRect);
@@ -143,25 +147,65 @@ public partial class CoreLoopDebugUI
         ActivityRequest? activity,
         System.Action onToggleAttach)
     {
-        Color borderCol = isDone ? PortalSage : new Color32(176, 165, 142, 255);
-        Color headerCol = isDone ? PhoneOlive : DesktopTile;
-        Color bodyBg = isDone ? DeviceLight : PortalSurface;
+        Color borderCol = isDone ? PortalSage : new Color32(189, 178, 155, 255);
+        Color bodyBg = DeviceLight;
+        Color tapeStrip = new Color32(228, 217, 191, 218);
 
-        DeviceFill(new Rect(rect.x - 1f, rect.y - 1f, rect.width + 2f, rect.height + 2f), borderCol, 5f);
-        DeviceFill(rect, bodyBg, 4f);
-        DeviceFill(new Rect(rect.x, rect.y, rect.width, 34f), headerCol, 3f);
+        DeviceFill(new Rect(rect.x + 3f, rect.y + 4f, rect.width, rect.height), DeviceShadow, 4f);
+        DeviceFill(new Rect(rect.x - 1.5f, rect.y - 1.5f, rect.width + 3f, rect.height + 3f), borderCol, 4f);
+        DeviceFill(rect, bodyBg, 3f);
 
-        // Pin tack dot + card code + status pill
-        DeviceFill(new Rect(rect.x + 12f, rect.y + 13f, 8f, 8f), isDone ? DesktopGold : PhoneClay, 4f);
-        GUI.Label(new Rect(rect.x + 26f, rect.y, 110f, 34f), code, deviceLightLabel);
+        // Top real Figma masking tape or brass clip holding card to corkboard
+        if (code.Contains("E1"))
+        {
+            var clipTex = SELA.UI.SelaUiTheme.GetFigmaTexture("craft_clip");
+            if (clipTex != null) GUI.DrawTexture(new Rect(rect.center.x - 16f, rect.y - 16f, 32f, 32f), clipTex, ScaleMode.ScaleToFit);
+            else DeviceFill(new Rect(rect.center.x - 16f, rect.y - 7f, 32f, 15f), DesktopGold, 3f);
+        }
+        else
+        {
+            var cardTape = SELA.UI.SelaUiTheme.GetFigmaTexture("craft_tape");
+            if (cardTape != null) GUI.DrawTexture(new Rect(rect.center.x - 40f, rect.y - 9f, 80f, 22f), cardTape, ScaleMode.ScaleToFit);
+            else DeviceFill(new Rect(rect.center.x - 34f, rect.y - 6f, 68f, 14f), tapeStrip, 2f);
+        }
 
-        string badgeText = isDone ? "Terpasang ✓" : $"Tahap {progressSteps}/{GameState.EvidenceStepsRequired}";
-        var badgeRect = new Rect(rect.xMax - 102f, rect.y + 6f, 92f, 22f);
-        DeviceFill(badgeRect, isDone ? PortalSafeBg : PortalBadgeBg, 4f);
+        // Code tag (dark pill) + status stamp pill
+        DeviceFill(new Rect(rect.x + 14f, rect.y + 14f, 68f, 22f), DeviceChassis, 3f);
+        GUI.Label(new Rect(rect.x + 14f, rect.y + 14f, 68f, 22f), code.Replace("BUKTI ", ""), deviceLightLabel);
+
+        string badgeText = isDone ? "TERPASANG" : $"TAHAP {progressSteps}/{GameState.EvidenceStepsRequired}";
+        var badgeRect = new Rect(rect.xMax - 108f, rect.y + 14f, 94f, 22f);
+        DeviceFill(badgeRect, isDone ? PortalSafeBg : PortalAmberBg, 3f);
         GUI.Label(badgeRect, badgeText, portalBadgeStyle);
 
+        // Mini tactile wireframe preview box (Figma v2 visual card identity)
+        var previewBox = new Rect(rect.x + 14f, rect.y + 44f, rect.width - 28f, 54f);
+        DeviceFill(previewBox, DevicePaper, 3f);
+        if (code.Contains("E0"))
+        {
+            DeviceFill(new Rect(previewBox.x + 10f, previewBox.y + 10f, 68f, 7f), PortalAccent, 2f);
+            DeviceFill(new Rect(previewBox.x + 10f, previewBox.y + 22f, previewBox.width - 20f, 10f), DeviceLight, 2f);
+            DeviceFill(new Rect(previewBox.x + 10f, previewBox.y + 36f, previewBox.width - 64f, 10f), DeviceLight, 2f);
+            DeviceFill(new Rect(previewBox.xMax - 48f, previewBox.y + 36f, 38f, 10f), PortalSage, 2f);
+        }
+        else if (code.Contains("E1"))
+        {
+            float half = (previewBox.width - 26f) * 0.5f;
+            DeviceFill(new Rect(previewBox.x + 10f, previewBox.y + 8f, half, 38f), PortalWarnBg, 2f);
+            DeviceFill(new Rect(previewBox.x + 16f + half, previewBox.y + 8f, half, 38f), PortalSafeBg, 2f);
+        }
+        else
+        {
+            for (int r = 0; r < 3; r++)
+            {
+                float ry = previewBox.y + 9f + r * 14f;
+                DeviceFill(new Rect(previewBox.x + 12f, ry, 10f, 10f), DeviceLight, 2f);
+                DeviceFill(new Rect(previewBox.x + 28f, ry + 2f, previewBox.width - 52f - r * 14f, 6f), new Color32(189, 178, 155, 255), 2f);
+            }
+        }
+
         // Card inner content using top-level GUILayout.BeginArea (zero nesting, zero overlap)
-        var inner = new Rect(rect.x + 12f, rect.y + 42f, rect.width - 24f, rect.height - 52f);
+        var inner = new Rect(rect.x + 14f, rect.y + 106f, rect.width - 28f, rect.height - 116f);
         GUILayout.BeginArea(inner);
         GUILayout.Label(title, portalRoleStyle);
         GUILayout.Space(6);

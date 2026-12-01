@@ -1,0 +1,34 @@
+.sela-icon-ticket {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-icon-ticket__e.sela-icon-ticket__e.sela-icon-ticket__e.sela-icon-ticket__e.sela-icon-ticket__e.sela-icon-ticket__e.sela-icon-ticket__e {
+    width: 20px;
+    height: 20px;
+    overflow: hidden;
+    position: absolute;
+    left: 2px;
+    top: 2px;
+}
+
+.sela-icon-ticket__e-2.sela-icon-ticket__e-2.sela-icon-ticket__e-2.sela-icon-ticket__e-2.sela-icon-ticket__e-2.sela-icon-ticket__e-2.sela-icon-ticket__e-2 {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 27.5%;
+    bottom: 27.5%;
+    background-image: url("project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-b6d2c154ce3ed2dfe672c1122d4617bc-406.svg?fileID=7388822144124034973&guid=672ec5fc3bdb3824e8d6637bb5648d84&type=3#img-b6d2c154ce3ed2dfe672c1122d4617bc-406");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.sela-icon-ticket__e-3.sela-icon-ticket__e-3.sela-icon-ticket__e-3.sela-icon-ticket__e-3.sela-icon-ticket__e-3.sela-icon-ticket__e-3.sela-icon-ticket__e-3 {
+    width: 0px;
+    position: absolute;
+    left: 12px;
+    top: 30%;
+    bottom: 30%;
+    background-image: url("project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-14wlsdw1kjfrmv1s10dwo1m1luh5-173.png?fileID=2800000&guid=81565836a0ecb15419023d29308cfd51&type=3#img-14wlsdw1kjfrmv1s10dwo1m1luh5-173");
+    -unity-background-scale-mode: scale-to-fit;
+}
+

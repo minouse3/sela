@@ -216,8 +216,19 @@ public class FirstPersonController : MonoBehaviour
 
         playerCamera.transform.localPosition = Vector3.Lerp(
             playerCamera.transform.localPosition,
-            targetLocal,
+            targetLocal + SELA.Gameplay.PressureAtmosphereController.CurrentCameraSwayPos,
             Time.deltaTime * cameraSmooth);
+
+        // Apply progressive queasy camera sway/tremble additively on top of player look pitch
+        Vector3 swayEuler = SELA.Gameplay.PressureAtmosphereController.CurrentCameraSwayEuler;
+        playerCamera.transform.localRotation = Quaternion.Euler(
+            Mathf.Clamp(pitch + swayEuler.x, -89f, 89f),
+            swayEuler.y,
+            swayEuler.z);
+        playerCamera.fieldOfView = Mathf.Clamp(
+            GameSettings.FieldOfView + SELA.Gameplay.PressureAtmosphereController.CurrentFovOffset,
+            50f,
+            105f);
     }
 
     // ---------- Pose (dipanggil SeatInteraction) ----------

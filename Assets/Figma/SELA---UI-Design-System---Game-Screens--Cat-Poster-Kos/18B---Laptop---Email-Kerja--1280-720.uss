@@ -1,0 +1,85 @@
+.sela-icon-mail {
+    width: 24px;
+    height: 24px;
+}
+
+._18b-laptop-email-kerja-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._18b-laptop-email-kerja-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+._18b-laptop-email-kerja-1280-720-vars._18b-laptop-email-kerja-1280-720-vars._18b-laptop-email-kerja-1280-720-vars._18b-laptop-email-kerja-1280-720-vars._18b-laptop-email-kerja-1280-720-vars._18b-laptop-email-kerja-1280-720-vars {
+    background-color: var(--color-bg-backdrop);
+}
+
+.laptopdisplay-vars-2.laptopdisplay-vars-2.laptopdisplay-vars-2.laptopdisplay-vars-2.laptopdisplay-vars-2.laptopdisplay-vars-2 {
+    background-color: var(--color-accent-desk);
+}
+
+.taskbar-vars-2.taskbar-vars-2.taskbar-vars-2.taskbar-vars-2.taskbar-vars-2.taskbar-vars-2 {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+.tab_kamar07os-vars-2.tab_kamar07os-vars-2.tab_kamar07os-vars-2.tab_kamar07os-vars-2.tab_kamar07os-vars-2.tab_kamar07os-vars-2 {
+    background-color: var(--color-accent-desk);
+}
+
+.kamar-07-os-vars-2.kamar-07-os-vars-2.kamar-07-os-vars-2.kamar-07-os-vars-2.kamar-07-os-vars-2.kamar-07-os-vars-2 {
+    color: var(--color-text-on-dark);
+}
+
+.desktop-vars-2.desktop-vars-2.desktop-vars-2.desktop-vars-2.desktop-vars-2.desktop-vars-2 {
+    color: var(--color-text-on-dark);
+}
+
+.kerjalokal-vars-2.kerjalokal-vars-2.kerjalokal-vars-2.kerjalokal-vars-2.kerjalokal-vars-2.kerjalokal-vars-2 {
+    color: var(--color-text-on-dark);
+}
+
+.cv-builder-vars-2.cv-builder-vars-2.cv-builder-vars-2.cv-builder-vars-2.cv-builder-vars-2.cv-builder-vars-2 {
+    color: var(--color-text-on-dark);
+}
+
+.tab_email-vars.tab_email-vars.tab_email-vars.tab_email-vars.tab_email-vars.tab_email-vars {
+    background-color: var(--color-bg-canvas);
+}
+
+.email-vars-2.email-vars-2.email-vars-2.email-vars-2.email-vars-2.email-vars-2 {
+    color: var(--color-text-primary);
+}
+
+.taskbarclock-vars-2.taskbarclock-vars-2.taskbarclock-vars-2.taskbarclock-vars-2.taskbarclock-vars-2.taskbarclock-vars-2 {
+    color: var(--color-text-on-dark);
+}
+
+.tutuplabel-vars-2.tutuplabel-vars-2.tutuplabel-vars-2.tutuplabel-vars-2.tutuplabel-vars-2.tutuplabel-vars-2 {
+    color: var(--color-text-on-dark);
+}
+
+.emailworkspace-vars.emailworkspace-vars.emailworkspace-vars.emailworkspace-vars.emailworkspace-vars.emailworkspace-vars {
+    background-color: var(--color-bg-canvas);
+}
+
+.emailpagetitle-vars.emailpagetitle-vars.emailpagetitle-vars.emailpagetitle-vars.emailpagetitle-vars.emailpagetitle-vars {
+    color: var(--color-text-primary);
+}
+
+.sela-item-workemail__i > .sela-item-workemail.sela-item-workemail.sela-item-workemail.sela-item-workemail.sela-item-workemail.sela-item-workemail.sela-item-workemail {
+    width: auto;
+}
+
+.sela-item-workemail__i-2 > .sela-item-workemail.sela-item-workemail.sela-item-workemail.sela-item-workemail.sela-item-workemail.sela-item-workemail.sela-item-workemail {
+    width: auto;
+}
+

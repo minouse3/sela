@@ -1,0 +1,42 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="01B---Main-Menu---Tanpa-Simpanan--1280-720.uss" />
+    <Template name="SELA---KeyCap" src="SELA---KeyCap.uxml" />
+    <ui:VisualElement class="_01b-main-menu-tanpa-simpanan-1280-720" style="overflow: hidden;">
+        <ui:VisualElement class="dimbackdrop-vars-5" style="width: 1280px; height: 720px; position: absolute; left: 0px; top: 0px;" />
+        <ui:VisualElement class="layeredbackingpaper-vars-2" style="width: 396px; height: 588px; rotate: 1.398deg; border-radius: 3px; border-width: 1.5px; position: absolute; left: 67px; top: 79px;" />
+        <ui:VisualElement class="mainmenupostercard-vars-2" style="display: flex; width: 396px; height: 580px; padding: 36px 32px 26px 34px; flex-direction: column; align-items: flex-start; border-radius: 3px; border-width: 2px; position: absolute; left: 64px; top: 66px;">
+            <ui:VisualElement style="display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; align-self: stretch; overflow: hidden;">
+                <ui:Label text="S E L A" class="unity-label s-e-l-a-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 48px; -unity-font-style: bold; letter-spacing: 8.64px; white-space: nowrap;" />
+                <ui:VisualElement class="rectangle-vars-28" style="height: 3px; flex-shrink: 0; align-self: stretch;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; align-self: stretch; overflow: hidden;">
+                <ui:VisualElement class="nav-mulai-baru-vars" style="display: flex; padding: 11px 14px 11px 18px; align-items: center; flex-shrink: 0; align-self: stretch; border-radius: 3px; border-width: 2px; overflow: hidden; flex-direction: row;">
+                    <ui:VisualElement class="rectangle-vars-29" style="width: 5px; height: 22px; flex-shrink: 0; border-radius: 2px;" />
+                    <ui:Label text="Mulai Baru" class="unity-label mulai-baru-vars-2" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 16px; -unity-font-style: bold; letter-spacing: 0.16px; white-space: normal;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="display: flex; padding: 11px 14px; align-items: center; flex-shrink: 0; align-self: stretch; border-radius: 3px; overflow: hidden; flex-direction: row;">
+                    <ui:Label text="Pengaturan" class="unity-label pengaturan-vars-3" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 16px; -unity-font-style: bold; letter-spacing: 0.16px; white-space: normal;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="display: flex; padding: 11px 14px; align-items: center; flex-shrink: 0; align-self: stretch; border-radius: 3px; overflow: hidden; flex-direction: row;">
+                    <ui:Label text="Kredit" class="unity-label kredit-vars-3" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 16px; -unity-font-style: bold; letter-spacing: 0.16px; white-space: normal;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="display: flex; padding: 11px 14px; align-items: center; flex-shrink: 0; align-self: stretch; border-radius: 3px; overflow: hidden; flex-direction: row;">
+                    <ui:Label text="Keluar" class="unity-label keluar-vars-2" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 16px; -unity-font-style: bold; letter-spacing: 0.16px; white-space: normal;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="sela-craft-maskingtape" style="width: 74.723px; height: 24.569px; position: absolute; left: 152.232px; top: -13px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-a07630bbb130cd62edec16ad8def13dd-545.svg?fileID=7388822144124034973&amp;guid=09bf606274a825443bfabf0f5ac5b31d&amp;type=3#img-a07630bbb130cd62edec16ad8def13dd-545&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            <ui:VisualElement style="width: 22px; height: 22px; position: absolute; left: 372px; top: -2px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-0fb59be2cb7c17aa6b669aa1d08b9ce0-356.svg?fileID=7388822144124034973&amp;guid=3d68bb0811c225c4897d1afa96055b76&amp;type=3#img-0fb59be2cb7c17aa6b669aa1d08b9ce0-356&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+        <ui:VisualElement class="keyhints-vars-2" style="display: flex; padding: 8px 16px 8px 14px; align-items: center; border-radius: 4px; flex-direction: row; position: absolute; left: 1022px; top: 656px;">
+            <ui:Instance template="SELA---KeyCap" style="flex-shrink: 0;">
+                <AttributeOverrides element-name="text-0" text="Panah" />
+            </ui:Instance>
+            <ui:Label text="Pilih" class="unity-label pilih-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+            <ui:Instance template="SELA---KeyCap" style="flex-shrink: 0;">
+                <AttributeOverrides element-name="text-0" text="Enter" />
+            </ui:Instance>
+            <ui:Label text="Buka" class="unity-label buka-vars-2" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

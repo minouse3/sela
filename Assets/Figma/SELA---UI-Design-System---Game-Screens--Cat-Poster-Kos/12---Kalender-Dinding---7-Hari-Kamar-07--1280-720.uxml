@@ -1,0 +1,98 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="12---Kalender-Dinding---7-Hari-Kamar-07--1280-720.uss" />
+    <Template name="SELA---StatusBadge-Neutral" src="SELA---StatusBadge-Neutral.uxml" />
+    <Template name="SELA---StatusBadge-Scheduled" src="SELA---StatusBadge-Scheduled.uxml" />
+    <Template name="SELA---StatusBadge-Risky" src="SELA---StatusBadge-Risky.uxml" />
+    <Template name="SELA---StatusBadge-Safe" src="SELA---StatusBadge-Safe.uxml" />
+    <ui:VisualElement class="_12-kalender-dinding-7-hari-kamar-07-1280-720 _12-kalender-dinding-7-hari-kamar-07-1280-720-vars" style="overflow: hidden;">
+        <ui:VisualElement class="wallcalendar-vars" style="display: flex; width: 1080px; height: 608px; flex-direction: column; align-items: flex-start; border-radius: 6px; border-width: 2.5px; position: absolute; left: 100px; top: 66px;">
+            <ui:VisualElement style="width: 960px; height: 32px; position: absolute; left: 57.5px; top: -20.5px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-7788f2721695af36e87029ffed1f682f-3217.svg?fileID=7388822144124034973&amp;guid=0687986d01f3bd847931a2baf561dbea&amp;type=3#img-7788f2721695af36e87029ffed1f682f-3217&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            <ui:VisualElement class="calheader-vars" style="display: flex; padding: 26px 24px 18px 32px; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:VisualElement style="display: flex; flex-direction: column; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; overflow: hidden;">
+                    <ui:Label text="KAMAR 07  ·  SEWA 7 HARI TERAKHIR" class="unity-label kamar-07-sewa-7-hari-terakhir-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: nowrap;" />
+                    <ui:Label text="Hari 2 · 11:00 (Pagi)" class="unity-label hari-2-11-00-pagi-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                </ui:VisualElement>
+                <ui:Button text="Tutup [Esc]" class="sela-button-secondary unity-button" style="width: 140px; height: 46px; flex-shrink: 0;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; padding: 22px 28px 24px; flex-direction: column; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; overflow: hidden;">
+                <ui:VisualElement style="display: flex; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; overflow: hidden; flex-direction: row;">
+                    <ui:VisualElement class="hari_01-vars" style="display: flex; padding: 14px 16px; flex-direction: column; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; border-radius: 4px; border-width: 1px; overflow: hidden;">
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                            <ui:Label text="01" class="unity-label _01-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                            <ui:Instance template="SELA---StatusBadge-Neutral" style="flex-shrink: 0;">
+                                <AttributeOverrides element-name="text-0" text="SELESAI" />
+                            </ui:Instance>
+                        </ui:VisualElement>
+                        <ui:Label text="E1 selesai · Lamar Studio Lajur" class="unity-label e1-selesai-lamar-studio-lajur-vars" style="width: 200px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hari_02-vars" style="display: flex; padding: 14px 16px; flex-direction: column; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; border-radius: 4px; border-width: 2.5px; overflow: hidden;">
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                            <ui:Label text="02" class="unity-label _02-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                            <ui:Instance template="SELA---StatusBadge-Scheduled" style="flex-shrink: 0;">
+                                <AttributeOverrides element-name="text-0" text="HARI INI" />
+                            </ui:Instance>
+                        </ui:VisualElement>
+                        <ui:Label text="13:00 · Interview Nara (Studio Lajur)" class="unity-label _13-00-interview-nara-studio-lajur-vars" style="width: 200px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hari_03-vars" style="display: flex; padding: 14px 16px; flex-direction: column; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; border-radius: 4px; border-width: 1px; overflow: hidden;">
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                            <ui:Label text="03" class="unity-label _03-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                            <ui:Instance template="SELA---StatusBadge-Neutral" style="flex-shrink: 0;">
+                                <AttributeOverrides element-name="text-0" text="BUKA" />
+                            </ui:Instance>
+                        </ui:VisualElement>
+                        <ui:Label text="Koperasi Pijar buka · Studio Lajur tutup 22:00" class="unity-label koperasi-pijar-buka-studio-lajur-tutup-22-00-vars" style="width: 200px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hari_04-vars" style="display: flex; padding: 14px 16px; flex-direction: column; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; border-radius: 4px; border-width: 1px; overflow: hidden;">
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                            <ui:Label text="04" class="unity-label _04-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                            <ui:Instance template="SELA---StatusBadge-Neutral" style="flex-shrink: 0;">
+                                <AttributeOverrides element-name="text-0" text="FINAL" />
+                            </ui:Instance>
+                        </ui:VisualElement>
+                        <ui:Label text="Map Tawaran &amp; Akses Prima masuk" class="unity-label map-tawaran-akses-prima-masuk-vars" style="width: 200px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement style="display: flex; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; overflow: hidden; flex-direction: row;">
+                    <ui:VisualElement class="hari_05-vars" style="display: flex; padding: 14px 16px; flex-direction: column; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; border-radius: 4px; border-width: 1px; overflow: hidden;">
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                            <ui:Label text="05" class="unity-label _05-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                            <ui:Instance template="SELA---StatusBadge-Neutral" style="flex-shrink: 0;">
+                                <AttributeOverrides element-name="text-0" text="TUTUP" />
+                            </ui:Instance>
+                        </ui:VisualElement>
+                        <ui:Label text="Koperasi Pijar tutup 22:00" class="unity-label koperasi-pijar-tutup-22-00-vars" style="width: 200px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hari_06-vars" style="display: flex; padding: 14px 16px; flex-direction: column; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; border-radius: 4px; border-width: 1px; overflow: hidden;">
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                            <ui:Label text="06" class="unity-label _06-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                            <ui:Instance template="SELA---StatusBadge-Neutral" style="flex-shrink: 0;">
+                                <AttributeOverrides element-name="text-0" text="SEWA" />
+                            </ui:Instance>
+                        </ui:VisualElement>
+                        <ui:Label text="Sisa 2 hari di Kamar 07" class="unity-label sisa-2-hari-di-kamar-07-vars" style="width: 200px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hari_07-vars" style="display: flex; padding: 14px 16px; flex-direction: column; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; border-radius: 4px; border-width: 1px; overflow: hidden;">
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                            <ui:Label text="07" class="unity-label _07-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                            <ui:Instance template="SELA---StatusBadge-Risky" style="flex-shrink: 0;">
+                                <AttributeOverrides element-name="text-0" text="AKHIR" />
+                            </ui:Instance>
+                        </ui:VisualElement>
+                        <ui:Label text="Hari terakhir sewa kamar kos" class="unity-label hari-terakhir-sewa-kamar-kos-vars" style="width: 200px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hari_08-vars" style="display: flex; padding: 14px 16px; flex-direction: column; align-items: flex-start; flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; border-radius: 4px; border-width: 2.5px; overflow: hidden;">
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                            <ui:Label text="08" class="unity-label _08-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                            <ui:Instance template="SELA---StatusBadge-Safe" style="flex-shrink: 0;">
+                                <AttributeOverrides element-name="text-0" text="BUS PULANG" />
+                            </ui:Instance>
+                        </ui:VisualElement>
+                        <ui:Label text="Tiket bus pagi sudah dibeli Ibu" class="unity-label tiket-bus-pagi-sudah-dibeli-ibu-vars" style="width: 200px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: normal;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

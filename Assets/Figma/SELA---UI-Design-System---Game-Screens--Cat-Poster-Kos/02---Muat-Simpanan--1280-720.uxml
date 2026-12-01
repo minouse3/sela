@@ -1,0 +1,64 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="02---Muat-Simpanan--1280-720.uss" />
+    <Template name="SELA---StatusBadge-Neutral" src="SELA---StatusBadge-Neutral.uxml" />
+    <ui:VisualElement class="_02-muat-simpanan-1280-720" style="overflow: hidden;">
+        <ui:VisualElement class="dimbackdrop-vars-6" style="width: 1280px; height: 720px; position: absolute; left: 0px; top: 0px;" />
+        <ui:VisualElement style="display: flex; padding: 7px 16px; align-items: flex-start; border-radius: 6px; border-width: 1px; border-color: #BDB29B; background-color: #D5C7AC; flex-direction: row; position: absolute; left: 294px; top: 36px;">
+            <ui:Label text="MUAT SIMPANAN · MANUAL" class="unity-label" style="flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="display: flex; width: 716px; height: 592px; padding: 28px; flex-direction: column; justify-content: space-between; align-items: flex-start; border-radius: 8px; border-width: 1.5px; border-color: #BDB29B; background-color: #E9DDC4; position: absolute; left: 282px; top: 64px;">
+            <ui:VisualElement style="display: flex; width: 660px; justify-content: space-between; align-items: center; flex-shrink: 0; flex-direction: row;">
+                <ui:VisualElement style="display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0;">
+                    <ui:Label text="Muat Simpanan" class="unity-label" style="flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: nowrap;" />
+                    <ui:Label text="Pilih slot manual untuk dilanjutkan. Slot teratas dipakai tombol Lanjutkan." class="unity-label" style="flex-shrink: 0; color: #5A6660; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                </ui:VisualElement>
+                <ui:Button text="Tutup [Esc]" class="sela-button-secondary unity-button" style="width: 132px; flex-shrink: 0;" />
+            </ui:VisualElement>
+            <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="unity-scroll-view" style="width: 660px; flex-shrink: 0;">
+                <ui:VisualElement name="figma-content" style="flex-direction: column; align-items: flex-start; flex-shrink: 0; min-height: 349.8px;">
+                    <ui:VisualElement style="display: flex; width: 660px; padding: 18px; justify-content: space-between; align-items: center; flex-shrink: 0; border-radius: 6px; border-width: 2.5px; border-color: #2A75C2; background-color: #D7E4DA; flex-direction: row;">
+                        <ui:VisualElement style="display: flex; width: 400px; flex-direction: column; align-items: flex-start; flex-shrink: 0;">
+                            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; flex-direction: row;">
+                                <ui:Label text="Slot 01" class="unity-label" style="flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 20px; -unity-font-style: bold; white-space: nowrap;" />
+                            </ui:VisualElement>
+                            <ui:Label text="Hari 3 · 14:00 (Siang) — Kamar 07" class="unity-label" style="flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: nowrap;" />
+                            <ui:Label text="Bukti: E0, E1 · Tenaga 3/4 · Tekanan 2/6 · Disimpan 13:10" class="unity-label" style="flex-shrink: 0; color: #5A6660; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; flex-direction: row;">
+                            <ui:Button text="Muat" class="sela-button-primary unity-button" style="width: 104px; flex-shrink: 0;" />
+                            <ui:Button text="Hapus" class="sela-button-danger unity-button" style="width: 96px; flex-shrink: 0;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement style="display: flex; width: 660px; padding: 18px; justify-content: space-between; align-items: center; flex-shrink: 0; border-radius: 6px; border-width: 1.2px; border-color: #BDB29B; background-color: #F8F1E3; flex-direction: row;">
+                        <ui:VisualElement style="display: flex; width: 400px; flex-direction: column; align-items: flex-start; flex-shrink: 0;">
+                            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; flex-direction: row;">
+                                <ui:Label text="Slot 02" class="unity-label" style="flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 20px; -unity-font-style: bold; white-space: nowrap;" />
+                            </ui:VisualElement>
+                            <ui:Label text="Hari 1 · 18:00 (Sore) — Kamar 07" class="unity-label" style="flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: nowrap;" />
+                            <ui:Label text="Bukti: E0 · Tenaga 2/4 · Tekanan 1/6 · Disimpan 12:40" class="unity-label" style="flex-shrink: 0; color: #5A6660; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; flex-direction: row;">
+                            <ui:Button text="Muat" class="sela-button-secondary unity-button" style="width: 104px; flex-shrink: 0;" />
+                            <ui:Button text="Hapus" class="sela-button-danger unity-button" style="width: 96px; flex-shrink: 0;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement style="display: flex; width: 660px; padding: 18px; justify-content: space-between; align-items: center; flex-shrink: 0; border-radius: 6px; border-width: 1.2px; border-color: #BDB29B; background-color: rgba(248, 241, 227, 0.65); flex-direction: row;">
+                        <ui:VisualElement style="display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0;">
+                            <ui:Label text="Slot 03 — Kosong" class="unity-label" style="flex-shrink: 0; color: #5A6660; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 20px; -unity-font-style: bold; white-space: nowrap;" />
+                            <ui:Label text="Belum ada simpanan manual di slot ini." class="unity-label" style="flex-shrink: 0; color: #5A6660; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                        </ui:VisualElement>
+                        <ui:Instance template="SELA---StatusBadge-Neutral" style="flex-shrink: 0;">
+                            <AttributeOverrides element-name="text-0" text="KOSONG" />
+                        </ui:Instance>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:ScrollView>
+            <ui:VisualElement style="display: flex; width: 660px; justify-content: space-between; align-items: center; flex-shrink: 0; flex-direction: row;">
+                <ui:Label text="2 dari 3 slot manual terisi" class="unity-label" style="flex-shrink: 0; color: #5A6660; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+                <ui:Label text="[Enter] Muat Slot  ·  [Del] Hapus Slot" class="unity-label" style="flex-shrink: 0; color: #596C80; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="sela-craft-brassclip" style="position: absolute; left: 644.5px; top: -15.5px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-1093d76cc87dc2887c3d68331e2f82af-479.svg?fileID=7388822144124034973&amp;guid=9122499f24c8bdd4e971850ee6c1f7e8&amp;type=3#img-1093d76cc87dc2887c3d68331e2f82af-479&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

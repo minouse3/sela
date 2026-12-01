@@ -9,24 +9,31 @@ namespace SELA.UI
         Default = 0,
         NewGame = 1,
         ContinueAutosave = 2,
-        LoadDayStart = 3
+        LoadDayStart = 3,
+        LoadManualSlot = 4
     }
 
     public static class GameSettings
     {
         public static BootLoadMode PendingBootMode = BootLoadMode.Default;
+        public static int PendingLoadSlotIndex = -1;
+        public static string PendingRiftStateJson;
         public static int PendingRiftSceneIndex;
         public static int PendingCompletedRiftIndex;
         public static bool PendingCompletedRiftSkipped;
+        public static bool UseFigmaToolkitUI;
         public static event Action OnTextScaleChanged;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
             PendingBootMode = BootLoadMode.Default;
+            PendingLoadSlotIndex = -1;
+            PendingRiftStateJson = null;
             PendingRiftSceneIndex = 0;
             PendingCompletedRiftIndex = 0;
             PendingCompletedRiftSkipped = false;
+            UseFigmaToolkitUI = false;
             OnTextScaleChanged = null;
         }
 
@@ -56,14 +63,19 @@ namespace SELA.UI
 
         public static float AmbienceVolume
         {
-            get => PlayerPrefs.GetFloat(KeyAmbienceVol, 0.8f);
-            set => PlayerPrefs.SetFloat(KeyAmbienceVol, Mathf.Clamp01(value));
+            get => EffectsVolume;
+            set => EffectsVolume = value;
         }
 
         public static float EffectsVolume
         {
             get => PlayerPrefs.GetFloat(KeyEffectsVol, 0.9f);
-            set => PlayerPrefs.SetFloat(KeyEffectsVol, Mathf.Clamp01(value));
+            set
+            {
+                float clamped = Mathf.Clamp01(value);
+                PlayerPrefs.SetFloat(KeyEffectsVol, clamped);
+                PlayerPrefs.SetFloat(KeyAmbienceVol, clamped);
+            }
         }
 
         public static float MouseSensitivity

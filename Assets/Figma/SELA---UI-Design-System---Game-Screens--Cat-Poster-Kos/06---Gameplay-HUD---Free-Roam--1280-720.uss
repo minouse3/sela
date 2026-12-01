@@ -1,0 +1,87 @@
+.sela-icon-sun {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-craft-maskingtape {
+    width: 74px;
+    height: 22px;
+}
+
+._06-gameplay-hud-free-roam-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._06-gameplay-hud-free-roam-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+.clockslip-vars.clockslip-vars.clockslip-vars.clockslip-vars.clockslip-vars.clockslip-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.hari-1-pagi-vars.hari-1-pagi-vars.hari-1-pagi-vars.hari-1-pagi-vars.hari-1-pagi-vars.hari-1-pagi-vars {
+    color: var(--color-text-secondary);
+}
+
+._08-00-vars._08-00-vars._08-00-vars._08-00-vars._08-00-vars._08-00-vars {
+    color: var(--color-text-primary);
+}
+
+.statslip-vars.statslip-vars.statslip-vars.statslip-vars.statslip-vars.statslip-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.ellipse-vars.ellipse-vars.ellipse-vars.ellipse-vars.ellipse-vars.ellipse-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-bg-card);
+}
+
+.stickyobjective-vars.stickyobjective-vars.stickyobjective-vars.stickyobjective-vars.stickyobjective-vars.stickyobjective-vars {
+    background-color: var(--color-bg-amber-tint);
+    border-color: var(--color-border-ink);
+}
+
+.tujuan-tab-vars.tujuan-tab-vars.tujuan-tab-vars.tujuan-tab-vars.tujuan-tab-vars.tujuan-tab-vars {
+    color: var(--color-accent-terracotta);
+}
+
+.cek-pesan-ibu-di-ponsel-vars.cek-pesan-ibu-di-ponsel-vars.cek-pesan-ibu-di-ponsel-vars.cek-pesan-ibu-di-ponsel-vars.cek-pesan-ibu-di-ponsel-vars.cek-pesan-ibu-di-ponsel-vars {
+    color: var(--color-text-primary);
+}
+
+.thoughtbar-vars.thoughtbar-vars.thoughtbar-vars.thoughtbar-vars.thoughtbar-vars.thoughtbar-vars {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+.raka-hp-bunyi-di-meja-sepertinya-dari-ibu-vars.raka-hp-bunyi-di-meja-sepertinya-dari-ibu-vars.raka-hp-bunyi-di-meja-sepertinya-dari-ibu-vars.raka-hp-bunyi-di-meja-sepertinya-dari-ibu-vars.raka-hp-bunyi-di-meja-sepertinya-dari-ibu-vars.raka-hp-bunyi-di-meja-sepertinya-dari-ibu-vars {
+    color: var(--color-text-on-dark);
+}
+
+.interactprompt-vars.interactprompt-vars.interactprompt-vars.interactprompt-vars.interactprompt-vars.interactprompt-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.papan-bukti-vars.papan-bukti-vars.papan-bukti-vars.papan-bukti-vars.papan-bukti-vars.papan-bukti-vars {
+    color: var(--color-text-primary);
+}
+
+.sela-statmeter-tekanan__i .sela-statmeter-tekanan__e-3.sela-statmeter-tekanan__e-3.sela-statmeter-tekanan__e-3.sela-statmeter-tekanan__e-3.sela-statmeter-tekanan__e-3.sela-statmeter-tekanan__e-3.sela-statmeter-tekanan__e-3 {
+    background-color: var(--color-accent-terracotta);
+}
+
+.sela-statmeter-tekanan__i .sela-statmeter-tekanan__e-4.sela-statmeter-tekanan__e-4.sela-statmeter-tekanan__e-4.sela-statmeter-tekanan__e-4.sela-statmeter-tekanan__e-4.sela-statmeter-tekanan__e-4.sela-statmeter-tekanan__e-4 {
+    background-color: var(--color-bg-fold);
+}
+

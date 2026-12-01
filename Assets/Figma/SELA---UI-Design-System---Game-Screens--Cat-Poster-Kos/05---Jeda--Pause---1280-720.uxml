@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="05---Jeda--Pause---1280-720.uss" />
+    <Template name="SELA---StatusBadge-Scheduled" src="SELA---StatusBadge-Scheduled.uxml" />
+    <ui:VisualElement class="_05-jeda-pause-1280-720" style="overflow: hidden;">
+        <ui:VisualElement class="dimbackdrop-vars-4" style="width: 1280px; height: 720px; position: absolute; left: 0px; top: 0px;" />
+        <ui:VisualElement class="pausecard-vars" style="display: flex; width: 396px; height: 648px; padding: 22px 28px 20px; flex-direction: column; align-items: flex-start; border-radius: 4px; border-width: 2px; position: absolute; left: 442px; top: 36px;">
+            <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; align-self: stretch; overflow: hidden; flex-direction: row;">
+                <ui:Label text="Jeda" class="unity-label jeda-vars" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                <ui:Instance template="SELA---StatusBadge-Scheduled" style="flex-shrink: 0;">
+                    <AttributeOverrides element-name="text-0" text="H2 · 15:00" />
+                </ui:Instance>
+            </ui:VisualElement>
+            <ui:Button text="Lanjutkan" class="sela-button-primary unity-button" style="width: initial; height: 44px; flex-shrink: 0; align-self: stretch;" />
+            <ui:Button text="Pengaturan" class="sela-button-secondary unity-button" style="width: initial; height: 44px; flex-shrink: 0; align-self: stretch;" />
+            <ui:Button text="Log Dialog" class="sela-button-secondary unity-button" style="width: initial; height: 44px; flex-shrink: 0; align-self: stretch;" />
+            <ui:Button text="Simpan Permainan" class="sela-button-warm unity-button" style="width: initial; height: 44px; flex-shrink: 0; align-self: stretch;" />
+            <ui:Button text="Muat Simpanan" class="sela-button-secondary unity-button" style="width: initial; height: 44px; flex-shrink: 0; align-self: stretch;" />
+            <ui:Button text="Tampilkan Petunjuk Retakan" class="sela-button-secondary unity-button" style="width: initial; height: 44px; flex-shrink: 0; align-self: stretch;" />
+            <ui:Button text="Lewati Adegan Retakan" class="sela-button-warm unity-button" style="width: initial; height: 44px; flex-shrink: 0; align-self: stretch;" />
+            <ui:Button text="Menu Utama" class="sela-button-subtle unity-button" style="width: initial; height: 44px; flex-shrink: 0; align-self: stretch;" />
+            <ui:Button text="Keluar" class="sela-button-subtle unity-button" style="width: initial; height: 44px; flex-shrink: 0; align-self: stretch;" />
+            <ui:VisualElement style="width: 22px; height: 22px; position: absolute; left: 370px; top: -4px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-0fb59be2cb7c17aa6b669aa1d08b9ce0-356.svg?fileID=7388822144124034973&amp;guid=3d68bb0811c225c4897d1afa96055b76&amp;type=3#img-0fb59be2cb7c17aa6b669aa1d08b9ce0-356&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

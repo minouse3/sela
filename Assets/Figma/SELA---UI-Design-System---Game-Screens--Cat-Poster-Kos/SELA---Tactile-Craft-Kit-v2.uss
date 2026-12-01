@@ -1,0 +1,32 @@
+.sela-craft-maskingtape {
+    width: 74px;
+    height: 22px;
+}
+
+.sela-craft-brassclip {
+    width: 36px;
+    height: 30px;
+}
+
+.sela-tactile-craft-kit-v2 {
+    width: 1440px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > .sela-tactile-craft-kit-v2 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    width: auto;
+}
+
+.sela-tactile-craft-kit-v2-vars.sela-tactile-craft-kit-v2-vars.sela-tactile-craft-kit-v2-vars.sela-tactile-craft-kit-v2-vars.sela-tactile-craft-kit-v2-vars.sela-tactile-craft-kit-v2-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+._04-elemen-craft-khas-kamar-07-selotip-klip-kuningan-stempel-tinta-chip-stat-ikon-editorial-vars._04-elemen-craft-khas-kamar-07-selotip-klip-kuningan-stempel-tinta-chip-stat-ikon-editorial-vars._04-elemen-craft-khas-kamar-07-selotip-klip-kuningan-stempel-tinta-chip-stat-ikon-editorial-vars._04-elemen-craft-khas-kamar-07-selotip-klip-kuningan-stempel-tinta-chip-stat-ikon-editorial-vars._04-elemen-craft-khas-kamar-07-selotip-klip-kuningan-stempel-tinta-chip-stat-ikon-editorial-vars._04-elemen-craft-khas-kamar-07-selotip-klip-kuningan-stempel-tinta-chip-stat-ikon-editorial-vars {
+    color: var(--color-accent-terracotta);
+}
+

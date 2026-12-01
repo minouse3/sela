@@ -1,0 +1,50 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="21---Epilog---Hari-8--Surat-Pagi.uss" />
+    <Template name="SELA---Motif---Room07Plate" src="SELA---Motif---Room07Plate.uxml" />
+    <Template name="SELA---StatusBadge-Safe" src="SELA---StatusBadge-Safe.uxml" />
+    <Template name="SELA---StatusBadge-Scheduled" src="SELA---StatusBadge-Scheduled.uxml" />
+    <ui:VisualElement class="_21-epilog-hari-8-surat-pagi" style="overflow: hidden; background-color: #28332E;">
+        <ui:VisualElement style="width: 520px; height: 960px; rotate: -18.002deg; background-color: rgba(244, 232, 198, 0.14); position: absolute; left: 896px; top: -224px;" />
+        <ui:VisualElement style="width: 240px; height: 960px; rotate: -18.002deg; background-color: rgba(174, 116, 98, 0.08); position: absolute; left: 322px; top: -161px;" />
+        <ui:VisualElement style="width: 860px; height: 584px; rotate: 1.599deg; border-radius: 6px; border-width: 1.2px; border-color: #BDB29B; background-color: #D5C7AC; position: absolute; left: 196px; top: 86px;" />
+        <ui:VisualElement style="display: flex; width: 860px; height: 584px; padding: 44px 52px 40px; flex-direction: column; align-items: flex-start; border-radius: 6px; border-width: 1.5px; border-color: #BDB29B; background-color: #F8F1E3; position: absolute; left: 210px; top: 68px;">
+            <ui:VisualElement style="display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; align-self: stretch;">
+                <ui:VisualElement style="display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; align-self: stretch; flex-direction: row;">
+                    <ui:Label text="HARI 8 · PAGI · SURAT KEBERANGKATAN" class="unity-label" style="flex-shrink: 0; color: #AE7462; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 14px; -unity-font-style: bold; letter-spacing: 1.12px; white-space: nowrap;" />
+                    <ui:Instance template="SELA---Motif---Room07Plate" style="flex-shrink: 0;">
+                        <AttributeOverrides element-name="text-0" text="KAMAR 07" />
+                    </ui:Instance>
+                </ui:VisualElement>
+                <ui:Label text="Langkah Pertama yang Jelas" class="unity-label" style="width: 756px; flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: normal;" />
+                <ui:VisualElement style="display: flex; align-items: center; flex-shrink: 0; flex-direction: row;">
+                    <ui:Instance template="SELA---StatusBadge-Safe" style="flex-shrink: 0;">
+                        <AttributeOverrides element-name="text-0" text="STUDIO LAJUR · DITERIMA" />
+                    </ui:Instance>
+                    <ui:Instance template="SELA---StatusBadge-Safe" style="flex-shrink: 0;">
+                        <AttributeOverrides element-name="text-0" text="BUKTI CV: E0 · E1" />
+                    </ui:Instance>
+                    <ui:Instance template="SELA---StatusBadge-Scheduled" style="flex-shrink: 0;">
+                        <AttributeOverrides element-name="text-0" text="KONTRAK TERVERIFIKASI" />
+                    </ui:Instance>
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 756px; height: 1.5px; flex-shrink: 0; background-color: rgba(189, 178, 155, 0.70);" />
+            </ui:VisualElement>
+            <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="unity-scroll-view" style="flex-grow: 1; flex-shrink: 0; flex-basis: 0px; align-self: stretch; overflow: hidden;">
+                <ui:VisualElement name="figma-content" style="padding: 4px 0px 8px; flex-direction: column; align-items: flex-start; flex-shrink: 0; min-height: 263.5px;">
+                    <ui:Label text="Kunci Kamar 07 sudah ditaruh di meja Pak Hendi. Di dalam tas selempang ada salinan kontrak Studio Lajur yang jelas jam kerjanya—tanpa menahan ijazah, tanpa klaim yang harus ditutup-tutupi." class="unity-label" style="width: 756px; flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 18px; white-space: normal;" />
+                    <ui:Label text="Pagi ini Raka mengirim pesan singkat ke Ibu: belum pulang naik bus tanggal 8 dulu, tapi kali ini berangkat dengan langkah yang lebih tenang." class="unity-label" style="width: 756px; flex-shrink: 0; color: #5A6660; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 18px; white-space: normal;" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+            <ui:VisualElement style="display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; align-self: stretch; flex-direction: row;">
+                <ui:VisualElement style="display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0;">
+                    <ui:Label text="— Raka Pratama" class="unity-label" style="flex-shrink: 0; color: #2D3A34; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; -unity-font-style: bold; white-space: nowrap;" />
+                    <ui:Label text="Kamar 07 · Pukul 08:15" class="unity-label" style="flex-shrink: 0; color: #5A6660; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 13px; white-space: nowrap;" />
+                </ui:VisualElement>
+                <ui:Button text="Lanjut ke Refleksi -&gt;" class="sela-button-primary unity-button" style="width: 228px; flex-shrink: 0;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="sela-craft-maskingtape" style="width: 75.636px; height: 28.366px; position: absolute; left: 68.583px; top: -13.5px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-7eb5315fb5d187424b88c306c519c2f3-546.svg?fileID=7388822144124034973&amp;guid=58a00423a8de68344a17a84a93a1c630&amp;type=3#img-7eb5315fb5d187424b88c306c519c2f3-546&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            <ui:VisualElement class="sela-craft-maskingtape" style="width: 75.354px; height: 27.108px; position: absolute; left: 692.5px; top: -16.662px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-e3f0c2b6261bf8ffff891974ba8e0ce2-550.svg?fileID=7388822144124034973&amp;guid=66f903b2467cdcc4bb75efc89fb69c88&amp;type=3#img-e3f0c2b6261bf8ffff891974ba8e0ce2-550&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

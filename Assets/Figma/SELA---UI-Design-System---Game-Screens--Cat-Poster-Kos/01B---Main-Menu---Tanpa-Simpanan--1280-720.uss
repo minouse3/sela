@@ -1,0 +1,80 @@
+.sela-craft-maskingtape {
+    width: 74px;
+    height: 22px;
+}
+
+._01b-main-menu-tanpa-simpanan-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._01b-main-menu-tanpa-simpanan-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+.dimbackdrop-vars-5.dimbackdrop-vars-5.dimbackdrop-vars-5.dimbackdrop-vars-5.dimbackdrop-vars-5.dimbackdrop-vars-5 {
+    background-color: var(--color-bg-backdrop);
+}
+
+.layeredbackingpaper-vars-2.layeredbackingpaper-vars-2.layeredbackingpaper-vars-2.layeredbackingpaper-vars-2.layeredbackingpaper-vars-2.layeredbackingpaper-vars-2 {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+.mainmenupostercard-vars-2.mainmenupostercard-vars-2.mainmenupostercard-vars-2.mainmenupostercard-vars-2.mainmenupostercard-vars-2.mainmenupostercard-vars-2 {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.s-e-l-a-vars-2.s-e-l-a-vars-2.s-e-l-a-vars-2.s-e-l-a-vars-2.s-e-l-a-vars-2.s-e-l-a-vars-2 {
+    color: var(--color-text-primary);
+}
+
+.rectangle-vars-28.rectangle-vars-28.rectangle-vars-28.rectangle-vars-28.rectangle-vars-28.rectangle-vars-28 {
+    background-color: var(--color-accent-terracotta);
+}
+
+.nav-mulai-baru-vars.nav-mulai-baru-vars.nav-mulai-baru-vars.nav-mulai-baru-vars.nav-mulai-baru-vars.nav-mulai-baru-vars {
+    background-color: var(--color-bg-amber-tint);
+    border-color: var(--color-border-focus);
+}
+
+.rectangle-vars-29.rectangle-vars-29.rectangle-vars-29.rectangle-vars-29.rectangle-vars-29.rectangle-vars-29 {
+    background-color: var(--color-accent-terracotta);
+}
+
+.mulai-baru-vars-2.mulai-baru-vars-2.mulai-baru-vars-2.mulai-baru-vars-2.mulai-baru-vars-2.mulai-baru-vars-2 {
+    color: var(--color-text-primary);
+}
+
+.pengaturan-vars-3.pengaturan-vars-3.pengaturan-vars-3.pengaturan-vars-3.pengaturan-vars-3.pengaturan-vars-3 {
+    color: var(--color-text-primary);
+}
+
+.kredit-vars-3.kredit-vars-3.kredit-vars-3.kredit-vars-3.kredit-vars-3.kredit-vars-3 {
+    color: var(--color-text-primary);
+}
+
+.keluar-vars-2.keluar-vars-2.keluar-vars-2.keluar-vars-2.keluar-vars-2.keluar-vars-2 {
+    color: var(--color-text-secondary);
+}
+
+.keyhints-vars-2.keyhints-vars-2.keyhints-vars-2.keyhints-vars-2.keyhints-vars-2.keyhints-vars-2 {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+.pilih-vars-2.pilih-vars-2.pilih-vars-2.pilih-vars-2.pilih-vars-2.pilih-vars-2 {
+    color: var(--color-text-on-dark);
+}
+
+.buka-vars-2.buka-vars-2.buka-vars-2.buka-vars-2.buka-vars-2.buka-vars-2 {
+    color: var(--color-text-on-dark);
+}
+

@@ -1,0 +1,259 @@
+.sela-icon-warning {
+    width: 24px;
+    height: 24px;
+}
+
+.sela-button-primary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-accent-slate);
+    border-color: var(--color-accent-slate-dark);
+    color: var(--color-text-on-dark);
+}
+
+.sela-button-primary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-craft-brassclip {
+    width: 36px;
+    height: 30px;
+}
+
+._18a-laptop-cv-builder-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._18a-laptop-cv-builder-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+._18a-laptop-cv-builder-1280-720-vars._18a-laptop-cv-builder-1280-720-vars._18a-laptop-cv-builder-1280-720-vars._18a-laptop-cv-builder-1280-720-vars._18a-laptop-cv-builder-1280-720-vars._18a-laptop-cv-builder-1280-720-vars {
+    background-color: var(--color-bg-backdrop);
+}
+
+.laptopdisplay-vars.laptopdisplay-vars.laptopdisplay-vars.laptopdisplay-vars.laptopdisplay-vars.laptopdisplay-vars {
+    background-color: var(--color-accent-desk);
+}
+
+.taskbar-vars.taskbar-vars.taskbar-vars.taskbar-vars.taskbar-vars.taskbar-vars {
+    background-color: var(--color-bg-dark-chrome);
+}
+
+.tab_kamar07os-vars.tab_kamar07os-vars.tab_kamar07os-vars.tab_kamar07os-vars.tab_kamar07os-vars.tab_kamar07os-vars {
+    background-color: var(--color-accent-desk);
+}
+
+.kamar-07-os-vars.kamar-07-os-vars.kamar-07-os-vars.kamar-07-os-vars.kamar-07-os-vars.kamar-07-os-vars {
+    color: var(--color-text-on-dark);
+}
+
+.desktop-vars.desktop-vars.desktop-vars.desktop-vars.desktop-vars.desktop-vars {
+    color: var(--color-text-on-dark);
+}
+
+.kerjalokal-vars.kerjalokal-vars.kerjalokal-vars.kerjalokal-vars.kerjalokal-vars.kerjalokal-vars {
+    color: var(--color-text-on-dark);
+}
+
+.tab_cvbuilder-vars.tab_cvbuilder-vars.tab_cvbuilder-vars.tab_cvbuilder-vars.tab_cvbuilder-vars.tab_cvbuilder-vars {
+    background-color: var(--color-bg-canvas);
+}
+
+.cv-builder-vars.cv-builder-vars.cv-builder-vars.cv-builder-vars.cv-builder-vars.cv-builder-vars {
+    color: var(--color-text-primary);
+}
+
+.email-vars.email-vars.email-vars.email-vars.email-vars.email-vars {
+    color: var(--color-text-on-dark);
+}
+
+.taskbarclock-vars.taskbarclock-vars.taskbarclock-vars.taskbarclock-vars.taskbarclock-vars.taskbarclock-vars {
+    color: var(--color-text-on-dark);
+}
+
+.tutuplabel-vars.tutuplabel-vars.tutuplabel-vars.tutuplabel-vars.tutuplabel-vars.tutuplabel-vars {
+    color: var(--color-text-on-dark);
+}
+
+.cveditorpane-vars.cveditorpane-vars.cveditorpane-vars.cveditorpane-vars.cveditorpane-vars.cveditorpane-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.cveditortitle-vars.cveditortitle-vars.cveditortitle-vars.cveditortitle-vars.cveditortitle-vars.cveditortitle-vars {
+    color: var(--color-text-primary);
+}
+
+.claim1box-vars.claim1box-vars.claim1box-vars.claim1box-vars.claim1box-vars.claim1box-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+.claim1box_kicker-vars.claim1box_kicker-vars.claim1box_kicker-vars.claim1box_kicker-vars.claim1box_kicker-vars.claim1box_kicker-vars {
+    color: var(--color-accent-slate);
+}
+
+.claim1box_honest-vars.claim1box_honest-vars.claim1box_honest-vars.claim1box_honest-vars.claim1box_honest-vars.claim1box_honest-vars {
+    background-color: var(--color-bg-sage-tint);
+    border-color: var(--color-border-focus);
+}
+
+.claim1box_honesttext-vars.claim1box_honesttext-vars.claim1box_honesttext-vars.claim1box_honesttext-vars.claim1box_honesttext-vars.claim1box_honesttext-vars {
+    color: var(--color-text-primary);
+}
+
+.claim1box_exag-vars.claim1box_exag-vars.claim1box_exag-vars.claim1box_exag-vars.claim1box_exag-vars.claim1box_exag-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.claim1box_exagtext-vars.claim1box_exagtext-vars.claim1box_exagtext-vars.claim1box_exagtext-vars.claim1box_exagtext-vars.claim1box_exagtext-vars {
+    color: var(--color-text-secondary);
+}
+
+.claim2box-vars.claim2box-vars.claim2box-vars.claim2box-vars.claim2box-vars.claim2box-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+.claim2box_kicker-vars.claim2box_kicker-vars.claim2box_kicker-vars.claim2box_kicker-vars.claim2box_kicker-vars.claim2box_kicker-vars {
+    color: var(--color-accent-slate);
+}
+
+.claim2box_honest-vars.claim2box_honest-vars.claim2box_honest-vars.claim2box_honest-vars.claim2box_honest-vars.claim2box_honest-vars {
+    background-color: var(--color-bg-sage-tint);
+    border-color: var(--color-border-focus);
+}
+
+.claim2box_honesttext-vars.claim2box_honesttext-vars.claim2box_honesttext-vars.claim2box_honesttext-vars.claim2box_honesttext-vars.claim2box_honesttext-vars {
+    color: var(--color-text-primary);
+}
+
+.claim2box_exag-vars.claim2box_exag-vars.claim2box_exag-vars.claim2box_exag-vars.claim2box_exag-vars.claim2box_exag-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-default);
+}
+
+.claim2box_exagtext-vars.claim2box_exagtext-vars.claim2box_exagtext-vars.claim2box_exagtext-vars.claim2box_exagtext-vars.claim2box_exagtext-vars {
+    color: var(--color-text-secondary);
+}
+
+.attachtitle-vars.attachtitle-vars.attachtitle-vars.attachtitle-vars.attachtitle-vars.attachtitle-vars {
+    color: var(--color-accent-slate);
+}
+
+.togglee0-vars.togglee0-vars.togglee0-vars.togglee0-vars.togglee0-vars.togglee0-vars {
+    background-color: var(--color-bg-sage-tint);
+    border-color: var(--color-border-default);
+}
+
+.togglee0_label-vars.togglee0_label-vars.togglee0_label-vars.togglee0_label-vars.togglee0_label-vars.togglee0_label-vars {
+    color: var(--color-text-primary);
+}
+
+.togglee1-vars.togglee1-vars.togglee1-vars.togglee1-vars.togglee1-vars.togglee1-vars {
+    background-color: var(--color-bg-sage-tint);
+    border-color: var(--color-border-default);
+}
+
+.togglee1_label-vars.togglee1_label-vars.togglee1_label-vars.togglee1_label-vars.togglee1_label-vars.togglee1_label-vars {
+    color: var(--color-text-primary);
+}
+
+.togglee2-vars.togglee2-vars.togglee2-vars.togglee2-vars.togglee2-vars.togglee2-vars {
+    background-color: var(--color-bg-paper);
+    border-color: var(--color-border-default);
+}
+
+.togglee2_label-vars.togglee2_label-vars.togglee2_label-vars.togglee2_label-vars.togglee2_label-vars.togglee2_label-vars {
+    color: var(--color-text-primary);
+}
+
+.cvwarningbanner-vars.cvwarningbanner-vars.cvwarningbanner-vars.cvwarningbanner-vars.cvwarningbanner-vars.cvwarningbanner-vars {
+    background-color: var(--color-bg-amber-tint);
+    border-color: var(--color-accent-gold);
+}
+
+.cvwarningtext-vars.cvwarningtext-vars.cvwarningtext-vars.cvwarningtext-vars.cvwarningtext-vars.cvwarningtext-vars {
+    color: var(--color-text-primary);
+}
+
+.cvautosavenote-vars.cvautosavenote-vars.cvautosavenote-vars.cvautosavenote-vars.cvautosavenote-vars.cvautosavenote-vars {
+    color: var(--color-text-secondary);
+}
+
+.cvpreviewsheet-vars.cvpreviewsheet-vars.cvpreviewsheet-vars.cvpreviewsheet-vars.cvpreviewsheet-vars.cvpreviewsheet-vars {
+    border-color: var(--color-border-default);
+}
+
+.previewkicker-vars.previewkicker-vars.previewkicker-vars.previewkicker-vars.previewkicker-vars.previewkicker-vars {
+    color: var(--color-accent-terracotta);
+}
+
+.previewname-vars.previewname-vars.previewname-vars.previewname-vars.previewname-vars.previewname-vars {
+    color: var(--color-text-primary);
+}
+
+.previewrole-vars.previewrole-vars.previewrole-vars.previewrole-vars.previewrole-vars.previewrole-vars {
+    color: var(--color-text-secondary);
+}
+
+.rectangle-vars-30.rectangle-vars-30.rectangle-vars-30.rectangle-vars-30.rectangle-vars-30.rectangle-vars-30 {
+    background-color: var(--color-border-default);
+}
+
+.previewexphead-vars.previewexphead-vars.previewexphead-vars.previewexphead-vars.previewexphead-vars.previewexphead-vars {
+    color: var(--color-accent-slate);
+}
+
+.previewclaim1-vars.previewclaim1-vars.previewclaim1-vars.previewclaim1-vars.previewclaim1-vars.previewclaim1-vars {
+    color: var(--color-text-primary);
+}
+
+.previewclaim2-vars.previewclaim2-vars.previewclaim2-vars.previewclaim2-vars.previewclaim2-vars.previewclaim2-vars {
+    color: var(--color-text-primary);
+}
+
+.rectangle-vars-31.rectangle-vars-31.rectangle-vars-31.rectangle-vars-31.rectangle-vars-31.rectangle-vars-31 {
+    background-color: var(--color-border-default);
+}
+
+.previewporthead-vars.previewporthead-vars.previewporthead-vars.previewporthead-vars.previewporthead-vars.previewporthead-vars {
+    color: var(--color-accent-slate);
+}
+
+.previewevidencelist-vars.previewevidencelist-vars.previewevidencelist-vars.previewevidencelist-vars.previewevidencelist-vars.previewevidencelist-vars {
+    color: var(--color-text-primary);
+}
+
+.previewintegritybox-vars.previewintegritybox-vars.previewintegritybox-vars.previewintegritybox-vars.previewintegritybox-vars.previewintegritybox-vars {
+    background-color: var(--color-bg-sage-tint);
+}
+
+.previewintegritytext-vars.previewintegritytext-vars.previewintegritytext-vars.previewintegritytext-vars.previewintegritytext-vars.previewintegritytext-vars {
+    color: var(--color-text-primary);
+}
+

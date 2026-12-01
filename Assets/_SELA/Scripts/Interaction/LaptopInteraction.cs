@@ -37,7 +37,28 @@ public class LaptopInteraction : MonoBehaviour
             !loop.TryGetComponent(out panel) || !panel.isActiveAndEnabled) return;
 
         seat = SeatInteraction.Current;
-        if (requireSeated && (seat == null || seat.pose == SeatInteraction.Pose.Kasur)) return;
+        if (requireSeated && (seat == null || seat.pose == SeatInteraction.Pose.Kasur))
+        {
+            // Seamlessly sit on the desk chair if standing in front of the laptop!
+            if (seat == null)
+            {
+                var seats = Object.FindObjectsByType<SeatInteraction>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                SeatInteraction best = null;
+                float bestDist = float.PositiveInfinity;
+                for (int i = 0; i < seats.Length; i++)
+                {
+                    if (seats[i].pose == SeatInteraction.Pose.Kasur) continue;
+                    float d = Vector3.Distance(seats[i].transform.position, transform.position);
+                    if (d < bestDist && d < 2.5f) { bestDist = d; best = seats[i]; }
+                }
+                if (best != null)
+                {
+                    best.Sit();
+                    seat = SeatInteraction.Current;
+                }
+            }
+            if (seat == null || seat.pose == SeatInteraction.Pose.Kasur) return;
+        }
 
         player = Object.FindFirstObjectByType<FirstPersonController>();
         if (!player) return;

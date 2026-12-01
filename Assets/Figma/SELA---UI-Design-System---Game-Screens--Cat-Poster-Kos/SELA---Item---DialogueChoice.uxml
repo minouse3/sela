@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Item---DialogueChoice.uss" />
+    <ui:VisualElement class="sela-item-dialoguechoice">
+        <ui:Label name="text-0" text="1" class="unity-label sela-item-dialoguechoice__e" />
+        <ui:Label name="text-1" text="Pilihan jawaban Raka ditampilkan di sini." class="unity-label sela-item-dialoguechoice__e-2" />
+    </ui:VisualElement>
+</ui:UXML>

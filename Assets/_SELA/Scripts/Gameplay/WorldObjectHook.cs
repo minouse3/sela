@@ -57,7 +57,39 @@ public class WorldObjectHook : MonoBehaviour
         if (loop == null || loop.IsInRiftScene) return;
 
         if (station == StationKind.Bathroom)
+        {
             PlayShowerSFX();
+            if (SELA.Gameplay.DiegeticActivityController.Instance != null)
+                SELA.Gameplay.DiegeticActivityController.Instance.TriggerShower();
+            return;
+        }
+
+        if (station == StationKind.Desk)
+        {
+            if (SELA.Gameplay.DiegeticActivityController.Instance != null)
+                SELA.Gameplay.DiegeticActivityController.Instance.TriggerTidyDesk();
+            return;
+        }
+
+        if (station == StationKind.Bed)
+        {
+            if (SELA.UI.SleepMenuController.Instance != null)
+                SELA.UI.SleepMenuController.Instance.OpenDialog();
+            return;
+        }
+
+        if (station == StationKind.BagAndOffers)
+        {
+            var st = loop.State;
+            bool canInspectOffers = st != null && (st.day >= GameState.EarlyFinalizationMinDay ||
+                st.HasOffer(CompanyId.StudioLajur) || st.HasOffer(CompanyId.KoperasiPijar) || st.HasOffer(CompanyId.AksesPrima));
+            if (!canInspectOffers && gameObject.name.Contains("Tas"))
+            {
+                if (loop.TryGetComponent<CoreLoopDebugUI>(out var ui))
+                    ui.ShowNoticeThought("Tas ranselku buat pulang atau pindah nanti. Map tawaran bisa dibuka mulai Hari 4 atau setelah ada tawaran kerja.");
+                return;
+            }
+        }
 
         if (station == StationKind.DitaRoom)
         {

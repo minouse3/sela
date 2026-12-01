@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="09B---Jeda-Singkat-6-6--1280-720.uss" />
+    <Template name="SELA---Chip---StatDelta-PressureDown" src="SELA---Chip---StatDelta-PressureDown.uxml" />
+    <Template name="SELA---Chip---StatDelta-Time" src="SELA---Chip---StatDelta-Time.uxml" />
+    <ui:VisualElement class="_09b-jeda-singkat-6-6-1280-720" style="overflow: hidden;">
+        <ui:VisualElement class="dimbackdrop-vars-13" style="width: 1280px; height: 720px; position: absolute; left: 0px; top: 0px;" />
+        <ui:VisualElement class="jedacadangancard-vars" style="display: flex; width: 480px; padding: 32px 34px 28px; flex-direction: column; align-items: flex-start; border-radius: 4px; border-width: 2px; position: absolute; left: 400px; top: 210px;">
+            <ui:Label text="TEKANAN 6/6  ·  JEDA SINGKAT" class="unity-label tekanan-6-6-jeda-singkat-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 11px; -unity-font-style: bold; letter-spacing: 0.66px; white-space: nowrap;" />
+            <ui:Label text="Tarik Napas Dulu." class="unity-label tarik-napas-dulu-vars" style="flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 28px; -unity-font-style: bold; white-space: nowrap;" />
+            <ui:Label text="Duduk sebentar agar pikiran kembali tenang sebelum melanjutkan hari." class="unity-label duduk-sebentar-agar-pikiran-kembali-tenang-sebelum-melanjutkan-hari-vars" style="width: 412px; flex-shrink: 0; -unity-font-definition: url(&quot;project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&amp;guid=acd02c197bbbab242b6acadb7d1e595b&amp;type=2#NotoSans-Regular_UI&quot;); font-size: 15px; white-space: normal;" />
+            <ui:VisualElement style="display: flex; align-items: flex-start; flex-shrink: 0; overflow: hidden; flex-direction: row;">
+                <ui:Instance template="SELA---Chip---StatDelta-PressureDown" style="flex-shrink: 0;">
+                    <AttributeOverrides element-name="text-0" text="TEKANAN → 4" />
+                </ui:Instance>
+                <ui:Instance template="SELA---Chip---StatDelta-Time" style="flex-shrink: 0;">
+                    <AttributeOverrides element-name="text-0" text="0 JAM" />
+                </ui:Instance>
+            </ui:VisualElement>
+            <ui:Button text="Duduk Sebentar" class="sela-button-primary unity-button" style="width: initial; flex-shrink: 0; align-self: stretch;" />
+            <ui:VisualElement class="sela-craft-maskingtape" style="width: 74.723px; height: 24.569px; position: absolute; left: 198px; top: -15.583px; background-image: url(&quot;project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-ec05db6ff1f0cdf514f6ec68f07601bd-546.svg?fileID=7388822144124034973&amp;guid=bdd5253f242143242b40eaf3171688c6&amp;type=3#img-ec05db6ff1f0cdf514f6ec68f07601bd-546&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

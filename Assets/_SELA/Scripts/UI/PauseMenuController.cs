@@ -66,6 +66,10 @@ namespace SELA.UI
         [SerializeField] AudioClip clickClip;
 
         UnityEngine.UI.Button riftHintButton;
+        UnityEngine.UI.Button dialogueLogButton;
+        UnityEngine.UI.Button manualSaveButton;
+        UnityEngine.UI.Button manualLoadButton;
+        SelaManualSaveModal manualSaveModal;
         bool wasBlockedBeforePause;
         CursorLockMode prevCursorLock;
         bool prevCursorVisible;
@@ -83,14 +87,127 @@ namespace SELA.UI
 
             GameSettings.ApplyAudio();
 
+            NormalizeSettingsLabelsAndSliders();
             BindButtons();
             CreateLogButton();
+            CreateManualSaveLoadButtons();
             CreateRiftHintButton();
             BindSettings();
+            ApplyFigmaV2CraftAccents();
 
             if (rootOverlay != null) rootOverlay.SetActive(false);
             if (settingsPanel != null) settingsPanel.SetActive(false);
+            if (manualSaveModal != null && manualSaveModal.Root != null) manualSaveModal.Root.SetActive(false);
             if (mainPausePanel != null) mainPausePanel.SetActive(true);
+        }
+
+        void NormalizeSettingsLabelsAndSliders()
+        {
+            if (ambienceVolumeSlider != null && ambienceVolumeSlider.transform.parent != null)
+                ambienceVolumeSlider.transform.parent.gameObject.SetActive(false);
+
+            RenameRowLabel(bgmVolumeSlider, "Volume Musik");
+            RenameRowLabel(effectsVolumeSlider, "Volume SFX");
+        }
+
+        static void RenameRowLabel(UnityEngine.UI.Slider slider, string newLabel)
+        {
+            if (slider == null || slider.transform.parent == null) return;
+            var texts = slider.transform.parent.GetComponentsInChildren<TMP_Text>(true);
+            for (int i = 0; i < texts.Length; i++)
+            {
+                if (texts[i].name.IndexOf("Val", System.StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                texts[i].text = newLabel;
+                break;
+            }
+        }
+
+        void ApplyFigmaV2CraftAccents()
+        {
+            if (mainPausePanel != null)
+            {
+                // Expand height slightly so all 7 manual-save pause buttons never overflow!
+                var pRt = mainPausePanel.GetComponent<RectTransform>();
+                if (pRt != null && pRt.sizeDelta.y < 600f)
+                    pRt.sizeDelta = new Vector2(Mathf.Max(pRt.sizeDelta.x, 400f), 608f);
+
+                ReplaceOldDogEar(mainPausePanel.transform);
+                var pImg = mainPausePanel.GetComponent<UnityEngine.UI.Image>();
+                if (pImg != null) SelaUiTheme.ApplyFigmaSliced(pImg, "poster_border_9s", Color.white);
+                var oldOut = mainPausePanel.GetComponent<UnityEngine.UI.Outline>();
+                if (oldOut != null) oldOut.enabled = false;
+                SelaUiTheme.AddPaperShadow(mainPausePanel, 6f, -8f, 0.36f);
+
+                StylePauseButton(resumeButton, "btn_primary_9s", SelaUiTheme.CardPaper);
+                StylePauseButton(settingsButton, "btn_secondary_9s", SelaUiTheme.InkDark);
+                StylePauseButton(dialogueLogButton, "btn_secondary_9s", SelaUiTheme.InkDark);
+                StylePauseButton(manualSaveButton, "btn_warm_9s", SelaUiTheme.CardPaper);
+                StylePauseButton(manualLoadButton, "btn_secondary_9s", SelaUiTheme.InkDark);
+                StylePauseButton(mainMenuButton, "btn_subtle_9s", SelaUiTheme.InkDark);
+                StylePauseButton(quitButton, "btn_subtle_9s", SelaUiTheme.InkDark);
+                StylePauseButton(riftHelpButton, "btn_warm_9s", SelaUiTheme.CardPaper);
+                StylePauseButton(riftHintButton, "btn_secondary_9s", SelaUiTheme.InkDark);
+            }
+            if (settingsPanel != null)
+            {
+                ReplaceOldDogEar(settingsPanel.transform);
+                var sImg = settingsPanel.GetComponent<UnityEngine.UI.Image>();
+                if (sImg != null) SelaUiTheme.ApplyFigmaSliced(sImg, "poster_border_9s", Color.white);
+                var oldOut = settingsPanel.GetComponent<UnityEngine.UI.Outline>();
+                if (oldOut != null) oldOut.enabled = false;
+                SelaUiTheme.AddPaperShadow(settingsPanel, 6f, -8f, 0.36f);
+                StylePauseButton(closeSettingsButton, "btn_primary_9s", SelaUiTheme.CardPaper);
+
+                UpgradeToggleToFigmaPill(invertYToggle);
+                UpgradeToggleToFigmaPill(reduceMotionToggle);
+                UpgradeToggleToFigmaPill(lowAtmosphereToggle);
+            }
+        }
+
+        static void ReplaceOldDogEar(Transform panelTransform)
+        {
+            var oldEar = panelTransform.Find("DogEar");
+            if (oldEar != null) oldEar.gameObject.SetActive(false);
+            if (panelTransform.Find("Craft_DogEar") == null)
+                SelaUiTheme.AddDogEar(panelTransform, 24f);
+        }
+
+        static void UpgradeToggleToFigmaPill(UnityEngine.UI.Toggle toggle)
+        {
+            if (toggle == null || toggle.GetComponent<SelaPillSwitch>() != null) return;
+            var le = toggle.GetComponent<UnityEngine.UI.LayoutElement>();
+            if (le != null) { le.preferredWidth = 74f; le.preferredHeight = 28f; }
+            var bgImg = toggle.targetGraphic as UnityEngine.UI.Image;
+            if (bgImg != null)
+            {
+                SelaUiTheme.ApplyFigmaSliced(bgImg, "pill_9s", SelaUiTheme.PaperFold);
+                var ol = bgImg.GetComponent<UnityEngine.UI.Outline>();
+                if (ol != null) ol.enabled = false;
+                if (toggle.graphic != null) toggle.graphic.gameObject.SetActive(false);
+                toggle.graphic = null;
+
+                var lbl = SelaUiTheme.CreateText("StateLabel", bgImg.transform, toggle.isOn ? "Aktif" : "Mati", 12f, SelaUiTheme.MutedInk, FontStyles.Bold, TextAlignmentOptions.Center);
+                SelaUiTheme.Stretch(lbl.rectTransform);
+                var pill = toggle.gameObject.AddComponent<SelaPillSwitch>();
+                pill.Configure(bgImg, lbl);
+            }
+        }
+
+        static void StylePauseButton(UnityEngine.UI.Button btn, string figmaSprite, Color textCol)
+        {
+            if (btn == null) return;
+            var img = btn.GetComponent<UnityEngine.UI.Image>();
+            if (img != null) SelaUiTheme.ApplyFigmaSliced(img, figmaSprite, Color.white);
+            var colors = btn.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(0.93f, 0.91f, 0.88f, 1f);
+            colors.pressedColor = new Color(0.84f, 0.82f, 0.78f, 1f);
+            colors.selectedColor = new Color(0.95f, 0.93f, 0.89f, 1f);
+            btn.colors = colors;
+            var oldOutline = btn.GetComponent<UnityEngine.UI.Outline>();
+            if (oldOutline != null) oldOutline.enabled = false;
+            var lbl = btn.GetComponentInChildren<TMP_Text>(true);
+            if (lbl != null) lbl.color = textCol;
         }
 
         void Start()
@@ -116,6 +233,13 @@ namespace SELA.UI
             SelaUiTheme.ApplyTextScaleToHierarchy(transform);
         }
 
+        public AudioMixer MainMixer => mainMixer;
+        public void TriggerRiftHint() => OnRiftHintClicked();
+        public void TriggerRiftSkip() => OnRiftHelpClicked();
+        public void TriggerMainMenu() => OnMainMenuClicked();
+        public void TriggerQuit() => OnQuitClicked();
+        public void LoadSlotFromPause(int slotIndex) => HandleLoadSlotFromPause(slotIndex);
+
         void Update()
         {
             var kb = Keyboard.current;
@@ -123,6 +247,12 @@ namespace SELA.UI
 
             if (IsPaused)
             {
+                if (GameSettings.UseFigmaToolkitUI)
+                    return;
+
+                if (manualSaveModal != null && manualSaveModal.HandleEscape())
+                    return;
+
                 if (IsLogOpen)
                 {
                     CloseLog();
@@ -163,12 +293,118 @@ namespace SELA.UI
         void CreateLogButton()
         {
             if (!settingsButton || !mainPausePanel) return;
-            var logButton = Instantiate(settingsButton, settingsButton.transform.parent, false);
-            logButton.name = "DialogueLogButton";
-            logButton.transform.SetSiblingIndex(settingsButton.transform.GetSiblingIndex() + 1);
-            logButton.GetComponentInChildren<TMP_Text>(true).text = "Log";
-            logButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
-            logButton.onClick.AddListener(OpenLog);
+            dialogueLogButton = Instantiate(settingsButton, settingsButton.transform.parent, false);
+            dialogueLogButton.name = "DialogueLogButton";
+            dialogueLogButton.transform.SetSiblingIndex(settingsButton.transform.GetSiblingIndex() + 1);
+            dialogueLogButton.GetComponentInChildren<TMP_Text>(true).text = "Log Dialog";
+            dialogueLogButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            dialogueLogButton.onClick.AddListener(OpenLog);
+        }
+
+        void CreateManualSaveLoadButtons()
+        {
+            var template = settingsButton != null ? settingsButton : restartDayButton;
+            if (template == null || mainPausePanel == null) return;
+
+            int insertIdx = restartDayButton != null
+                ? restartDayButton.transform.GetSiblingIndex()
+                : template.transform.GetSiblingIndex() + 2;
+
+            manualSaveButton = Instantiate(template, template.transform.parent, false);
+            manualSaveButton.name = "ManualSaveButton";
+            manualSaveButton.transform.SetSiblingIndex(insertIdx);
+            var saveLbl = manualSaveButton.GetComponentInChildren<TMP_Text>(true);
+            if (saveLbl != null) { saveLbl.text = "Simpan Permainan"; saveLbl.color = SelaUiTheme.CardPaper; }
+            var saveImg = manualSaveButton.GetComponent<UnityEngine.UI.Image>();
+            if (saveImg != null) saveImg.color = SelaUiTheme.Terracotta;
+            manualSaveButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            manualSaveButton.onClick.AddListener(OnOpenManualSaveClicked);
+
+            manualLoadButton = Instantiate(template, template.transform.parent, false);
+            manualLoadButton.name = "ManualLoadButton";
+            manualLoadButton.transform.SetSiblingIndex(insertIdx + 1);
+            var loadLbl = manualLoadButton.GetComponentInChildren<TMP_Text>(true);
+            if (loadLbl != null) { loadLbl.text = "Muat Simpanan"; loadLbl.color = SelaUiTheme.InkDark; }
+            var loadImg = manualLoadButton.GetComponent<UnityEngine.UI.Image>();
+            if (loadImg != null) loadImg.color = SelaUiTheme.CardPaper;
+            manualLoadButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            manualLoadButton.onClick.AddListener(OnOpenManualLoadClicked);
+
+            if (restartDayButton != null)
+                restartDayButton.gameObject.SetActive(false);
+        }
+
+        void EnsureManualSaveModal()
+        {
+            if (manualSaveModal != null) return;
+            var saveSys = GameLoopController.Instance != null && GameLoopController.Instance.Engine != null
+                ? GameLoopController.Instance.Engine.Save
+                : new SaveSystem();
+
+            Transform parent = rootOverlay != null ? rootOverlay.transform : transform;
+            manualSaveModal = new SelaManualSaveModal(
+                parent,
+                saveSys,
+                onLoadSlot: HandleLoadSlotFromPause,
+                onSaveSlot: HandleSaveSlotFromPause,
+                onDeleteSlot: _ => RefreshDynamicState(),
+                onClosed: () =>
+                {
+                    if (mainPausePanel != null) mainPausePanel.SetActive(true);
+                    RefreshDynamicState();
+                    SelaUiTheme.FocusControl(resumeButton);
+                },
+                playClick: PlayClick);
+        }
+
+        void OnOpenManualSaveClicked()
+        {
+            PlayClick();
+            EnsureManualSaveModal();
+            if (mainPausePanel != null) mainPausePanel.SetActive(false);
+            var live = GameLoopController.Instance != null ? GameLoopController.Instance.State : null;
+            manualSaveModal.Open(SelaManualSaveModal.Mode.Save, live);
+        }
+
+        void OnOpenManualLoadClicked()
+        {
+            PlayClick();
+            EnsureManualSaveModal();
+            if (mainPausePanel != null) mainPausePanel.SetActive(false);
+            manualSaveModal.Open(SelaManualSaveModal.Mode.Load);
+        }
+
+        void HandleSaveSlotFromPause(int slotIndex)
+        {
+            var ctrl = GameLoopController.Instance;
+            if (ctrl == null || ctrl.Engine == null) return;
+            var res = ctrl.Engine.SaveManualSlot(slotIndex);
+            manualSaveModal.Refresh(ctrl.State);
+            if (res.Success && statusSubtitleText != null)
+                statusSubtitleText.text = $"Tersimpan ke Slot {slotIndex:00} · H{ctrl.State.day} {ctrl.State.FormattedTime}";
+        }
+
+        void HandleLoadSlotFromPause(int slotIndex)
+        {
+            var ctrl = GameLoopController.Instance;
+            if (ctrl == null || ctrl.Engine == null) return;
+
+            manualSaveModal?.Close();
+            if (ctrl.IsInRiftScene)
+            {
+                GameSettings.PendingLoadSlotIndex = slotIndex;
+                GameSettings.PendingBootMode = BootLoadMode.LoadManualSlot;
+                GameSettings.PendingRiftStateJson = null;
+                IsPaused = false;
+                Time.timeScale = 1f;
+                PlayerInteractor.Blocked = false;
+                SceneManager.LoadScene(GameLoopController.MainGameplaySceneName);
+                return;
+            }
+
+            var res = ctrl.Engine.LoadManualSlot(slotIndex);
+            if (res.Success)
+                Resume();
         }
 
         void CreateRiftHintButton()
@@ -250,8 +486,8 @@ namespace SELA.UI
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
-            if (rootOverlay != null) rootOverlay.SetActive(true);
-            if (mainPausePanel != null) mainPausePanel.SetActive(true);
+            if (rootOverlay != null) rootOverlay.SetActive(!GameSettings.UseFigmaToolkitUI);
+            if (mainPausePanel != null) mainPausePanel.SetActive(!GameSettings.UseFigmaToolkitUI);
             if (settingsPanel != null) settingsPanel.SetActive(false);
 
             RefreshDynamicState();
@@ -270,6 +506,7 @@ namespace SELA.UI
 
             if (rootOverlay != null) rootOverlay.SetActive(false);
             if (settingsPanel != null) settingsPanel.SetActive(false);
+            if (manualSaveModal != null && manualSaveModal.Root != null) manualSaveModal.Root.SetActive(false);
             if (SleepMenuController.IsOpen) SleepMenuController.Instance?.FocusOptions();
             else SelaUiTheme.FocusControl(null);
 
@@ -310,10 +547,16 @@ namespace SELA.UI
             bool inRift = state != null && state.phase == GamePhase.InRift;
 
             if (restartDayButton != null)
+                restartDayButton.gameObject.SetActive(false);
+
+            if (manualSaveButton != null)
+                manualSaveButton.gameObject.SetActive(!inRift);
+
+            if (manualLoadButton != null)
             {
-                bool hasCheckpoint = ctrl != null && ctrl.Engine != null && ctrl.Engine.Save.HasDayStartCheckpoint();
-                restartDayButton.gameObject.SetActive(!inRift);
-                restartDayButton.interactable = hasCheckpoint && !inRift;
+                bool hasManualSave = ctrl != null && ctrl.Engine != null && ctrl.Engine.Save.HasAnyManualSave();
+                manualLoadButton.gameObject.SetActive(hasManualSave);
+                manualLoadButton.interactable = hasManualSave;
             }
 
             if (riftHintButton != null)
@@ -331,9 +574,9 @@ namespace SELA.UI
             if (effectsVolumeSlider) effectsVolumeSlider.SetValueWithoutNotify(GameSettings.EffectsVolume);
             if (sensitivitySlider) sensitivitySlider.SetValueWithoutNotify(GameSettings.MouseSensitivity);
             if (fovSlider) fovSlider.SetValueWithoutNotify(GameSettings.FieldOfView);
-            if (invertYToggle) invertYToggle.SetIsOnWithoutNotify(GameSettings.InvertY);
-            if (reduceMotionToggle) reduceMotionToggle.SetIsOnWithoutNotify(GameSettings.ReduceMotion);
-            if (lowAtmosphereToggle) lowAtmosphereToggle.SetIsOnWithoutNotify(GameSettings.LowAtmosphere);
+            if (invertYToggle) { invertYToggle.SetIsOnWithoutNotify(GameSettings.InvertY); invertYToggle.GetComponent<SelaPillSwitch>()?.ApplyVisual(GameSettings.InvertY); }
+            if (reduceMotionToggle) { reduceMotionToggle.SetIsOnWithoutNotify(GameSettings.ReduceMotion); reduceMotionToggle.GetComponent<SelaPillSwitch>()?.ApplyVisual(GameSettings.ReduceMotion); }
+            if (lowAtmosphereToggle) { lowAtmosphereToggle.SetIsOnWithoutNotify(GameSettings.LowAtmosphere); lowAtmosphereToggle.GetComponent<SelaPillSwitch>()?.ApplyVisual(GameSettings.LowAtmosphere); }
             UpdateSettingsLabels();
         }
 

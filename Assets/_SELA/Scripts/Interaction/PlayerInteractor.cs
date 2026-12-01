@@ -14,6 +14,7 @@ public class PlayerInteractor : MonoBehaviour
     public LayerMask mask = ~0;
 
     public static bool Blocked;
+    public static string CurrentPromptMessage { get; private set; }
 
     readonly RaycastHit[] hits = new RaycastHit[32];
     InteractionOutline outline;
@@ -25,6 +26,7 @@ public class PlayerInteractor : MonoBehaviour
     static void ResetStatics()
     {
         Blocked = false;
+        CurrentPromptMessage = null;
     }
 
     void Awake()
@@ -60,7 +62,7 @@ public class PlayerInteractor : MonoBehaviour
         if (seat != null && seat.pose == SeatInteraction.Pose.Kasur)
         {
             SetTarget(null);
-            SetMessage($"[{key}] Tidur   ·   [Q] Bangun");
+            SetMessage($"[{key}] Tidur / Istirahat   ·   [Q] Bangun");
             return;
         }
 
@@ -70,20 +72,28 @@ public class PlayerInteractor : MonoBehaviour
         SetTarget(seat == null ? found : null);
 
         bool phoneInHand = carry != null && carry.HasPhoneInHand;
-        if (phoneInHand && kb != null && kb.pKey.wasPressedThisFrame &&
+        if (kb != null && kb.pKey.wasPressedThisFrame &&
             GameLoopController.Instance is GameLoopController loop &&
-            loop.TryGetComponent<CoreLoopDebugUI>(out var panel) && panel.OpenPhone(carry))
+            !loop.IsInRiftScene &&
+            loop.TryGetComponent<CoreLoopDebugUI>(out var panel))
         {
-            SetTarget(null);
-            SetMessage(null);
-            return;
+            if (phoneInHand)
+            {
+                if (panel.OpenPhone(carry))
+                {
+                    SetTarget(null);
+                    SetMessage(null);
+                    return;
+                }
+            }
+            else if (!CoreLoopDebugUI.IsPanelOpen)
+            {
+                panel.ShowNoticeThought("Ponselku masih di kamar. Ambil dulu baru bisa kubuka.");
+            }
         }
 
-        bool requiresSeat = laptop != null && laptop.requireSeated && seat == null;
         string promptLabel = null;
-        if (requiresSeat)
-            promptLabel = "Duduk dulu untuk buka laptop";
-        else if (found != null)
+        if (found != null)
             promptLabel = $"[{key}] {(string.IsNullOrWhiteSpace(found.prompt) ? "Interaksi" : found.prompt)}";
         if (phoneInHand) AppendHint(ref promptLabel, "[P] Cek ponsel");
         if (seat != null)
@@ -104,7 +114,7 @@ public class PlayerInteractor : MonoBehaviour
             return;
         }
         if (found == null) return;
-        if (!requiresSeat && kb[key].wasPressedThisFrame)
+        if (kb[key].wasPressedThisFrame)
         {
             found.Interact();
             if (!found || !found.canInteract || Blocked) { SetTarget(null); SetMessage(null); }
@@ -143,10 +153,11 @@ public class PlayerInteractor : MonoBehaviour
 
     void SetMessage(string value)
     {
+        CurrentPromptMessage = value;
         if (message == value) return;
         message = value;
 
-        bool hasMessage = !string.IsNullOrEmpty(value);
+        bool hasMessage = !string.IsNullOrEmpty(value) && !SELA.UI.GameSettings.UseFigmaToolkitUI;
         if (promptContainer != null) promptContainer.SetActive(hasMessage);
         if (promptTmpText != null) promptTmpText.text = value ?? "";
         if (promptText != null) promptText.text = value ?? "";

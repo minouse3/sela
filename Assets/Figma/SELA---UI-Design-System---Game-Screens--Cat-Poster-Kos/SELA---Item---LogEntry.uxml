@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Item---LogEntry.uss" />
+    <ui:VisualElement class="sela-item-logentry">
+        <ui:Label name="text-0" text="DITA · KAMAR 06" class="unity-label sela-item-logentry__e" />
+        <ui:Label name="text-1" text="“Gimana tawaran yang masuk? Sudah kamu bandingkan isinya satu-satu?”" class="unity-label sela-item-logentry__e-2" />
+    </ui:VisualElement>
+</ui:UXML>

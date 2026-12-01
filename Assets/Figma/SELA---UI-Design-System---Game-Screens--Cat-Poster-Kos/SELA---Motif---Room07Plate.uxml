@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Motif---Room07Plate.uss" />
+    <ui:VisualElement class="sela-motif-room07plate">
+        <ui:VisualElement class="sela-motif-room07plate__e">
+            <ui:VisualElement class="sela-motif-room07plate__e-2" />
+            <ui:VisualElement class="sela-motif-room07plate__e-3" />
+        </ui:VisualElement>
+        <ui:Label name="text-0" text="KAMAR 07" class="unity-label sela-motif-room07plate__e-4" />
+    </ui:VisualElement>
+</ui:UXML>

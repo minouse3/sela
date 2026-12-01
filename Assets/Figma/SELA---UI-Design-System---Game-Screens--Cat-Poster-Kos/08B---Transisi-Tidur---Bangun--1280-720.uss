@@ -1,0 +1,38 @@
+.sela-craft-maskingtape {
+    width: 74px;
+    height: 22px;
+}
+
+._08b-transisi-tidur-bangun-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._08b-transisi-tidur-bangun-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+._08b-transisi-tidur-bangun-1280-720-vars._08b-transisi-tidur-bangun-1280-720-vars._08b-transisi-tidur-bangun-1280-720-vars._08b-transisi-tidur-bangun-1280-720-vars._08b-transisi-tidur-bangun-1280-720-vars._08b-transisi-tidur-bangun-1280-720-vars {
+    background-color: var(--color-bg-backdrop);
+}
+
+.wakecard-vars.wakecard-vars.wakecard-vars.wakecard-vars.wakecard-vars.wakecard-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.wakekicker-vars.wakekicker-vars.wakekicker-vars.wakekicker-vars.wakekicker-vars.wakekicker-vars {
+    color: var(--color-accent-terracotta);
+}
+
+.wakecaption-vars.wakecaption-vars.wakecaption-vars.wakecaption-vars.wakecaption-vars.wakecaption-vars {
+    color: var(--color-text-primary);
+}
+

@@ -36,6 +36,7 @@ namespace SELA.Core
     {
         public GameState State { get; private set; }
         public SaveSystem Save { get; }
+        public bool AutoSaveEnabled { get; set; } = true;
         public string LastStatusMessage { get; private set; } = "";
         public SaveOperationResult LastSaveResult { get; private set; }
         public bool HasSaveFailure => !LastSaveResult.Success && !string.IsNullOrEmpty(LastSaveResult.Message);
@@ -325,7 +326,7 @@ namespace SELA.Core
             State.ClampStats();
             State.phase = GamePhase.FreeRoam;
 
-            LastStatusMessage = "Jeda selesai (Duduk sebentar): Tekanan menjadi 4, Tenaga minimal 1 (tanpa memajukan jam).";
+            LastStatusMessage = "Kamu duduk sebentar menarik napas. Pikiran terasa sedikit lebih lega.";
             OnJedaResolved?.Invoke(State);
 
             AutosaveIfStable();
@@ -484,6 +485,32 @@ namespace SELA.Core
             return MarkPhoneMessagesRead(contact, State.day);
         }
 
+        public bool SendPhoneChatReply(PhoneContact contact, string replyKey, string rakaText, string contactReply, string contactDisplayName)
+        {
+            if (State == null || State.phase != GamePhase.FreeRoam) return false;
+            if (string.IsNullOrWhiteSpace(replyKey) || string.IsNullOrWhiteSpace(rakaText)) return false;
+            if (State.phoneChatReplies == null) State.phoneChatReplies = new System.Collections.Generic.List<PhoneChatReplyRecord>();
+            if (State.HasRepliedToPhoneKey(replyKey)) return false;
+
+            State.phoneChatReplies.Add(new PhoneChatReplyRecord(
+                contact,
+                State.day,
+                replyKey,
+                rakaText,
+                contactReply ?? "",
+                State.FormattedTime));
+
+            if (State.dialogueLog == null) State.dialogueLog = new System.Collections.Generic.List<DialogueLogEntry>();
+            State.dialogueLog.Add(new DialogueLogEntry("Raka (HP)", rakaText));
+            if (!string.IsNullOrWhiteSpace(contactReply))
+                State.dialogueLog.Add(new DialogueLogEntry($"{contactDisplayName} (HP)", contactReply));
+
+            State.MarkPhoneMessagesRead(contact, State.day);
+            AutosaveIfStable();
+            NotifyStateChanged();
+            return true;
+        }
+
         bool MarkPhoneMessagesRead(PhoneContact contact, int throughDay)
         {
             if (State.phase != GamePhase.FreeRoam || !State.MarkPhoneMessagesRead(contact, throughDay))
@@ -557,8 +584,8 @@ namespace SELA.Core
             }
 
             LastStatusMessage = choice == OfferChoice.None
-                ? "Pilihan sementara dikembalikan ke: Pulang (tidak ada kontrak dipilih)."
-                : $"Pilihan sementara ditetapkan ke: {choice}.";
+                ? "Pilihan sementara: Pulang menggunakan tiket bus."
+                : $"Pilihan sementara: {ActivitySystem.GetCompanyName(choice == OfferChoice.StudioLajur ? CompanyId.StudioLajur : choice == OfferChoice.KoperasiPijar ? CompanyId.KoperasiPijar : CompanyId.AksesPrima)}.";
 
             AutosaveIfStable();
             NotifyStateChanged();
@@ -632,9 +659,69 @@ namespace SELA.Core
             NotifyStateChanged();
         }
 
+        public SaveOperationResult SaveManualSlot(int slotIndex)
+        {
+            var result = Save.SaveManualSlot(slotIndex, State);
+            LastSaveResult = result;
+            LastStatusMessage = result.Message;
+            NotifyStateChanged();
+            return result;
+        }
+
+        public LoadOperationResult LoadManualSlot(int slotIndex)
+        {
+            var result = Save.LoadManualSlot(slotIndex);
+            if (result.Success && result.State != null)
+            {
+                State = result.State;
+                LastStatusMessage = result.Message;
+                LastSaveResult = default;
+                NotifyStateChanged();
+            }
+            else
+            {
+                LastStatusMessage = result.Message;
+            }
+            return result;
+        }
+
+        public LoadOperationResult LoadTopManualSlot()
+        {
+            var result = Save.LoadTopManualSlot();
+            if (result.Success && result.State != null)
+            {
+                State = result.State;
+                LastStatusMessage = result.Message;
+                LastSaveResult = default;
+                NotifyStateChanged();
+            }
+            else
+            {
+                LastStatusMessage = result.Message;
+            }
+            return result;
+        }
+
+        public bool DeleteManualSlot(int slotIndex)
+        {
+            bool removed = Save.DeleteManualSlot(slotIndex);
+            if (removed)
+                LastStatusMessage = $"Slot {slotIndex:00} dihapus.";
+            return removed;
+        }
+
+        public void RestoreStateInMemory(GameState state)
+        {
+            if (state == null) return;
+            state.ClampStats();
+            State = state;
+            LastSaveResult = default;
+            NotifyStateChanged();
+        }
+
         public bool RetryAutosave()
         {
-            if (State.phase == GamePhase.Epilogue) return false;
+            if (!AutoSaveEnabled || State.phase == GamePhase.Epilogue) return false;
 
             LastSaveResult = Save.SaveAutosave(State);
             NotifyStateChanged();
@@ -645,12 +732,14 @@ namespace SELA.Core
 
         void AutosaveIfStable()
         {
+            if (!AutoSaveEnabled) return;
             if (State.phase == GamePhase.FreeRoam || State.phase == GamePhase.FinalDecision)
                 LastSaveResult = Save.SaveAutosave(State);
         }
 
         void SaveDayStart()
         {
+            if (!AutoSaveEnabled) return;
             var checkpoint = Save.SaveDayStartCheckpoint(State);
             LastSaveResult = Save.SaveAutosave(State);
             if (LastSaveResult.Success && !checkpoint.Success)

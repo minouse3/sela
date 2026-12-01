@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---Chip---StatDelta-EnergyUp.uss" />
+    <ui:VisualElement class="sela-chip-statdelta-energyup">
+        <ui:Label name="text-0" text="+2 TENAGA" class="unity-label sela-chip-statdelta-energyup__e" />
+    </ui:VisualElement>
+</ui:UXML>

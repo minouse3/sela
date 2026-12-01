@@ -1,0 +1,222 @@
+.sela-craft-brassclip {
+    width: 36px;
+    height: 30px;
+}
+
+.sela-button-secondary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+    color: var(--color-text-primary);
+}
+
+.sela-button-secondary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-button-primary {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-accent-slate);
+    border-color: var(--color-accent-slate-dark);
+    color: var(--color-text-on-dark);
+}
+
+.sela-button-primary:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+.sela-button-disabled {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-bg-fold);
+    border-color: var(--color-border-default);
+    color: var(--color-text-secondary);
+}
+
+.sela-button-danger {
+    display: flex;
+    width: 190px;
+    height: 48px;
+    padding: 10px 22px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1.5px;
+    flex-direction: row;
+    -unity-font-definition: url("project://database/Assets/_SELA/UI/Fonts/NotoSans-Regular_UI.asset?fileID=11400000&guid=acd02c197bbbab242b6acadb7d1e595b&type=2#NotoSans-Regular_UI");
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    background-color: var(--color-status-risk);
+    border-color: var(--color-status-risk);
+    color: var(--color-text-on-dark);
+}
+
+.sela-button-danger:focus {
+    border-width: 2.5px;
+    border-color: var(--color-border-focus);
+}
+
+._14-map-tawaran-map-manila-sobekan-tiket-bus-1280-720 {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > ._14-map-tawaran-map-manila-sobekan-tiket-bus-1280-720 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+
+._14-map-tawaran-map-manila-sobekan-tiket-bus-1280-720-vars._14-map-tawaran-map-manila-sobekan-tiket-bus-1280-720-vars._14-map-tawaran-map-manila-sobekan-tiket-bus-1280-720-vars._14-map-tawaran-map-manila-sobekan-tiket-bus-1280-720-vars._14-map-tawaran-map-manila-sobekan-tiket-bus-1280-720-vars._14-map-tawaran-map-manila-sobekan-tiket-bus-1280-720-vars {
+    background-color: var(--color-bg-backdrop);
+}
+
+.manilafoldertab-vars.manilafoldertab-vars.manilafoldertab-vars.manilafoldertab-vars.manilafoldertab-vars.manilafoldertab-vars {
+    border-color: var(--color-border-ink);
+}
+
+.map-tawaran-kamar-07-vars.map-tawaran-kamar-07-vars.map-tawaran-kamar-07-vars.map-tawaran-kamar-07-vars.map-tawaran-kamar-07-vars.map-tawaran-kamar-07-vars {
+    color: var(--color-text-primary);
+}
+
+.manilafolderbody-vars.manilafolderbody-vars.manilafolderbody-vars.manilafolderbody-vars.manilafolderbody-vars.manilafolderbody-vars {
+    border-color: var(--color-border-ink);
+}
+
+.bandingkan-pilihanmu-vars.bandingkan-pilihanmu-vars.bandingkan-pilihanmu-vars.bandingkan-pilihanmu-vars.bandingkan-pilihanmu-vars.bandingkan-pilihanmu-vars {
+    color: var(--color-text-primary);
+}
+
+.studio-lajur-vars-3.studio-lajur-vars-3.studio-lajur-vars-3.studio-lajur-vars-3.studio-lajur-vars-3.studio-lajur-vars-3 {
+    background-color: var(--color-bg-sage-tint);
+    border-color: var(--color-accent-slate);
+}
+
+.studio-lajur-vars-4.studio-lajur-vars-4.studio-lajur-vars-4.studio-lajur-vars-4.studio-lajur-vars-4.studio-lajur-vars-4 {
+    color: var(--color-text-primary);
+}
+
+.junior-ui-assistant-vars.junior-ui-assistant-vars.junior-ui-assistant-vars.junior-ui-assistant-vars.junior-ui-assistant-vars.junior-ui-assistant-vars {
+    color: var(--color-text-secondary);
+}
+
+.koperasi-pijar-vars-3.koperasi-pijar-vars-3.koperasi-pijar-vars-3.koperasi-pijar-vars-3.koperasi-pijar-vars-3.koperasi-pijar-vars-3 {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.koperasi-pijar-vars-4.koperasi-pijar-vars-4.koperasi-pijar-vars-4.koperasi-pijar-vars-4.koperasi-pijar-vars-4.koperasi-pijar-vars-4 {
+    color: var(--color-text-primary);
+}
+
+.staf-web-support-qa-vars.staf-web-support-qa-vars.staf-web-support-qa-vars.staf-web-support-qa-vars.staf-web-support-qa-vars.staf-web-support-qa-vars {
+    color: var(--color-text-secondary);
+}
+
+.akses-prima-vars-3.akses-prima-vars-3.akses-prima-vars-3.akses-prima-vars-3.akses-prima-vars-3.akses-prima-vars-3 {
+    background-color: var(--color-bg-risk-tint);
+    border-color: var(--color-status-risk);
+}
+
+.akses-prima-vars-4.akses-prima-vars-4.akses-prima-vars-4.akses-prima-vars-4.akses-prima-vars-4.akses-prima-vars-4 {
+    color: var(--color-text-primary);
+}
+
+.koordinator-operasional-vars.koordinator-operasional-vars.koordinator-operasional-vars.koordinator-operasional-vars.koordinator-operasional-vars.koordinator-operasional-vars {
+    color: var(--color-text-risk);
+}
+
+.busticketstub-vars.busticketstub-vars.busticketstub-vars.busticketstub-vars.busticketstub-vars.busticketstub-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-accent-sage);
+}
+
+.pulang-ke-rumah-vars.pulang-ke-rumah-vars.pulang-ke-rumah-vars.pulang-ke-rumah-vars.pulang-ke-rumah-vars.pulang-ke-rumah-vars {
+    color: var(--color-text-primary);
+}
+
+.tiket-bus-pagi-sudah-dibeli-ibu-vars-2.tiket-bus-pagi-sudah-dibeli-ibu-vars-2.tiket-bus-pagi-sudah-dibeli-ibu-vars-2.tiket-bus-pagi-sudah-dibeli-ibu-vars-2.tiket-bus-pagi-sudah-dibeli-ibu-vars-2.tiket-bus-pagi-sudah-dibeli-ibu-vars-2 {
+    color: var(--color-text-secondary);
+}
+
+.ticketstubright-vars.ticketstubright-vars.ticketstubright-vars.ticketstubright-vars.ticketstubright-vars.ticketstubright-vars {
+    background-color: var(--color-bg-sage-tint);
+    border-color: var(--color-border-ink);
+}
+
+.tgl-vars.tgl-vars.tgl-vars.tgl-vars.tgl-vars.tgl-vars {
+    color: var(--color-text-secondary);
+}
+
+._08-vars-2._08-vars-2._08-vars-2._08-vars-2._08-vars-2._08-vars-2 {
+    color: var(--color-text-primary);
+}
+
+.pagi-vars.pagi-vars.pagi-vars.pagi-vars.pagi-vars.pagi-vars {
+    color: var(--color-accent-sage);
+}
+
+.folderfooter-vars.folderfooter-vars.folderfooter-vars.folderfooter-vars.folderfooter-vars.folderfooter-vars {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-ink);
+}
+
+.pilihan-sementara-studio-lajur-vars.pilihan-sementara-studio-lajur-vars.pilihan-sementara-studio-lajur-vars.pilihan-sementara-studio-lajur-vars.pilihan-sementara-studio-lajur-vars.pilihan-sementara-studio-lajur-vars {
+    color: var(--color-text-primary);
+}
+
+.sela-icon-ticket__i .sela-icon-ticket__e-2.sela-icon-ticket__e-2.sela-icon-ticket__e-2.sela-icon-ticket__e-2.sela-icon-ticket__e-2.sela-icon-ticket__e-2.sela-icon-ticket__e-2 {
+    background-image: url("project://database/Assets/Figma/SELA---UI-Design-System---Game-Screens--Cat-Poster-Kos/images/img-559b7c6e07422743015299878dec8b01-406.svg?fileID=7388822144124034973&guid=732c082e8e6347a4b9e171f338689c4f&type=3#img-559b7c6e07422743015299878dec8b01-406");
+}
+

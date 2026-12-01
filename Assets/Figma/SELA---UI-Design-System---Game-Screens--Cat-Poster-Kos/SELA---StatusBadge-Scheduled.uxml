@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="SELA---StatusBadge-Scheduled.uss" />
+    <ui:VisualElement class="sela-statusbadge-scheduled">
+        <ui:Label name="text-0" text="Interview · 13:00" class="unity-label sela-statusbadge-scheduled__e" />
+    </ui:VisualElement>
+</ui:UXML>
