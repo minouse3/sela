@@ -54,15 +54,10 @@ public class WorldObjectHook : MonoBehaviour
     public void TriggerStation()
     {
         var loop = GameLoopController.Instance;
-        if (loop == null) return;
+        if (loop == null || loop.IsInRiftScene) return;
 
-        if (station == StationKind.Bathroom && loop.State != null && !loop.State.showeredToday)
-        {
-            if (SFXManager.instance != null)
-            {
-                SFXManager.instance.PlaySFXTimed(SFXManager.instance.shower, 2.3f);
-            }
-        }
+        if (station == StationKind.Bathroom)
+            PlayShowerSFX();
 
         if (station == StationKind.DitaRoom)
         {
@@ -76,6 +71,7 @@ public class WorldObjectHook : MonoBehaviour
     void RefreshPrompt(GameState state)
     {
         if (interactable == null || state == null) return;
+        if (GameLoopController.Instance != null && GameLoopController.Instance.IsInRiftScene) return;
 
         switch (station)
         {

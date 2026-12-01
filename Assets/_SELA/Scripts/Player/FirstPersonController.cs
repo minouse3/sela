@@ -112,7 +112,8 @@ public class FirstPersonController : MonoBehaviour
             playerCamera.fieldOfView = GameSettings.FieldOfView;
         AlignCameraToEyes();
         standingCamLocalPos = playerCamera.transform.localPosition;
-        SetCursorLocked(true);
+        if (!EndingFlowController.IsOpen)
+            SetCursorLocked(true);
     }
 
     void OnDisable()

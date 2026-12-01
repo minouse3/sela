@@ -29,20 +29,25 @@ public partial class CoreLoopDebugUI
             "Susun bukti kerja yang rapi dan bisa dipertanggungjawabkan saat interview.", calendarHeaderSubStyle);
 
         string backText = confirming ? "Kembali [Esc]" : "Tutup [Esc]";
-        bool close = GUI.Button(new Rect(panel.xMax - 146f, panel.y + 14f, 128f, 30f), backText, buttonStyle);
+        bool close = PanelButton(new Rect(panel.xMax - 146f, panel.y + 14f, 128f, 30f), backText, buttonStyle);
 
         var bodyRect = new Rect(panel.x + 18f, panel.y + 70f, panel.width - 36f, panel.height - 86f);
         if (confirming)
         {
             GUILayout.BeginArea(bodyRect);
+            scrollPos = GUILayout.BeginScrollView(scrollPos);
             GUILayout.BeginVertical(cardStyle);
             DrawConfirmationView(engine, state, pendingRequest.Value);
             GUILayout.EndVertical();
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
         else
         {
-            DrawEvidenceBoardCards(engine, state, bodyRect);
+            var content = new Rect(0f, 0f, bodyRect.width - 18f, Mathf.Max(bodyRect.height, 415f));
+            scrollPos = GUI.BeginScrollView(bodyRect, scrollPos, content);
+            DrawEvidenceBoardCards(engine, state, content);
+            GUI.EndScrollView();
         }
 
         if (close) BackOrClose();
@@ -170,7 +175,7 @@ public partial class CoreLoopDebugUI
             if (canToggleAttach && onToggleAttach != null)
             {
                 string toggleText = isAttached ? "[✓] Terlampir di CV  (Lepas)" : "[  ] Lampirkan ke CV";
-                if (GUILayout.Button(toggleText, isAttached ? selectedChoiceStyle : buttonStyle, GUILayout.Height(34)))
+                if (PanelButton(toggleText, isAttached ? selectedChoiceStyle : buttonStyle, GUILayout.Height(34)))
                     onToggleAttach();
             }
             else
@@ -192,7 +197,7 @@ public partial class CoreLoopDebugUI
                 ? (progressSteps == 0 ? "Bedah Formulir (1/2)" : "Susun Perbandingan (2/2)")
                 : (progressSteps == 0 ? "Catat Kasus Uji (1/2)" : "Rekap Laporan Uji (2/2)");
             string btnLabel = $"{shortAction} · {prev.DurationHours} jam";
-            if (GUILayout.Button(btnLabel, portalPrimaryBtnStyle, GUILayout.Height(36)))
+            if (PanelButton(btnLabel, portalPrimaryBtnStyle, GUILayout.Height(36)))
             {
                 pendingRequest = activity.Value;
                 scrollPos = Vector2.zero;

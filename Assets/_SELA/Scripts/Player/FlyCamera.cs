@@ -37,10 +37,12 @@ public class FlyCamera : MonoBehaviour
 
         if (keyboard.fKey.wasPressedThisFrame)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (!flying && PlayerInteractor.Blocked) return;
             if (flying) ExitFlyMode();
             else EnterFlyMode();
             return;
+#endif
         }
 
         if (!flying) return;

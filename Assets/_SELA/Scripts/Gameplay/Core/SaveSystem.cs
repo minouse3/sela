@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Text;
 using UnityEngine;
 
 namespace SELA.Core
@@ -114,16 +115,21 @@ namespace SELA.Core
 
         SaveOperationResult WriteAtomic(string targetPath, GameState state)
         {
+            string tempPath = targetPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try
             {
                 Directory.CreateDirectory(directory);
-                string json = JsonUtility.ToJson(state, true);
-                string tempPath = targetPath + ".tmp";
-                File.WriteAllText(tempPath, json);
+                byte[] payload = Encoding.UTF8.GetBytes(JsonUtility.ToJson(state, true));
+                using (var stream = new FileStream(tempPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    stream.Write(payload, 0, payload.Length);
+                    stream.Flush(flushToDisk: true);
+                }
 
                 if (File.Exists(targetPath))
-                    File.Delete(targetPath);
-                File.Move(tempPath, targetPath);
+                    File.Replace(tempPath, targetPath, null);
+                else
+                    File.Move(tempPath, targetPath);
 
                 return new SaveOperationResult { Success = true, Message = "Tersimpan." };
             }
@@ -134,6 +140,12 @@ namespace SELA.Core
                     Success = false,
                     Message = "Progres terbaru belum tersimpan: " + ex.Message
                 };
+            }
+            finally
+            {
+                try { TryDelete(tempPath); }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
             }
         }
 

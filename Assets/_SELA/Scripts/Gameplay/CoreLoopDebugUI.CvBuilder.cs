@@ -54,7 +54,7 @@ public partial class CoreLoopDebugUI
         GUILayout.BeginHorizontal();
         GUILayout.Label("CV Builder", portalTitleStyle);
         GUILayout.FlexibleSpace();
-        if (GUILayout.Button("Buka Lamaran →", portalPrimaryBtnStyle, GUILayout.Width(148), GUILayout.Height(30)))
+        if (PanelButton("Buka Lamaran →", portalPrimaryBtnStyle, GUILayout.Width(148), GUILayout.Height(30)))
             SetLaptopPage(LaptopPage.Applications);
         GUILayout.EndHorizontal();
         GUILayout.Space(8);
@@ -68,22 +68,22 @@ public partial class CoreLoopDebugUI
         GUILayout.Space(6);
 
         GUILayout.Label("Antarmuka (UI)", subStyle);
-        if (GUILayout.Button(
+        if (PanelButton(
             $"{(d.claim1 == ClaimChoice.Honest ? "●" : "○")}  Merapikan antarmuka formulir pada proyek kuliah bersama tim.",
             d.claim1 == ClaimChoice.Honest ? selectedChoiceStyle : dialogueChoiceStyle))
             nextC1 = ClaimChoice.Honest;
-        if (GUILayout.Button(
+        if (PanelButton(
             $"{(d.claim1 == ClaimChoice.Exaggerated ? "●" : "○")}  Memimpin perancangan sistem produksi berskala besar.",
             d.claim1 == ClaimChoice.Exaggerated ? selectedChoiceStyle : dialogueChoiceStyle))
             nextC1 = ClaimChoice.Exaggerated;
 
         GUILayout.Space(10);
         GUILayout.Label("Pengujian (QA)", subStyle);
-        if (GUILayout.Button(
+        if (PanelButton(
             $"{(d.claim2 == ClaimChoice.Honest ? "●" : "○")}  Menguji formulir secara manual (kosong, format salah, valid).",
             d.claim2 == ClaimChoice.Honest ? selectedChoiceStyle : dialogueChoiceStyle))
             nextC2 = ClaimChoice.Honest;
-        if (GUILayout.Button(
+        if (PanelButton(
             $"{(d.claim2 == ClaimChoice.Exaggerated ? "●" : "○")}  Menjamin seluruh aplikasi bebas bug di semua kondisi.",
             d.claim2 == ClaimChoice.Exaggerated ? selectedChoiceStyle : dialogueChoiceStyle))
             nextC2 = ClaimChoice.Exaggerated;
@@ -96,14 +96,14 @@ public partial class CoreLoopDebugUI
         string e1Text = state.hasE1
             ? $"{(attE1 ? "[✓]" : "[  ]")}  E1 · Perbandingan Antarmuka"
             : "[  ]  E1 · Belum tersedia (Papan Bukti)";
-        if (GUILayout.Button(e1Text, attE1 ? selectedChoiceStyle : dialogueChoiceStyle))
+        if (PanelButton(e1Text, attE1 ? selectedChoiceStyle : dialogueChoiceStyle))
             attE1 = !attE1;
 
         GUI.enabled = state.hasE2;
         string e2Text = state.hasE2
             ? $"{(attE2 ? "[✓]" : "[  ]")}  E2 · Catatan Pengujian Manual"
             : "[  ]  E2 · Belum tersedia (Hari 2)";
-        if (GUILayout.Button(e2Text, attE2 ? selectedChoiceStyle : dialogueChoiceStyle))
+        if (PanelButton(e2Text, attE2 ? selectedChoiceStyle : dialogueChoiceStyle))
             attE2 = !attE2;
         GUI.enabled = true;
 

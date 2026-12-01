@@ -28,6 +28,44 @@ namespace SELA.Core.Tests
         }
 
         [Test]
+        public void PhoneThreads_TrackEachSenderAndDayAcrossAutosaveAndCheckpoint()
+        {
+            Assert.IsFalse(engine.State.IsPhoneMessageRead(PhoneContact.Mother, 1));
+            Assert.IsTrue(engine.MarkPhoneThreadRead(PhoneContact.Dita));
+            Assert.IsFalse(engine.State.readOpeningMotherMessage);
+            Assert.IsTrue(engine.State.IsPhoneMessageRead(PhoneContact.Dita, 1));
+
+            Assert.IsTrue(engine.MarkPhoneThreadRead(PhoneContact.Mother));
+            Assert.IsTrue(engine.State.readOpeningMotherMessage);
+            Assert.IsFalse(engine.MarkPhoneThreadRead(PhoneContact.Mother));
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilNight).Executed);
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilMorning).Executed);
+            Assert.IsFalse(engine.State.IsPhoneMessageRead(PhoneContact.Mother, 2));
+            Assert.IsTrue(engine.MarkPhoneThreadRead(PhoneContact.Mother));
+
+            var resumed = new GameLoopEngine(saveSystem);
+            Assert.IsTrue(resumed.LoadAutosave().Success);
+            Assert.IsTrue(resumed.State.IsPhoneMessageRead(PhoneContact.Mother, 2));
+            Assert.IsTrue(resumed.State.IsPhoneMessageRead(PhoneContact.Dita, 1));
+            Assert.IsFalse(resumed.State.IsPhoneMessageRead(PhoneContact.Dita, 2));
+            Assert.IsTrue(resumed.LoadDayStartCheckpoint().Success);
+            Assert.IsFalse(resumed.State.IsPhoneMessageRead(PhoneContact.Mother, 2));
+            Assert.IsTrue(resumed.State.IsPhoneMessageRead(PhoneContact.Mother, 1));
+        }
+
+        [Test]
+        public void PhoneThreads_HonorOpeningMilestoneFromOlderSave()
+        {
+            File.WriteAllText(saveSystem.AutosavePath,
+                "{\"saveVersion\":2,\"day\":2,\"currentHour\":8,\"readOpeningMotherMessage\":true}");
+
+            Assert.IsTrue(engine.LoadAutosave().Success);
+            Assert.IsTrue(engine.State.IsPhoneMessageRead(PhoneContact.Mother, 1));
+            Assert.IsFalse(engine.State.IsPhoneMessageRead(PhoneContact.Mother, 2));
+            Assert.IsFalse(engine.State.IsPhoneMessageRead(PhoneContact.Dita, 1));
+        }
+
+        [Test]
         public void CalmPlaythrough_KeepsPressureLow_AvoidsAllRifts_AndReachesPulangEnding()
         {
             for (int day = 1; day <= 7; day++)
@@ -74,7 +112,9 @@ namespace SELA.Core.Tests
             var reload = engine.LoadAutosave();
             Assert.IsTrue(reload.Success);
             Assert.AreEqual(7, engine.State.day);
-            Assert.AreEqual(GamePhase.FreeRoam, engine.State.phase);
+            Assert.AreEqual(GamePhase.FinalDecision, engine.State.phase);
+            Assert.AreEqual(DecisionNoteType.HomeOrganizeEvidence, engine.State.decisionNote);
+            Assert.AreEqual(EndingType.None, engine.State.ending);
         }
 
         [Test]
@@ -299,6 +339,44 @@ namespace SELA.Core.Tests
             Assert.AreEqual(1, engine.State.day);
             Assert.AreEqual(GameState.StartHour, engine.State.currentHour);
             Assert.AreEqual(SessionType.Pagi, engine.State.session);
+        }
+
+        [Test]
+        public void Autosave_FailedReplacementKeepsExistingProgress()
+        {
+            var priorSave = File.ReadAllText(saveSystem.AutosavePath);
+            engine.State.day = 2;
+
+            // Deny replacement while the old autosave is open on Windows.
+            if (System.Environment.OSVersion.Platform != System.PlatformID.Win32NT)
+                Assert.Ignore("Requires Windows file-sharing rules.");
+            using (File.Open(saveSystem.AutosavePath, FileMode.Open, FileAccess.Read, FileShare.Read))
+                Assert.IsFalse(saveSystem.SaveAutosave(engine.State).Success);
+
+            Assert.AreEqual(priorSave, File.ReadAllText(saveSystem.AutosavePath));
+            Assert.AreEqual(1, saveSystem.LoadAutosave(allowFallbackToDayStart: false).State.day);
+
+            Assert.IsTrue(saveSystem.SaveAutosave(engine.State).Success);
+            Assert.AreEqual(2, saveSystem.LoadAutosave(allowFallbackToDayStart: false).State.day);
+        }
+
+        [Test]
+        public void FinalPrep_AutosavesDecisionAndReturningToRoomPersistsThatChange()
+        {
+            engine.State.day = 4;
+            engine.State.currentHour = 10;
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.FinalPrep)).OpenedFinalDecision);
+
+            var resumed = new GameLoopEngine(saveSystem);
+            Assert.IsTrue(resumed.LoadAutosave(allowFallback: false).Success);
+            Assert.AreEqual(GamePhase.FinalDecision, resumed.State.phase);
+            Assert.AreEqual(12, resumed.State.currentHour);
+
+            resumed.ReturnFromFinalDecision();
+            Assert.AreEqual(GamePhase.FreeRoam, resumed.State.phase);
+            Assert.IsTrue(resumed.LoadAutosave(allowFallback: false).Success);
+            Assert.AreEqual(GamePhase.FreeRoam, resumed.State.phase);
+            Assert.AreEqual(12, resumed.State.currentHour);
         }
 
         [Test]
@@ -577,6 +655,176 @@ namespace SELA.Core.Tests
             engine.State.phase = GamePhase.InRift;
             engine.State.activeRiftIndex = 2;
             Assert.IsFalse(string.IsNullOrWhiteSpace(ActivitySystem.GetObjectiveHint(engine.State)));
+        }
+
+        [Test]
+        public void EndToEnd_Route1_StudioLajur_EarlyFinalizationDay4_AndPostEpilogueReload()
+        {
+            // Day 1: complete 2-stage E1, shower to keep pressure safe, verify & apply Studio Lajur
+            Assert.IsTrue(engine.MarkOpeningMotherMessageRead());
+            Assert.IsTrue(engine.MarkEvidenceBoardInspected());
+            Assert.IsTrue(engine.MarkLaptopOpened());
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.ImproveUiExample)).Executed); // 08->10
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.ImproveUiExample)).Executed); // 10->12, E1 done
+            Assert.IsTrue(engine.State.hasE1);
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.Shower)).Executed);           // 12->13
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.VerifyCompany, CompanyId.StudioLajur)).Executed); // 13->14
+            engine.UpdateCvDraft(ClaimChoice.Honest, ClaimChoice.Honest, attachE1: true, attachE2: false);
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.SubmitApplication, CompanyId.StudioLajur)).Executed); // 14->16
+            Assert.AreEqual(ApplicationStatus.Scheduled, engine.State.applicationA.status);
+            Assert.AreEqual(2, engine.State.applicationA.interviewDay);
+
+            // Sleep until Day 2 morning, attend 13:00 interview with Nara -> Offered
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilNight).Executed);
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilMorning).Executed);
+            Assert.AreEqual(2, engine.State.day);
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilNoon).Executed);
+            var interview = NarrativeContent.StartInterview(engine.State.applicationA);
+            interview.Session.Advance();
+            interview.Session.Advance(0);
+            interview.Session.Advance(0);
+            Assert.IsTrue(interview.TryGetAnswers(out var ans));
+            var intRes = engine.ExecuteActivity(new ActivityRequest(ActivityType.AttendInterview, CompanyId.StudioLajur), ans);
+            Assert.IsTrue(intRes.Executed);
+            Assert.AreEqual(ApplicationStatus.Offered, engine.State.applicationA.status);
+
+            // Advance to Day 4 and finalize early with Studio Lajur
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilNight).Executed);
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilMorning).Executed); // Day 3
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilNight).Executed);
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilMorning).Executed); // Day 4
+            Assert.AreEqual(4, engine.State.day);
+
+            Assert.IsTrue(engine.SetOfferChoice(OfferChoice.StudioLajur));
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.FinalPrep)).Executed);
+            Assert.AreEqual(GamePhase.FinalDecision, engine.State.phase);
+            Assert.IsTrue(engine.SetDecisionNote(DecisionNoteType.WorkMentoringAndScope));
+            Assert.IsTrue(engine.ConfirmFinalDecision());
+
+            Assert.AreEqual(GamePhase.Epilogue, engine.State.phase);
+            Assert.AreEqual(EndingType.MulaiDenganBatas, engine.State.ending);
+            StringAssert.Contains("Studio Lajur", NarrativeContent.GetEpilogueTitle(engine.State));
+            StringAssert.Contains("Nara", NarrativeContent.GetEpilogueBody(engine.State));
+
+            engine.ReviewPreviousDecision();
+            Assert.AreEqual(GamePhase.FinalDecision, engine.State.phase);
+            Assert.AreEqual(OfferChoice.StudioLajur, engine.State.offerChoice);
+            Assert.AreEqual(DecisionNoteType.WorkMentoringAndScope, engine.State.decisionNote);
+            Assert.AreEqual(EndingType.None, engine.State.ending);
+
+            // Show the saved decision directly after reviewing the epilogue.
+            Assert.IsTrue(engine.LoadAutosave(true).Success);
+            Assert.AreEqual(4, engine.State.day);
+            Assert.AreEqual(GamePhase.FinalDecision, engine.State.phase);
+            Assert.AreEqual(OfferChoice.StudioLajur, engine.State.offerChoice);
+            Assert.AreEqual(DecisionNoteType.WorkMentoringAndScope, engine.State.decisionNote);
+            Assert.AreEqual(EndingType.None, engine.State.ending);
+        }
+
+        [Test]
+        public void EndToEnd_Route2_KoperasiPijar_WithE1AndE2_FullInterviewToEpilogue()
+        {
+            // Day 1: E1 (2 stages)
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.ImproveUiExample)).Executed);
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.Shower)).Executed);
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.ImproveUiExample)).Executed);
+            Assert.IsTrue(engine.State.hasE1);
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilNight).Executed);
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilMorning).Executed); // Day 2
+
+            // Day 2: E2 (2 stages)
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.CompleteTestNotes)).Executed);
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.Shower)).Executed);
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.CompleteTestNotes)).Executed);
+            Assert.IsTrue(engine.State.hasE2);
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilNight).Executed);
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilMorning).Executed); // Day 3
+
+            // Day 3: Koperasi Pijar opens -> verify & submit with E1+E2
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.VerifyCompany, CompanyId.KoperasiPijar)).Executed);
+            engine.UpdateCvDraft(ClaimChoice.Honest, ClaimChoice.Honest, attachE1: true, attachE2: true);
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.SubmitApplication, CompanyId.KoperasiPijar)).Executed);
+            Assert.AreEqual(ApplicationStatus.Scheduled, engine.State.applicationB.status);
+            Assert.AreEqual(4, engine.State.applicationB.interviewDay);
+
+            // Day 4: interview with Bagas -> Offered
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilNight).Executed);
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilMorning).Executed); // Day 4
+            Assert.IsTrue(engine.SleepUntil(SleepTarget.UntilNoon).Executed);
+            var interview = NarrativeContent.StartInterview(engine.State.applicationB);
+            interview.Session.Advance();
+            interview.Session.Advance(0);
+            interview.Session.Advance(0);
+            Assert.IsTrue(interview.TryGetAnswers(out var ans));
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.AttendInterview, CompanyId.KoperasiPijar), ans).Executed);
+            Assert.AreEqual(ApplicationStatus.Offered, engine.State.applicationB.status);
+
+            // Finalize with Koperasi Pijar + Overtime Approval note
+            Assert.IsTrue(engine.SetOfferChoice(OfferChoice.KoperasiPijar));
+            Assert.IsTrue(engine.ExecuteActivity(new ActivityRequest(ActivityType.FinalPrep)).Executed);
+            Assert.IsTrue(engine.SetDecisionNote(DecisionNoteType.WorkOvertimeApproval));
+            Assert.IsTrue(engine.ConfirmFinalDecision());
+
+            Assert.AreEqual(GamePhase.Epilogue, engine.State.phase);
+            Assert.AreEqual(EndingType.MulaiDenganBatas, engine.State.ending);
+            StringAssert.Contains("Koperasi Pijar", NarrativeContent.GetEpilogueTitle(engine.State));
+            StringAssert.Contains("Bagas", NarrativeContent.GetEpilogueBody(engine.State));
+        }
+
+        [Test]
+        public void EndToEnd_AllThreeRifts_NormalSkipAndForceQuitRecovery()
+        {
+            // Day 1 -> Trigger Rift 1 and solve normally
+            engine.State.pressure = 4;
+            engine.State.energy = 2;
+            var r1 = engine.ExecuteActivity(new ActivityRequest(ActivityType.ImproveUiExample));
+            Assert.AreEqual(1, r1.TriggeredRift);
+            Assert.AreEqual(GamePhase.InRift, engine.State.phase);
+            Assert.IsTrue(engine.ResolveRift(skippedViaHelp: false));
+            Assert.IsTrue(engine.State.IsRiftSolved(1));
+            Assert.AreEqual(3, engine.State.pressure);
+
+            // Day 3 -> Trigger Rift 2 (eligible Day 3+) and resolve via Pause Skip
+            engine.State.day = 3;
+            engine.State.currentHour = 10;
+            engine.State.riftTriggeredToday = false;
+            engine.State.pressure = 4;
+            engine.State.energy = 2;
+            engine.State.ClampStats();
+            var r2 = engine.ExecuteActivity(new ActivityRequest(ActivityType.CompleteTestNotes));
+            Assert.AreEqual(2, r2.TriggeredRift);
+            Assert.AreEqual(GamePhase.InRift, engine.State.phase);
+            Assert.IsTrue(engine.ResolveRift(skippedViaHelp: true));
+            Assert.IsTrue(engine.State.IsRiftSolved(2));
+            Assert.AreEqual(3, engine.State.pressure);
+
+            // Day 5 -> Trigger Rift 3 (eligible Day 5+), simulate force-quit mid-Rift via LoadAutosave, then resolve cleanly
+            engine.State.day = 5;
+            engine.State.currentHour = 10;
+            engine.State.riftTriggeredToday = false;
+            engine.State.pressure = 4;
+            engine.State.energy = 2;
+            engine.State.ClampStats();
+            var r3 = engine.ExecuteActivity(new ActivityRequest(ActivityType.ImproveUiExample));
+            Assert.AreEqual(3, r3.TriggeredRift);
+            Assert.AreEqual(GamePhase.InRift, engine.State.phase);
+
+            var resumed = new GameLoopEngine(saveSystem);
+            Assert.IsTrue(resumed.LoadAutosave(allowFallback: false).Success);
+            Assert.AreEqual(5, resumed.State.day);
+            Assert.AreEqual(12, resumed.State.currentHour);
+            Assert.IsTrue(resumed.State.hasE1);
+            Assert.IsTrue(resumed.State.IsRiftSolved(1));
+            Assert.IsTrue(resumed.State.IsRiftSolved(2));
+            Assert.AreEqual(GamePhase.InRift, resumed.State.phase);
+            Assert.AreEqual(3, resumed.State.activeRiftIndex);
+            Assert.IsFalse(resumed.State.IsRiftSolved(3));
+
+            Assert.IsTrue(resumed.ResolveRift(skippedViaHelp: false));
+            Assert.IsTrue(resumed.LoadAutosave(allowFallback: false).Success);
+            Assert.AreEqual(GamePhase.FreeRoam, resumed.State.phase);
+            Assert.AreEqual(0, resumed.State.activeRiftIndex);
+            Assert.IsTrue(resumed.State.IsRiftSolved(3));
         }
     }
 }

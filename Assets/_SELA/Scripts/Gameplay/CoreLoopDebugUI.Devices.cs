@@ -27,38 +27,14 @@ public partial class CoreLoopDebugUI
     readonly GUIContent deviceMeasureContent = new GUIContent();
     int deviceClockHour = -1;
     string deviceClockText;
-    static int lastReadMotherDay;
-    static int lastReadDitaDay;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetDeviceReadState()
-    {
-        lastReadMotherDay = 0;
-        lastReadDitaDay = 0;
-    }
-
-    public static void ResetUnreadPhoneTracking()
-    {
-        lastReadMotherDay = 0;
-        lastReadDitaDay = 0;
-    }
-
-    public static bool HasUnreadMotherMessage(GameState state)
-    {
-        if (state == null) return false;
-        if (state.day == 1 && !state.readOpeningMotherMessage) return true;
-        return state.day > lastReadMotherDay;
-    }
-
-    public static bool HasUnreadDitaMessage(GameState state)
-    {
-        if (state == null) return false;
-        return state.day > lastReadDitaDay;
-    }
-
     public static bool HasUnreadPhoneMessages(GameState state)
     {
-        return HasUnreadMotherMessage(state) || HasUnreadDitaMessage(state);
+        return HasUnreadMessages(state, PhoneContact.Mother) || HasUnreadMessages(state, PhoneContact.Dita);
+    }
+
+    static bool HasUnreadMessages(GameState state, PhoneContact contact)
+    {
+        return state != null && !state.IsPhoneMessageRead(contact, state.day);
     }
 
     void DrawLaptopDevice(GameLoopEngine engine, GameState state, float width, float height)
@@ -89,7 +65,7 @@ public partial class CoreLoopDebugUI
         float clockX = taskbar.xMax - (appOpen ? 76f : 252f);
         DeviceFill(new Rect(clockX - 10f, taskbar.y + 11f, 1f, 20f), DesktopBlue);
         GUI.Label(new Rect(clockX, taskbar.y, 62f, taskbar.height), DeviceTime(state), deviceLightLabel);
-        if (!appOpen && GUI.Button(new Rect(taskbar.xMax - 172f, taskbar.y + 7f, 162f, 28f), "Tutup laptop [Esc]", buttonStyle))
+        if (!appOpen && PanelButton(new Rect(taskbar.xMax - 172f, taskbar.y + 7f, 162f, 28f), "Tutup laptop [Esc]", buttonStyle))
             ClosePanel();
     }
 
@@ -112,7 +88,7 @@ public partial class CoreLoopDebugUI
         DeviceFill(rect, rect.Contains(Event.current.mousePosition) ? DesktopTileHover : DesktopTile, 5f);
         DrawDesktopIcon(new Rect(rect.x + 12f, rect.y + 12f, 34f, 34f), page);
         GUI.Label(new Rect(rect.x + 56f, rect.y, rect.width - 62f, rect.height), DesktopAppName(page), deviceLightLabel);
-        return GUI.Button(rect, GUIContent.none, GUIStyle.none);
+        return PanelButton(rect, GUIContent.none, GUIStyle.none);
     }
 
     void DrawLaptopWindow(GameLoopEngine engine, GameState state, Rect desktop, LaptopPage page, string appName, bool inDialogue, bool confirming)
@@ -125,7 +101,7 @@ public partial class CoreLoopDebugUI
             DrawDesktopIcon(new Rect(window.x + 10f, window.y + 6f, 26f, 26f), page);
         GUI.Label(new Rect(window.x + 44f, window.y, window.width - 210f, 38f), appName, deviceLightLabel);
         string backLabel = inDialogue ? "Batal [Esc]" : confirming ? "Kembali [Esc]" : "Desktop [Esc]";
-        bool back = GUI.Button(new Rect(window.xMax - 152f, window.y + 5f, 144f, 28f), backLabel, buttonStyle);
+        bool back = PanelButton(new Rect(window.xMax - 152f, window.y + 5f, 144f, 28f), backLabel, buttonStyle);
 
         GUILayout.BeginArea(new Rect(window.x + 16f, window.y + 48f, window.width - 32f, window.height - 58f));
         scrollPos = GUILayout.BeginScrollView(scrollPos);
@@ -247,7 +223,7 @@ public partial class CoreLoopDebugUI
         }
 
         string backLabel = home ? "Tutup [Esc]" : page == PhonePage.Inbox ? "Beranda [Esc]" : "Kotak masuk [Esc]";
-        if (GUI.Button(new Rect(screen.x + 13f, screen.yMax - 36f, screen.width - 26f, 27f), backLabel, buttonStyle))
+        if (PanelButton(new Rect(screen.x + 13f, screen.yMax - 36f, screen.width - 26f, 27f), backLabel, buttonStyle))
         {
             if (home) ClosePanel();
             else BackOrClose();
@@ -273,16 +249,16 @@ public partial class CoreLoopDebugUI
             GUI.Label(dot, "BARU", deviceLightLabel);
         }
         GUI.Label(new Rect(tile.x, tile.y + 39f, tile.width, 25f), "Pesan", deviceCenteredLabel);
-        if (GUI.Button(tile, GUIContent.none, GUIStyle.none))
+        if (PanelButton(tile, GUIContent.none, GUIStyle.none))
             SetPhonePage(PhonePage.Inbox);
     }
 
     void DrawPhoneInbox(Rect content, GameState state)
     {
         GUI.Label(new Rect(content.x, content.y, content.width, 26f), "Kotak masuk", headerStyle);
-        if (DrawPhoneInboxRow(new Rect(content.x, content.y + 34f, content.width, 53f), "I", NarrativeContent.MotherGreeting.Speaker, PhoneBlush, HasUnreadMotherMessage(state)))
+        if (DrawPhoneInboxRow(new Rect(content.x, content.y + 34f, content.width, 53f), "I", NarrativeContent.MotherGreeting.Speaker, PhoneBlush, HasUnreadMessages(state, PhoneContact.Mother)))
             SetPhonePage(PhonePage.Mother);
-        if (DrawPhoneInboxRow(new Rect(content.x, content.y + 94f, content.width, 53f), "D", NarrativeContent.DitaMessage.Speaker, PhoneSage, HasUnreadDitaMessage(state)))
+        if (DrawPhoneInboxRow(new Rect(content.x, content.y + 94f, content.width, 53f), "D", NarrativeContent.DitaMessage.Speaker, PhoneSage, HasUnreadMessages(state, PhoneContact.Dita)))
             SetPhonePage(PhonePage.Dita);
     }
 
@@ -300,17 +276,12 @@ public partial class CoreLoopDebugUI
             GUI.Label(pill, "Baru", deviceLightLabel);
         }
         GUI.Label(new Rect(rect.xMax - 24f, rect.y, 20f, rect.height), "›", deviceCenteredLabel);
-        return GUI.Button(rect, GUIContent.none, GUIStyle.none);
+        return PanelButton(rect, GUIContent.none, GUIStyle.none);
     }
 
     void DrawPhoneThread(Rect content, PhonePage page, GameState state)
     {
         bool mother = page == PhonePage.Mother;
-        if (state != null)
-        {
-            if (mother) lastReadMotherDay = Mathf.Max(lastReadMotherDay, state.day);
-            else lastReadDitaDay = Mathf.Max(lastReadDitaDay, state.day);
-        }
         string headerName = mother ? "Ibu" : "Dita";
         GUI.Label(new Rect(content.x, content.y, content.width, 25f), headerName, headerStyle);
         DeviceFill(new Rect(content.x, content.y + 31f, content.width, 1f), mother ? PhoneBlush : PhoneSage);
@@ -376,7 +347,7 @@ public partial class CoreLoopDebugUI
             $"Hari {state.day} dari {GameState.MaxDay}  ·  {state.FormattedTime} ({state.session})",
             calendarHeaderSubStyle);
 
-        bool close = GUI.Button(new Rect(panel.xMax - 142f, panel.y + 13f, 124f, 28f), "Tutup [Esc]", buttonStyle);
+        bool close = PanelButton(new Rect(panel.xMax - 142f, panel.y + 13f, 124f, 28f), "Tutup [Esc]", buttonStyle);
 
         // 4 x 2 Grid (Days 1-7 + Today's Summary Card)
         float padX = 16f;

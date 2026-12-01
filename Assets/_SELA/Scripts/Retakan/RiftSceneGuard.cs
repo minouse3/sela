@@ -16,7 +16,17 @@ public static class RiftSceneGuard
 
     public static void Apply(MonoBehaviour riftController)
     {
-        var interactables = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        DisableAll<LaptopInteraction>();
+        DisableAll<PlayerCarry>();
+        DisableAll<RoomApplianceToggle>();
+        DisableAll<WorldObjectHook>();
+        DisableAll<DiegeticActivityController>();
+        DisableAll<PhoneNotificationAudio>();
+        DisableAll<SleepMenuController>();
+        DisableAll<SeatInteraction>();
+        DisableAll<RoomStateVisualizer>();
+
+        var interactables = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         for (int i = 0; i < interactables.Length; i++)
         {
             var interactable = interactables[i];
@@ -26,15 +36,6 @@ public static class RiftSceneGuard
             interactable.canInteract = isRiftAnchor;
             interactable.enabled = isRiftAnchor;
         }
-
-        DisableAll<LaptopInteraction>();
-        DisableAll<PlayerCarry>();
-        DisableAll<RoomApplianceToggle>();
-        DisableAll<WorldObjectHook>();
-        DisableAll<DiegeticActivityController>();
-        DisableAll<PhoneNotificationAudio>();
-        DisableAll<SleepMenuController>();
-        DisableAll<SeatInteraction>();
 
         var npcs = Object.FindObjectsByType<NPCRoutine>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         for (int i = 0; i < npcs.Length; i++)

@@ -179,6 +179,41 @@ namespace SELA.Core
         public bool IsNightFinished => IsLateNight;
         public bool HasSafeOffer => HasOffer(CompanyId.StudioLajur) || HasOffer(CompanyId.KoperasiPijar);
 
+        static string PhoneMessageId(PhoneContact contact, int messageDay)
+        {
+            string sender = contact == PhoneContact.Mother ? "ibu" : "dita";
+            return $"phone.{sender}.{messageDay}";
+        }
+
+        public bool IsPhoneMessageRead(PhoneContact contact, int messageDay)
+        {
+            // Saves made before thread tracking still carry the opening milestone.
+            if (contact == PhoneContact.Mother && messageDay == MinDay && readOpeningMotherMessage)
+                return true;
+
+            return readMessageIds != null && readMessageIds.Contains(PhoneMessageId(contact, messageDay));
+        }
+
+        internal bool MarkPhoneMessagesRead(PhoneContact contact, int throughDay)
+        {
+            bool changed = false;
+            if (readMessageIds == null) readMessageIds = new List<string>();
+            for (int messageDay = MinDay; messageDay <= throughDay; messageDay++)
+            {
+                if (IsPhoneMessageRead(contact, messageDay)) continue;
+                readMessageIds.Add(PhoneMessageId(contact, messageDay));
+                changed = true;
+            }
+
+            if (contact == PhoneContact.Mother && !readOpeningMotherMessage)
+            {
+                readOpeningMotherMessage = true;
+                changed = true;
+            }
+
+            return changed;
+        }
+
         public static GameState CreateInitial()
         {
             var state = new GameState();

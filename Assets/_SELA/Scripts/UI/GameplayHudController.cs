@@ -55,7 +55,7 @@ namespace SELA.UI
 
         void HandleTextScaleChanged()
         {
-            SelaUiTheme.ApplyTextScaleToHierarchy(transform, maxScaleCap: 1.32f);
+            SelaUiTheme.ApplyTextScaleToHierarchy(transform);
         }
 
         void ApplyPaperGrainToExistingCards()
@@ -75,13 +75,13 @@ namespace SELA.UI
         {
             if (hudRoot == null) return;
 
-            var cardImg = SelaUiTheme.CreatePanel("ObjectiveCard", hudRoot.transform, new Color32(246, 238, 222, 238), withGrain: true);
+            var cardImg = SelaUiTheme.CreatePanel("ObjectiveCard", hudRoot.transform, new Color32(248, 241, 227, 252), withGrain: true);
             var cardRt = cardImg.rectTransform;
             cardRt.anchorMin = new Vector2(0f, 0f);
             cardRt.anchorMax = new Vector2(0f, 0f);
             cardRt.pivot = new Vector2(0f, 0f);
             cardRt.anchoredPosition = new Vector2(22f, 22f);
-            cardRt.sizeDelta = new Vector2(360f, 0f);
+            cardRt.sizeDelta = new Vector2(380f, 0f);
 
             var outline = cardImg.gameObject.AddComponent<Outline>();
             outline.effectColor = new Color(0.18f, 0.23f, 0.20f, 0.28f);
@@ -119,21 +119,21 @@ namespace SELA.UI
             hlg.childForceExpandWidth = false;
             hlg.childForceExpandHeight = false;
 
-            var title = SelaUiTheme.CreateText("ObjectiveHeader", topRow.transform, "TUJUAN  ·  [Tab] Catatan", 12f, SelaUiTheme.Terracotta, FontStyles.Bold);
+            var title = SelaUiTheme.CreateText("ObjectiveHeader", topRow.transform, "TUJUAN  ·  [Tab] Catatan", 12f, new Color32(148, 72, 50, 255), FontStyles.Bold);
             var titleLe = title.gameObject.AddComponent<LayoutElement>();
             titleLe.flexibleWidth = 1f;
 
-            var badgeImg = SelaUiTheme.CreatePanel("NotifBadge", topRow.transform, SelaUiTheme.WarningSoft, withGrain: false);
+            var badgeImg = SelaUiTheme.CreatePanel("NotifBadge", topRow.transform, new Color32(244, 214, 203, 255), withGrain: false);
             badgeRoot = badgeImg.gameObject;
             var badgeHlg = badgeRoot.AddComponent<HorizontalLayoutGroup>();
             badgeHlg.padding = new RectOffset(8, 8, 2, 2);
             badgeHlg.childControlWidth = true;
             badgeHlg.childControlHeight = true;
 
-            badgeText = SelaUiTheme.CreateText("BadgeText", badgeRoot.transform, "Pesan Baru [P]", 11f, SelaUiTheme.WarningBrick, FontStyles.Bold, TextAlignmentOptions.Center);
+            badgeText = SelaUiTheme.CreateText("BadgeText", badgeRoot.transform, "Pesan Baru [P]", 11f, new Color32(150, 48, 30, 255), FontStyles.Bold, TextAlignmentOptions.Center);
             badgeRoot.SetActive(false);
 
-            objectiveText = SelaUiTheme.CreateText("ObjectiveBody", cardImg.transform, "Cek pesan Ibu di Ponsel [P]", 14f, SelaUiTheme.InkDark);
+            objectiveText = SelaUiTheme.CreateText("ObjectiveBody", cardImg.transform, "Cek pesan Ibu di Ponsel [P]", 14f, new Color32(34, 44, 40, 255), FontStyles.Bold);
         }
 
         void Update()
@@ -246,7 +246,9 @@ namespace SELA.UI
             }
 
             if (objectiveText != null)
-                objectiveText.text = ActivitySystem.GetObjectiveHint(state);
+                objectiveText.text = GameLoopController.Instance?.Engine.HasSaveFailure == true
+                    ? SelaUiTheme.SaveWarningText + "\n" + ActivitySystem.GetObjectiveHint(state)
+                    : ActivitySystem.GetObjectiveHint(state);
 
             UpdateNotificationBadge(state);
         }

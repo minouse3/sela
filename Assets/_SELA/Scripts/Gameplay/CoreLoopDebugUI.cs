@@ -113,6 +113,11 @@ public partial class CoreLoopDebugUI : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenuController.Instance?.IsLogOpen == true)
+        {
+            ReadPanelNavigation(Keyboard.current, readingLog: true);
+            return;
+        }
         if (PauseMenuController.IsPaused || SleepMenuController.IsOpen || SleepMenuController.IsSleeping) return;
 
         var ctrl = GameLoopController.Instance;
@@ -154,6 +159,10 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         {
             if (!kb.escapeKey.wasPressedThisFrame) ReadDialogueInput(kb);
         }
+        else if (panelOpen)
+        {
+            ReadPanelNavigation(kb);
+        }
         else if (state.phase == GamePhase.FreeRoam && laptop == null && !IsDedicatedStation &&
                  !kb.escapeKey.wasPressedThisFrame)
         {
@@ -163,11 +172,8 @@ public partial class CoreLoopDebugUI : MonoBehaviour
 #else
             bool f1Pressed = false;
 #endif
-            if (tabPressed || f1Pressed)
-            {
-                if (panelOpen) ClosePanel();
-                else if (!PlayerInteractor.Blocked) OpenStation(tabPressed ? "Notes" : "Overview");
-            }
+            if ((tabPressed || f1Pressed) && !PlayerInteractor.Blocked)
+                OpenStation(tabPressed ? "Notes" : "Overview");
         }
     }
 
@@ -226,14 +232,6 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         phoneOwner = owner;
         panelOpen = true;
         SyncCursorAndBlock();
-
-        var loop = GameLoopController.Instance;
-        if (loop != null && loop.Engine != null)
-        {
-            bool newlyRead = loop.Engine.MarkOpeningMotherMessageRead();
-            if (newlyRead && loop.State != null && loop.State.day == 1 && !loop.State.inspectedEvidenceBoard)
-                ShowThought(new DialogueLine("Raka", "Ibu sudah beli tiket pulang. Sebelum buka lowongan, cek dulu kartu proyek di papan."));
-        }
         return true;
     }
 
@@ -274,12 +272,23 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     {
         laptopPage = page;
         scrollPos = Vector2.zero;
+        ResetPanelNavigation();
     }
 
     void SetPhonePage(PhonePage page)
     {
         phonePage = page;
         scrollPos = Vector2.zero;
+        ResetPanelNavigation();
+
+        if (page != PhonePage.Mother && page != PhonePage.Dita) return;
+        var engine = GameLoopController.Instance.Engine;
+        bool hadReadOpening = engine.State.readOpeningMotherMessage;
+        var contact = page == PhonePage.Mother ? PhoneContact.Mother : PhoneContact.Dita;
+        engine.MarkPhoneThreadRead(contact);
+        if (!hadReadOpening && engine.State.readOpeningMotherMessage && engine.State.day == 1 &&
+            !engine.State.inspectedEvidenceBoard)
+            ShowThought(new DialogueLine("Raka", "Ibu sudah beli tiket pulang. Sebelum buka lowongan, cek dulu kartu proyek di papan."));
     }
 
     internal bool BeginLaptop(LaptopInteraction source)
@@ -346,6 +355,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
 
     void ResetPage()
     {
+        ResetPanelNavigation();
         activeSection = "Overview";
         phoneOwner = null;
         laptopPage = LaptopPage.Home;
@@ -483,6 +493,9 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     void SyncCursorAndBlock()
     {
         IsPanelOpen = panelOpen;
+        if (EndingFlowController.IsOpen || GameLoopController.Instance?.IsLoadingRiftScene == true)
+            return;
+
         PlayerInteractor.Blocked = panelOpen;
         Cursor.lockState = panelOpen ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = panelOpen;
@@ -622,6 +635,8 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         Matrix4x4 prevMatrix = GUI.matrix;
         GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(uiScale, uiScale, 1f));
         int prevHot = GUIUtility.hotControl;
+        bool navigating = Event.current.type == EventType.Repaint && (showLog || panelOpen) && dialogue == null;
+        if (navigating || IsPanelSubmit(Event.current)) controlsDrawn = 0;
         if (showLog)
         {
             DrawDialogueLog(pause, ctrl.State, vWidth, vHeight);
@@ -640,6 +655,12 @@ public partial class CoreLoopDebugUI : MonoBehaviour
             DrawGeneralPanel(ctrl.Engine, ctrl.State, vWidth, vHeight);
         }
         
+        if (navigating)
+        {
+            controlCount = controlsDrawn;
+            if (controlCount > 0) focusedControl = Mathf.Min(focusedControl, controlCount - 1);
+        }
+
         if (GUIUtility.hotControl != 0 && GUIUtility.hotControl != prevHot)
         {
             if (SFXManager.instance != null)
@@ -660,7 +681,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         GUILayout.BeginHorizontal();
         GUILayout.Label("Log", headerStyle);
         GUILayout.FlexibleSpace();
-        bool back = GUILayout.Button("Kembali [Esc]", buttonStyle);
+        bool back = PanelButton("Kembali [Esc]", buttonStyle);
         GUILayout.EndHorizontal();
         GUILayout.Space(8);
 
@@ -717,7 +738,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         GUILayout.Label(notesOpen ? "Catatan" : $"Hari {state.day}  ·  {state.FormattedTime}  ·  {state.session}", headerStyle);
         GUILayout.FlexibleSpace();
         bool canClose = state.phase == GamePhase.FreeRoam || dialogue != null;
-        bool closeClicked = canClose && GUILayout.Button(dialogue != null ? "Batal [Esc]" : "Tutup [Esc]", buttonStyle, GUILayout.Width(110));
+        bool closeClicked = canClose && PanelButton(dialogue != null ? "Batal [Esc]" : "Tutup [Esc]", buttonStyle, GUILayout.Width(110));
         GUILayout.EndHorizontal();
 
         if (!notesOpen && state.phase == GamePhase.FreeRoam) GUILayout.Label(SectionLabel(activeSection), mutedStyle);
@@ -728,6 +749,8 @@ public partial class CoreLoopDebugUI : MonoBehaviour
             GUILayout.Box(engine.LastStatusMessage, noticeStyle);
             GUILayout.Space(6);
         }
+        if (engine.HasSaveFailure)
+            GUILayout.Box(SelaUiTheme.SaveWarningText, warnStyle);
 
         scrollPos = GUILayout.BeginScrollView(scrollPos);
 
@@ -776,7 +799,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         GUILayout.FlexibleSpace();
         if (line != null && !ditaPreview.Availability.WillMissScheduledInterview)
             GUILayout.Label($"{ditaPreview.DurationHours} jam jika selesai", mutedStyle, GUILayout.Height(26));
-        bool close = GUILayout.Button(line != null ? "Batal [Esc]" : "Tutup [Esc]", buttonStyle);
+        bool close = PanelButton(line != null ? "Batal [Esc]" : "Tutup [Esc]", buttonStyle);
         GUILayout.EndHorizontal();
         if (line != null && ditaPreview.Availability.WillMissScheduledInterview)
             GUILayout.Label("Jika selesai, interview pukul 13:00 akan terlewat.", warnStyle);
@@ -831,7 +854,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         if (line.ChoiceCount == 0)
         {
             bool isLast = dialogue.WillFinishOnAdvance;
-            return GUILayout.Button(isLast ? finishLabel : nextLabel, buttonStyle, GUILayout.Height(34)) ? -1 : (int?)null;
+            return PanelButton(isLast ? finishLabel : nextLabel, buttonStyle, GUILayout.Height(34)) ? -1 : (int?)null;
         }
 
         int? choice = null;
@@ -840,7 +863,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
             bool selected = dialogueChoice == i;
             var style = selected ? selectedChoiceStyle : dialogueChoiceStyle;
             string prefix = selected ? $"► [{i + 1}] " : $"[{i + 1}] ";
-            if (GUILayout.Button($"{prefix}{line.ChoiceAt(i).Text}", style, GUILayout.MinHeight(36)))
+            if (PanelButton($"{prefix}{line.ChoiceAt(i).Text}", style, GUILayout.MinHeight(36)))
                 choice = i;
             GUILayout.Space(4);
         }
@@ -867,7 +890,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         foreach (string tab in GeneralTabs)
         {
             GUI.enabled = activeSection != tab;
-            if (GUILayout.Button(SectionLabel(tab), buttonStyle)) activeSection = tab;
+            if (PanelButton(SectionLabel(tab), buttonStyle)) activeSection = tab;
             GUI.enabled = true;
         }
         GUILayout.EndHorizontal();
@@ -922,9 +945,9 @@ public partial class CoreLoopDebugUI : MonoBehaviour
             GUILayout.Label($"Awal Hari: {(engine.Save.HasDayStartCheckpoint() ? "Tersedia" : "Kosong")}", bodyStyle);
             GUILayout.Space(6);
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Muat Autosave", buttonStyle)) engine.LoadAutosave(true);
-            if (GUILayout.Button("Ulangi Awal Hari", buttonStyle)) engine.LoadDayStartCheckpoint();
-            if (GUILayout.Button("Mulai Baru", buttonStyle)) engine.StartNewGame(true);
+            if (PanelButton("Muat Autosave", buttonStyle)) engine.LoadAutosave(true);
+            if (PanelButton("Ulangi Awal Hari", buttonStyle)) engine.LoadDayStartCheckpoint();
+            if (PanelButton("Mulai Baru", buttonStyle)) engine.StartNewGame(true);
             GUILayout.EndHorizontal();
         }
     }
@@ -1032,7 +1055,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         string warn = preview.Availability.WillMissScheduledInterview ? " [LEWAT INTERVIEW]" : "";
         if (preview.WillTriggerRift > 0) warn += $" [RETAKAN {preview.WillTriggerRift}]";
         string title = preview.Title;
-        if (GUILayout.Button($"{title} ({preview.DurationHours}j){warn}", buttonStyle, GUILayout.MinWidth(230), GUILayout.ExpandWidth(false), GUILayout.Height(30)))
+        if (PanelButton($"{title} ({preview.DurationHours}j){warn}", buttonStyle, GUILayout.MinWidth(230), GUILayout.ExpandWidth(false), GUILayout.Height(30)))
         {
             pendingRequest = req;
             scrollPos = Vector2.zero;
@@ -1061,7 +1084,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         GUILayout.BeginHorizontal();
         GUI.enabled = p.IsAvailable;
         string warn = p.WillMissScheduledInterview ? " [LEWAT INTERVIEW]" : "";
-        if (GUILayout.Button($"{p.Label}{warn}", buttonStyle, GUILayout.Width(285)))
+        if (PanelButton($"{p.Label}{warn}", buttonStyle, GUILayout.Width(285)))
             engine.SleepUntil(target);
         GUI.enabled = true;
 
@@ -1078,13 +1101,13 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     {
         GUILayout.Label("Draf CV (tanpa menghabiskan waktu)", subStyle);
         var d = state.cvDraft;
-        bool c1Exag = GUILayout.Toggle(d.claim1 == ClaimChoice.Exaggerated, "Klaim 1 berlebihan: pernah pimpin sistem produksi", toggleStyle);
-        bool c2Exag = GUILayout.Toggle(d.claim2 == ClaimChoice.Exaggerated, "Klaim 2 berlebihan: proyek bebas bug sepenuhnya", toggleStyle);
+        bool c1Exag = PanelToggle(d.claim1 == ClaimChoice.Exaggerated, "Klaim 1 berlebihan: pernah pimpin sistem produksi", toggleStyle);
+        bool c2Exag = PanelToggle(d.claim2 == ClaimChoice.Exaggerated, "Klaim 2 berlebihan: proyek bebas bug sepenuhnya", toggleStyle);
 
         GUI.enabled = state.hasE1;
-        bool attE1 = GUILayout.Toggle(d.attachE1, "Lampirkan Bukti E1 (contoh antarmuka)", toggleStyle);
+        bool attE1 = PanelToggle(d.attachE1, "Lampirkan Bukti E1 (contoh antarmuka)", toggleStyle);
         GUI.enabled = state.hasE2;
-        bool attE2 = GUILayout.Toggle(d.attachE2, "Lampirkan Bukti E2 (catatan pengujian)", toggleStyle);
+        bool attE2 = PanelToggle(d.attachE2, "Lampirkan Bukti E2 (catatan pengujian)", toggleStyle);
         GUI.enabled = true;
 
         ClaimChoice nextC1 = c1Exag ? ClaimChoice.Exaggerated : ClaimChoice.Honest;
@@ -1124,13 +1147,13 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     {
         GUILayout.Label($"Pilihan sementara: {state.offerChoice}", subStyle);
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Pulang", buttonStyle)) engine.WithdrawOfferChoice();
+        if (PanelButton("Pulang", buttonStyle)) engine.WithdrawOfferChoice();
         GUI.enabled = state.HasOffer(CompanyId.StudioLajur);
-        if (GUILayout.Button("Studio Lajur", buttonStyle)) engine.SetOfferChoice(OfferChoice.StudioLajur);
+        if (PanelButton("Studio Lajur", buttonStyle)) engine.SetOfferChoice(OfferChoice.StudioLajur);
         GUI.enabled = state.HasOffer(CompanyId.KoperasiPijar);
-        if (GUILayout.Button("Koperasi Pijar", buttonStyle)) engine.SetOfferChoice(OfferChoice.KoperasiPijar);
+        if (PanelButton("Koperasi Pijar", buttonStyle)) engine.SetOfferChoice(OfferChoice.KoperasiPijar);
         GUI.enabled = state.HasOffer(CompanyId.AksesPrima);
-        if (GUILayout.Button("Akses Prima (Berisiko)", buttonStyle)) engine.SetOfferChoice(OfferChoice.AksesPrima);
+        if (PanelButton("Akses Prima (Berisiko)", buttonStyle)) engine.SetOfferChoice(OfferChoice.AksesPrima);
         GUI.enabled = true;
         GUILayout.EndHorizontal();
     }
@@ -1161,10 +1184,10 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         GUILayout.BeginHorizontal();
         GUI.enabled = preview.Availability.IsAvailable;
         string confirm = req.Type == ActivityType.AttendInterview ? "Sambungkan" : "Jalankan";
-        if (GUILayout.Button(confirm, buttonStyle, GUILayout.Height(32)))
+        if (PanelButton(confirm, buttonStyle, GUILayout.Height(32)))
             StartActivity(engine, state, req);
         GUI.enabled = true;
-        if (GUILayout.Button("Batal", buttonStyle, GUILayout.Height(32)))
+        if (PanelButton("Batal", buttonStyle, GUILayout.Height(32)))
             BackFromConfirmation();
         GUILayout.EndHorizontal();
     }
@@ -1194,7 +1217,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         GUILayout.Label("Tarik napas dulu.", headerStyle);
         GUILayout.Label("Tekanan memuncak. Ambil jeda sebentar (Tekanan turun ke 4, waktu tidak maju).", bodyStyle);
         GUILayout.Space(8);
-        if (GUILayout.Button("Duduk sebentar", buttonStyle, GUILayout.Height(34)))
+        if (PanelButton("Duduk sebentar", buttonStyle, GUILayout.Height(34)))
             engine.ResolveJeda();
     }
 
@@ -1211,12 +1234,12 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         string riftScene = GameLoopController.GetRiftSceneName(state.activeRiftIndex);
         if (ctrl != null && !ctrl.IsInRiftScene && !string.IsNullOrEmpty(riftScene) && Application.CanStreamedLevelBeLoaded(riftScene))
         {
-            if (GUILayout.Button("Masuk ke Ruang Retakan", buttonStyle, GUILayout.Height(34)))
+            if (PanelButton("Masuk ke Ruang Retakan", buttonStyle, GUILayout.Height(34)))
                 ctrl.TryLaunchRiftScene(state.activeRiftIndex);
         }
-        if (GUILayout.Button("Selesaikan Retakan", buttonStyle, GUILayout.Height(34)))
+        if (PanelButton("Selesaikan Retakan", buttonStyle, GUILayout.Height(34)))
             engine.ResolveRift(skippedViaHelp: false);
-        if (GUILayout.Button("Lewati adegan ini", buttonStyle, GUILayout.Height(30)))
+        if (PanelButton("Lewati adegan ini", buttonStyle, GUILayout.Height(30)))
             engine.ResolveRift(skippedViaHelp: true);
     }
 
@@ -1229,30 +1252,30 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         GUILayout.Label("Catatan keputusan:", subStyle);
         if (state.offerChoice == OfferChoice.StudioLajur || state.offerChoice == OfferChoice.KoperasiPijar)
         {
-            if (GUILayout.Button("Minta batas tugas dan pendampingan jelas", buttonStyle))
+            if (PanelButton("Minta batas tugas dan pendampingan jelas", buttonStyle))
                 engine.SetDecisionNote(DecisionNoteType.WorkMentoringAndScope);
-            if (GUILayout.Button("Minta persetujuan tertulis untuk lembur", buttonStyle))
+            if (PanelButton("Minta persetujuan tertulis untuk lembur", buttonStyle))
                 engine.SetDecisionNote(DecisionNoteType.WorkOvertimeApproval);
         }
         else if (state.offerChoice == OfferChoice.None)
         {
-            if (GUILayout.Button("Pulang dulu, rapikan bukti proyek", buttonStyle))
+            if (PanelButton("Pulang dulu, rapikan bukti proyek", buttonStyle))
                 engine.SetDecisionNote(DecisionNoteType.HomeOrganizeEvidence);
-            if (GUILayout.Button("Pulang dulu, atur jadwal lamaran pelan-pelan", buttonStyle))
+            if (PanelButton("Pulang dulu, atur jadwal lamaran pelan-pelan", buttonStyle))
                 engine.SetDecisionNote(DecisionNoteType.HomeLimitedSchedule);
         }
         else if (state.offerChoice == OfferChoice.AksesPrima)
         {
             GUILayout.Box("Akses Prima menahan ijazah asli dan membatasi pengunduran diri.", warnStyle);
-            if (GUILayout.Button("Saya paham risikonya", buttonStyle))
+            if (PanelButton("Saya paham risikonya", buttonStyle))
                 engine.SetDecisionNote(DecisionNoteType.RiskyOfferAcknowledged);
         }
 
         GUILayout.Space(10);
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Kunci Keputusan", buttonStyle, GUILayout.Height(34)))
+        if (PanelButton("Kunci Keputusan", buttonStyle, GUILayout.Height(34)))
             engine.ConfirmFinalDecision();
-        if (GUILayout.Button("Tinjau Lagi", buttonStyle, GUILayout.Height(34)))
+        if (PanelButton("Tinjau Lagi", buttonStyle, GUILayout.Height(34)))
             engine.ReturnFromFinalDecision();
         GUILayout.EndHorizontal();
     }
@@ -1276,11 +1299,11 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         GUILayout.Space(10);
 
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Tinjau Keputusan Terakhir", buttonStyle, GUILayout.Height(32)))
-            engine.LoadAutosave(true);
-        if (GUILayout.Button("Mulai Baru", buttonStyle, GUILayout.Height(32)))
+        if (PanelButton("Tinjau Keputusan Terakhir", buttonStyle, GUILayout.Height(32)))
+            engine.ReviewPreviousDecision();
+        if (PanelButton("Mulai Baru", buttonStyle, GUILayout.Height(32)))
             engine.StartNewGame(true);
-        if (Application.CanStreamedLevelBeLoaded("MainMenu") && GUILayout.Button("Menu Utama", buttonStyle, GUILayout.Height(32)))
+        if (Application.CanStreamedLevelBeLoaded("MainMenu") && PanelButton("Menu Utama", buttonStyle, GUILayout.Height(32)))
         {
             IsPanelOpen = false;
             PlayerInteractor.Blocked = false;

@@ -235,7 +235,7 @@ namespace SELA.EditorTools
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
 
-            var titleCard = CreatePaperCard("TitlePlaque", stackGo.transform, ColPaper, 134f, withDogEar: true);
+            var titleCard = CreatePaperCard("TitlePlaque", stackGo.transform, ColPaper, 180f, withDogEar: true);
             var titlePad = new GameObject("Inner", typeof(RectTransform));
             titlePad.transform.SetParent(titleCard.transform, false);
             var tpRt = titlePad.GetComponent<RectTransform>();
@@ -251,14 +251,14 @@ namespace SELA.EditorTools
             titleVlg.childControlHeight = false;
             titleVlg.childForceExpandWidth = true;
 
-            var titleText = CreateText("TitleText", titlePad.transform, "S E  L A", font, 52f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
-            SetHeight(titleText.gameObject, 60f);
+            var titleText = CreateText("TitleText", titlePad.transform, "SELA", font, 52f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
+            SetHeight(titleText.gameObject, 94f);
 
             var rule = CreatePanel("TitleRule", titlePad.transform, ColClay, false);
             SetHeight(rule, 3f);
 
             var tagline = CreateText("TaglineText", titlePad.transform, "Tujuh hari di Kamar 07.", font, 17f, FontStyles.Normal, ColMutedInk, TextAlignmentOptions.Left);
-            SetHeight(tagline.gameObject, 26f);
+            SetHeight(tagline.gameObject, 36f);
 
             AddSpacer("TitleGap", stackGo.transform, 10f);
 
@@ -356,20 +356,20 @@ namespace SELA.EditorTools
             out TMP_Text dayStartInfo, out Button loadDayStartBtn,
             out Button closeBtn)
         {
-            var panel = CreateModalSheet("LoadGamePanel", parent, "Muat Simpanan", font, 580f, 390f, out var body);
+            var panel = CreateModalSheet("LoadGamePanel", parent, "Muat Simpanan", font, 650f, 490f, out var body);
 
             var h1 = CreateText("AutosaveHeading", body, "Autosave Terakhir", font, 19f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
-            SetHeight(h1.gameObject, 24f);
+            SetHeight(h1.gameObject, 36f);
             autosaveInfo = CreateText("AutosaveInfo", body, "Belum ada autosave.", font, 16f, FontStyles.Normal, ColMutedInk, TextAlignmentOptions.Left);
-            SetHeight(autosaveInfo.gameObject, 22f);
+            SetHeight(autosaveInfo.gameObject, 36f);
             loadAutosaveBtn = CreatePaperActionButton("LoadAutosaveButton", body, "Muat Autosave", font, ColBtnNormal);
 
             AddSpacer("LoadGap", body, 6f);
 
             var h2 = CreateText("DayStartHeading", body, "Awal Hari", font, 19f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
-            SetHeight(h2.gameObject, 24f);
+            SetHeight(h2.gameObject, 36f);
             dayStartInfo = CreateText("DayStartInfo", body, "Belum ada simpanan awal hari.", font, 16f, FontStyles.Normal, ColMutedInk, TextAlignmentOptions.Left);
-            SetHeight(dayStartInfo.gameObject, 22f);
+            SetHeight(dayStartInfo.gameObject, 36f);
             loadDayStartBtn = CreatePaperActionButton("LoadDayStartButton", body, "Ulangi Awal Hari (08:00)", font, ColBtnNormal);
 
             AddSpacer("LoadFooterGap", body, 8f);
@@ -437,20 +437,22 @@ namespace SELA.EditorTools
 
         static GameObject BuildCreditsPanel(Transform parent, TMP_FontAsset font, out Button closeBtn)
         {
-            var panel = CreateModalSheet("CreditsPanel", parent, "Kredit", font, 600f, 430f, out var body);
+            var panel = CreateModalSheet("CreditsPanel", parent, "Kredit", font, 720f, 600f, out var body);
 
             string creditsBody =
                 "<b>Kelompok VI — Grafika Komputer</b>\n" +
-                "• Steven Bong — Gameplay & Sistem\n" +
-                "• Luhur Pangaribowo Handaruaji — Narasi & UI\n" +
-                "• Naila Rifda Rahmah — 3D & Audio\n\n" +
-                "<b>Rujukan</b>\n" +
-                "UN SDG 3 (Kesehatan Mental) · UN SDG 8 (Pekerjaan Layak) · WHO Mental Health at Work\n\n" +
-                "<i>SELA adalah karya fiktif dan bukan layanan konseling atau nasihat hukum.</i>";
+                "Steven Bong — Gameplay & Sistem\n" +
+                "Luhur Pangaribowo Handaruaji — Narasi & UI\n" +
+                "Naila Rifda Rahmah — 3D & Audio\n\n" +
+                "<b>Sumber</b>\n" +
+                "Kos dan properti: Kelompok VI (Blender)\n" +
+                "Karakter: Ren (RoloArt) dan Casual1 (AnimeGirls)\n" +
+                "Audio: Docs/AUDIO_CREDITS.md. Atribusi masih perlu konfirmasi.\n\n" +
+                "Rujukan: UN SDG 3, UN SDG 8, WHO Mental Health at Work.";
 
-            var txt = CreateText("CreditsBodyText", body, creditsBody, font, 16f, FontStyles.Normal, ColInk, TextAlignmentOptions.TopLeft);
+            var txt = CreateText("CreditsBodyText", body, creditsBody, font, 14f, FontStyles.Normal, ColInk, TextAlignmentOptions.TopLeft);
             txt.textWrappingMode = TextWrappingModes.Normal;
-            SetHeight(txt.gameObject, 235f);
+            SetHeight(txt.gameObject, 420f);
 
             closeBtn = CreatePaperActionButton("CloseCreditsButton", body, "Kembali", font, ColPaperFold);
 
@@ -532,7 +534,7 @@ namespace SELA.EditorTools
             vlg.childForceExpandHeight = false;
 
             var title = CreateText("Heading", bodyGo.transform, heading, font, 26f, FontStyles.Bold, ColInk, TextAlignmentOptions.Left);
-            SetHeight(title.gameObject, 34f);
+            SetHeight(title.gameObject, 51f);
 
             var div = CreatePanel("Divider", bodyGo.transform, new Color(0.176f, 0.227f, 0.204f, 0.25f), false);
             SetHeight(div, 2f);
@@ -632,7 +634,7 @@ namespace SELA.EditorTools
 
             var lbl = CreateText("Label", row.transform, labelText, font, 17f, FontStyles.Normal, ColInk, TextAlignmentOptions.Left);
             var lblLe = lbl.gameObject.AddComponent<LayoutElement>();
-            lblLe.preferredWidth = 195f;
+            lblLe.preferredWidth = 260f;
 
             var sliderGo = new GameObject("Slider", typeof(RectTransform));
             sliderGo.transform.SetParent(row.transform, false);
@@ -676,7 +678,7 @@ namespace SELA.EditorTools
 
             valueText = CreateText("Value", row.transform, "", font, 16f, FontStyles.Bold, ColInk, TextAlignmentOptions.Right);
             var valLe = valueText.gameObject.AddComponent<LayoutElement>();
-            valLe.preferredWidth = 66f;
+            valLe.preferredWidth = 88f;
         }
 
         static Toggle CreateToggleRow(Transform parent, string labelText, TMP_FontAsset font)

@@ -3956,7 +3956,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 64}
+  m_SizeDelta: {x: 100, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &167458332
 MonoBehaviour:
@@ -4002,9 +4002,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
   m_MinWidth: -1
-  m_MinHeight: 64
+  m_MinHeight: 96
   m_PreferredWidth: -1
-  m_PreferredHeight: 64
+  m_PreferredHeight: 96
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -4574,7 +4574,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 86
   m_MinHeight: -1
-  m_PreferredWidth: 86
+  m_PreferredWidth: 120
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -7897,7 +7897,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 26}
+  m_SizeDelta: {x: 0, y: 34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &304642545
 MonoBehaviour:
@@ -7939,9 +7939,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
   m_MinWidth: -1
-  m_MinHeight: 26
+  m_MinHeight: 34
   m_PreferredWidth: -1
-  m_PreferredHeight: 26
+  m_PreferredHeight: 34
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -7998,7 +7998,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 190
   m_MinHeight: -1
-  m_PreferredWidth: 190
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -9506,7 +9506,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 26}
+  m_SizeDelta: {x: 0, y: 34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &359780714
 MonoBehaviour:
@@ -9548,9 +9548,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
   m_MinWidth: -1
-  m_MinHeight: 26
+  m_MinHeight: 34
   m_PreferredWidth: -1
-  m_PreferredHeight: 26
+  m_PreferredHeight: 34
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -10843,7 +10843,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 417408425}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
@@ -10871,7 +10871,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCRoutine
   animator: {fileID: 417408429}
-  pakaiNavMesh: 1
+  pakaiNavMesh: 0
   kecepatanJalan: 1.6
   kecepatanPutar: 240
   jarakTiba: 0.08
@@ -11267,7 +11267,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 54}
+  m_SizeDelta: {x: 0, y: 82}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &434473457
 MonoBehaviour:
@@ -11285,7 +11285,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: 54
   m_PreferredWidth: -1
-  m_PreferredHeight: 54
+  m_PreferredHeight: 82
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -11672,7 +11672,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 64}
+  m_SizeDelta: {x: 100, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &443027756
 MonoBehaviour:
@@ -11718,9 +11718,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
   m_MinWidth: -1
-  m_MinHeight: 64
+  m_MinHeight: 96
   m_PreferredWidth: -1
-  m_PreferredHeight: 64
+  m_PreferredHeight: 96
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -13198,7 +13198,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -20, y: -18}
-  m_SizeDelta: {x: 320, y: 86}
+  m_SizeDelta: {x: 365, y: 104}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &505619422
 MonoBehaviour:
@@ -15785,7 +15785,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 86
   m_MinHeight: -1
-  m_PreferredWidth: 86
+  m_PreferredWidth: 120
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -16222,7 +16222,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 66
   m_MinHeight: -1
-  m_PreferredWidth: 66
+  m_PreferredWidth: 88
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -16745,7 +16745,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 190
   m_MinHeight: -1
-  m_PreferredWidth: 190
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -17449,8 +17449,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 443027755}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.08}
-  m_AnchorMax: {x: 1, y: 0.48}
+  m_AnchorMin: {x: 0, y: 0.02}
+  m_AnchorMax: {x: 1, y: 0.56}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -17797,7 +17797,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 190
   m_MinHeight: -1
-  m_PreferredWidth: 190
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -18517,7 +18517,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 20, y: -18}
-  m_SizeDelta: {x: 230, y: 74}
+  m_SizeDelta: {x: 270, y: 102}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &733773239
 MonoBehaviour:
@@ -21383,7 +21383,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 190
   m_MinHeight: -1
-  m_PreferredWidth: 190
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -21909,7 +21909,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 22}
+  m_SizeDelta: {x: 200, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &874899809
 MonoBehaviour:
@@ -21927,7 +21927,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: 22
   m_PreferredWidth: -1
-  m_PreferredHeight: 22
+  m_PreferredHeight: 32
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -23012,7 +23012,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 390, y: 498}
+  m_SizeDelta: {x: 390, y: 530}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &916362785
 MonoBehaviour:
@@ -24144,7 +24144,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 66
   m_MinHeight: -1
-  m_PreferredWidth: 66
+  m_PreferredWidth: 88
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -28587,7 +28587,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 190
   m_MinHeight: -1
-  m_PreferredWidth: 190
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -28931,7 +28931,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 34}
+  m_SizeDelta: {x: 200, y: 51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1206062238
 MonoBehaviour:
@@ -28949,7 +28949,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: 34
   m_PreferredWidth: -1
-  m_PreferredHeight: 34
+  m_PreferredHeight: 51
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -29106,7 +29106,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: -1
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
@@ -29243,8 +29243,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 443027755}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.48}
-  m_AnchorMax: {x: 1, y: 0.94}
+  m_AnchorMin: {x: 0, y: 0.57}
+  m_AnchorMax: {x: 1, y: 0.96}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -30071,8 +30071,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1873487820}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.08}
-  m_AnchorMax: {x: 1, y: 0.48}
+  m_AnchorMin: {x: 0, y: 0.02}
+  m_AnchorMax: {x: 1, y: 0.56}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -36279,7 +36279,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 66
   m_MinHeight: -1
-  m_PreferredWidth: 66
+  m_PreferredWidth: 88
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -38372,7 +38372,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 34}
+  m_SizeDelta: {x: 200, y: 51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1380956243
 MonoBehaviour:
@@ -38390,7 +38390,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: 34
   m_PreferredWidth: -1
-  m_PreferredHeight: 34
+  m_PreferredHeight: 51
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -38639,8 +38639,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1873487820}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.48}
-  m_AnchorMax: {x: 1, y: 0.94}
+  m_AnchorMin: {x: 0, y: 0.57}
+  m_AnchorMax: {x: 1, y: 0.96}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -40728,8 +40728,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 167458331}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.48}
-  m_AnchorMax: {x: 1, y: 0.94}
+  m_AnchorMin: {x: 0, y: 0.57}
+  m_AnchorMax: {x: 1, y: 0.96}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -41882,8 +41882,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 167458331}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.08}
-  m_AnchorMax: {x: 1, y: 0.48}
+  m_AnchorMin: {x: 0, y: 0.02}
+  m_AnchorMax: {x: 1, y: 0.56}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -42855,7 +42855,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 66
   m_MinHeight: -1
-  m_PreferredWidth: 66
+  m_PreferredWidth: 88
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -43074,7 +43074,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 460, y: 445}
+  m_SizeDelta: {x: 600, y: 590}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1591855462
 MonoBehaviour:
@@ -44030,7 +44030,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: -1
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
@@ -44374,7 +44374,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 22}
+  m_SizeDelta: {x: 200, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1621075645
 MonoBehaviour:
@@ -44392,7 +44392,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: 22
   m_PreferredWidth: -1
-  m_PreferredHeight: 22
+  m_PreferredHeight: 32
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -44912,7 +44912,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: -1
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
@@ -45125,7 +45125,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 34}
+  m_SizeDelta: {x: 200, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1657332749
 MonoBehaviour:
@@ -45143,7 +45143,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: 34
   m_PreferredWidth: -1
-  m_PreferredHeight: 34
+  m_PreferredHeight: 60
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -46916,7 +46916,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 34}
+  m_SizeDelta: {x: 200, y: 51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1741662894
 MonoBehaviour:
@@ -46934,7 +46934,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: 34
   m_PreferredWidth: -1
-  m_PreferredHeight: 34
+  m_PreferredHeight: 51
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -49625,7 +49625,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: -1
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
@@ -49910,7 +49910,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 66
   m_MinHeight: -1
-  m_PreferredWidth: 66
+  m_PreferredWidth: 88
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -50467,7 +50467,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 64}
+  m_SizeDelta: {x: 100, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1873487821
 MonoBehaviour:
@@ -50513,9 +50513,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
   m_MinWidth: -1
-  m_MinHeight: 64
+  m_MinHeight: 96
   m_PreferredWidth: -1
-  m_PreferredHeight: 64
+  m_PreferredHeight: 96
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -54064,7 +54064,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 66
   m_MinHeight: -1
-  m_PreferredWidth: 66
+  m_PreferredWidth: 88
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -55508,7 +55508,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 190
   m_MinHeight: -1
-  m_PreferredWidth: 190
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1

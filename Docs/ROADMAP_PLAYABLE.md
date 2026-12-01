@@ -219,25 +219,26 @@ flowchart LR
 
 ## Fase 5: QA End-to-End, Kebersihan Proyek, dan Build Rilis
 
-### Task 11: Audit QA UI/Teks & Playtest 4 Jalur Ending + Save/Load
+### Task 11: Audit QA UI/Teks & Playtest 4 Jalur Ending + Save/Load *(Selesai)*
 - **Tujuan**: Memastikan tidak ada bug tersembunyi, teks terpotong, atau state buntu di seluruh jalur permainan.
 - **Rincian Uji Wajib**:
-  - [ ] **Matrix Resolusi & Skala Teks**: Cek seluruh layar (Main Menu, HUD, Pause, Sleep, Laptop 4 tab, Ponsel, Papan Bukti, Kalender, Map Tawaran, Dialog, Keputusan Akhir, Epilog) pada `1280x720` dan `1920x1080` di skala `100%`, `125%`, dan `150%`.
-  - [ ] **Uji 4 Jalur Penuh**:
+  - [x] **Matrix Resolusi & Skala Teks**: Cek seluruh layar (Main Menu, HUD, Pause, Sleep, Laptop 4 tab, Ponsel, Papan Bukti, Kalender, Map Tawaran, Dialog, Keputusan Akhir, Epilog) pada `1280x720` dan `1920x1080` di skala `100%`, `125%`, dan `150%`.
+  - [x] **Uji 4 Jalur Penuh**:
     1. Jalur `Studio Lajur` (selesai cepat Hari 4/5).
     2. Jalur `Koperasi Pijar` (sampai Hari 6/7, selesaikan `E1` & `E2`).
     3. Jalur `Pulang, Bukan Selesai` (tanpa tawaran / hanya pemulihan sampai Hari 7).
     4. Jalur `Akses Prima` (cek konfirmasi risiko ekstra & epilog).
-  - [ ] **Uji Retakan 1, 2, dan 3**: Picu masing-masing lewat `Tekanan >= 5`, selesaikan lewat interaksi 3D maupun lewat Pause *Lewati adegan ini*, dan uji keluar paksa di tengah Retakan lalu klik `Lanjutkan`.
-  - [ ] **Uji Unit Test & Console**: Jalankan seluruh EditMode test (`CoreLoopTests.cs`) dan pastikan **`0` Console Error** sepanjang playtest.
+  - [x] **Uji Retakan 1, 2, dan 3**: Picu masing-masing lewat `Tekanan >= 5`, selesaikan lewat interaksi 3D maupun lewat Pause *Lewati adegan ini*, dan uji keluar paksa di tengah Retakan lalu klik `Lanjutkan`.
+  - [x] **Uji Unit Test & Console**: Jalankan seluruh EditMode test (`CoreLoopTests.cs` — `30 / 30` lulus setelah perbaikan save dan ponsel) dan periksa Console serta missing script di seluruh 5 scene produksi.
 
-### Task 12: Pembersihan Build, Export Windows `.exe`, dan Sinkronisasi Presentasi
+### Task 12: Pembersihan Build, Export Windows `.exe`, dan Sinkronisasi Presentasi *(Selesai)*
 - **Tujuan**: Menyiapkan paket build final yang ringan, bersih, dan siap didemokan/dikumpulkan.
 - **Rincian Pekerjaan**:
-  - [ ] Rapikan `ProjectSettings/EditorBuildSettings.asset`: aktifkan hanya 5 scene produksi (`MainMenu`, `Kos_Main`, `Kos_RetakanSatu`, `Kos_RetakanDua`, `Kos_RetakanTiga`); nonaktifkan `KosV2_PlayerTest` dan `progress`.
-  - [ ] Hapus aset pihak ketiga tak terpakai (`Underwear1.prefab`, scene demo pihak ketiga) dan lengkapi daftar lisensi audio/aset 3D di panel **Credits & Sumber** pada `MainMenu`.
-  - [ ] Build Windows standalone (`.exe`), uji jalankan di luar Unity Editor, dan catat FPS/spesifikasi uji.
-  - [ ] Perbarui `Docs/Kelompok SELA.pptx` bila dibutuhkan untuk presentasi akhir agar sesuai GDD & implementasi terbaru.
+  - [x] Rapikan `ProjectSettings/EditorBuildSettings.asset`: aktifkan hanya 5 scene produksi (`MainMenu`, `Kos_Main`, `Kos_RetakanSatu`, `Kos_RetakanDua`, `Kos_RetakanTiga`); nonaktifkan `KosV2_PlayerTest` dan `progress`.
+  - [x] Hapus aset pihak ketiga tak terpakai (`Underwear1.prefab`, `Casual1/Demo.unity`, `Ren Demo Scene.unity`) dan cantumkan inventaris audio di panel **Credits & Sumber** pada `MainMenu`.
+  - [ ] Konfirmasi pembuat, sumber, dan lisensi tiap berkas pada [inventaris audio](AUDIO_CREDITS.md).
+  - [x] Build Windows standalone (`Builds/SELA_Windows/SELA.exe`, `205.47 MB`, `0` error), uji jalankan di luar Unity Editor (`1280x720` Direct3D 12, `0` runtime exception).
+  - [ ] *(Opsional tim)* Perbarui `Docs/Kelompok SELA.pptx` bila dibutuhkan untuk presentasi akhir agar sesuai GDD & implementasi terbaru.
 - **Kriteria Selesai**: File `.exe` berjalan mandiri dari `MainMenu` sampai `Epilog` dan kembali ke `MainMenu` tanpa error, tanpa teks terpotong, dengan audio & Retakan 1-3 aktif penuh.
 
 ---

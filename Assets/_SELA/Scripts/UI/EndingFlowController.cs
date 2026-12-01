@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 using TMPro;
 using SELA.Core;
 using SELA.Narrative;
@@ -29,6 +30,7 @@ namespace SELA.UI
 
         // Pages
         GameObject decisionPage;
+        CanvasGroup decisionControls;
         GameObject riskModal;
         GameObject epiloguePage;
         GameObject reflectionPage;
@@ -68,6 +70,7 @@ namespace SELA.UI
         bool showingReflection;
         bool subscribed;
         GamePhase lastShownPhase = GamePhase.FreeRoam;
+        GameObject lastFocusedControl;
 
         void Awake()
         {
@@ -79,6 +82,11 @@ namespace SELA.UI
             Instance = this;
             BuildUiHierarchy();
             rootOverlay.SetActive(false);
+        }
+
+        void OnEnable()
+        {
+            TrySubscribe();
         }
 
         void Start()
@@ -100,7 +108,7 @@ namespace SELA.UI
         void HandleTextScaleChanged()
         {
             if (rootOverlay != null)
-                SelaUiTheme.ApplyTextScaleToHierarchy(rootOverlay.transform, maxScaleCap: 1.32f);
+                SelaUiTheme.ApplyTextScaleToHierarchy(rootOverlay.transform);
         }
 
         void Update()
@@ -108,7 +116,19 @@ namespace SELA.UI
             if (!subscribed)
                 TrySubscribe();
 
+            var ctrl = GameLoopController.Instance;
+            if (ctrl != null && ctrl.State != null && ctrl.State.phase != lastShownPhase)
+                HandleStateChanged(ctrl.State);
+
             if (!isShowing) return;
+
+            var selected = EventSystem.current?.currentSelectedGameObject;
+            if (selected != lastFocusedControl)
+            {
+                lastFocusedControl = selected;
+                if (selected != null && selected.TryGetComponent<Selectable>(out var control))
+                    SelaUiTheme.RevealControl(control);
+            }
 
             var kb = Keyboard.current;
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
@@ -116,7 +136,7 @@ namespace SELA.UI
                 if (riskModal != null && riskModal.activeSelf)
                 {
                     PlayClick();
-                    riskModal.SetActive(false);
+                    ShowRiskModal(false);
                 }
                 else if (lastShownPhase == GamePhase.FinalDecision)
                 {
@@ -146,8 +166,9 @@ namespace SELA.UI
                 showingReflection = false;
                 OpenOverlay(fadeIn: newlyEntered);
                 ShowSubPage(decisionPage);
-                if (riskModal != null) riskModal.SetActive(false);
+                ShowRiskModal(false);
                 RefreshDecisionUi(state);
+                EnsurePageFocus(decisionPage);
             }
             else if (state.phase == GamePhase.Epilogue)
             {
@@ -157,6 +178,7 @@ namespace SELA.UI
                 OpenOverlay(fadeIn: newlyEntered);
                 ShowSubPage(showingReflection ? reflectionPage : epiloguePage);
                 RefreshEpilogueAndReflectionUi(state);
+                EnsurePageFocus(showingReflection ? reflectionPage : epiloguePage);
             }
             else if (isShowing)
             {
@@ -188,8 +210,9 @@ namespace SELA.UI
         {
             isShowing = false;
             showingReflection = false;
-            if (riskModal != null) riskModal.SetActive(false);
+            ShowRiskModal(false);
             if (rootOverlay != null) rootOverlay.SetActive(false);
+            SelaUiTheme.FocusControl(null);
 
             if (!PauseMenuController.IsPaused && !SleepMenuController.IsOpen && !CoreLoopDebugUI.IsPanelOpen)
             {
@@ -204,6 +227,26 @@ namespace SELA.UI
             if (decisionPage != null) decisionPage.SetActive(activePage == decisionPage);
             if (epiloguePage != null) epiloguePage.SetActive(activePage == epiloguePage);
             if (reflectionPage != null) reflectionPage.SetActive(activePage == reflectionPage);
+        }
+
+        void EnsurePageFocus(GameObject page)
+        {
+            var selected = EventSystem.current?.currentSelectedGameObject;
+            if (selected != null && selected.transform.IsChildOf(page.transform) &&
+                selected.TryGetComponent<Selectable>(out var control) && control.IsInteractable()) return;
+
+            SelaUiTheme.FocusControl(null, page.transform);
+        }
+
+        void ShowRiskModal(bool open)
+        {
+            if (riskModal == null || riskModal.activeSelf == open) return;
+
+            decisionControls.interactable = !open;
+            decisionControls.blocksRaycasts = !open;
+            riskModal.SetActive(open);
+            if (open) SelaUiTheme.FocusControl(null, riskModal.transform);
+            else SelaUiTheme.FocusControl(btnConfirmDecision, decisionPage.transform);
         }
 
         IEnumerator FadeCanvasGroup(CanvasGroup cg, float from, float to, float duration)
@@ -279,7 +322,9 @@ namespace SELA.UI
 
             if (decisionStatusText != null)
             {
-                if (isRisky)
+                if (GameLoopController.Instance?.Engine.HasSaveFailure == true)
+                    decisionStatusText.text = SelaUiTheme.SaveWarningText;
+                else if (isRisky)
                     decisionStatusText.text = "Menekan 'Kunci Keputusan' akan membuka konfirmasi risiko Akses Prima.";
                 else if (readyToConfirm)
                     decisionStatusText.text = "Pilihan dan catatan batas siap dikunci.";
@@ -292,7 +337,7 @@ namespace SELA.UI
         {
             if (epilogueTitle != null) epilogueTitle.text = NarrativeContent.GetEpilogueTitle(state);
             if (epilogueMeta != null)
-                epilogueMeta.text = $"Selesai pada Hari {state.day} ({state.FormattedTime})  ·  Bukti: E0 {(state.hasE0 ? "✓" : "–")}  ·  E1 {(state.hasE1 ? "✓" : "–")}  ·  E2 {(state.hasE2 ? "✓" : "–")}";
+                epilogueMeta.text = $"Selesai pada Hari {state.day} ({state.FormattedTime})  ·  Bukti: E0 {(state.hasE0 ? "(Ada)" : "(-)")}  ·  E1 {(state.hasE1 ? "(Ada)" : "(-)")}  ·  E2 {(state.hasE2 ? "(Ada)" : "(-)")}";
             if (epilogueBody != null) epilogueBody.text = NarrativeContent.GetEpilogueBody(state);
 
             int verifiedCount = (state.GetVerification(CompanyId.StudioLajur).isVerified ? 1 : 0) +
@@ -333,7 +378,7 @@ namespace SELA.UI
         static void StyleNoteButton(Button btn, TMP_Text lbl, string text, bool selected)
         {
             if (btn == null || lbl == null) return;
-            lbl.text = selected ? $"[✓]  {text}" : $"[  ]  {text}";
+            lbl.text = selected ? $"[x]  {text}" : $"[ ]  {text}";
             var img = btn.GetComponent<Image>();
             if (img != null)
                 img.color = selected ? SelaUiTheme.SageSoft : SelaUiTheme.PaperCream;
@@ -372,7 +417,7 @@ namespace SELA.UI
 
             if (ctrl.State.offerChoice == OfferChoice.AksesPrima)
             {
-                if (riskModal != null) riskModal.SetActive(true);
+                ShowRiskModal(true);
                 return;
             }
             ctrl.Engine.ConfirmFinalDecision();
@@ -383,7 +428,7 @@ namespace SELA.UI
             PlayClick();
             var ctrl = GameLoopController.Instance;
             if (ctrl == null || ctrl.Engine == null) return;
-            if (riskModal != null) riskModal.SetActive(false);
+            ShowRiskModal(false);
             ctrl.Engine.SetDecisionNote(DecisionNoteType.RiskyOfferAcknowledged);
             ctrl.Engine.ConfirmFinalDecision();
         }
@@ -403,6 +448,7 @@ namespace SELA.UI
             ShowSubPage(reflectionPage);
             if (GameLoopController.Instance != null && GameLoopController.Instance.State != null)
                 RefreshEpilogueAndReflectionUi(GameLoopController.Instance.State);
+            EnsurePageFocus(reflectionPage);
             if (rootGroup != null)
             {
                 StopAllCoroutines();
@@ -415,6 +461,7 @@ namespace SELA.UI
             PlayClick();
             showingReflection = false;
             ShowSubPage(epiloguePage);
+            EnsurePageFocus(epiloguePage);
         }
 
         void OnReloadBeforeDecisionClicked()
@@ -422,13 +469,12 @@ namespace SELA.UI
             PlayClick();
             var ctrl = GameLoopController.Instance;
             if (ctrl != null && ctrl.Engine != null)
-                ctrl.Engine.LoadAutosave(true);
+                ctrl.Engine.ReviewPreviousDecision();
         }
 
         void OnRestartNewGameClicked()
         {
             PlayClick();
-            CoreLoopDebugUI.ResetUnreadPhoneTracking();
             var ctrl = GameLoopController.Instance;
             if (ctrl != null && ctrl.Engine != null)
                 ctrl.Engine.StartNewGame(true);
@@ -561,8 +607,9 @@ namespace SELA.UI
 
         void BuildDecisionPage(Transform parent)
         {
-            var cardRt = CreateCenteredLetterCard("FinalDecisionCard", parent, 940f, 860f);
+            var cardRt = CreateCenteredLetterCard("FinalDecisionCard", parent, 940f, 760f);
             decisionPage = cardRt.gameObject;
+            decisionControls = decisionPage.AddComponent<CanvasGroup>();
 
             SelaUiTheme.CreateText("Tag", cardRt, "KEPUTUSAN AKHIR  ·  KAMAR 07", 14f, SelaUiTheme.Terracotta, FontStyles.Bold);
             SelaUiTheme.CreateText("Title", cardRt, "Tentukan Langkahmu Selanjutnya", 28f, SelaUiTheme.InkDark, FontStyles.Bold);
@@ -615,11 +662,16 @@ namespace SELA.UI
             decisionStatusText = SelaUiTheme.CreateText("StatusText", cardRt, "", 15f, SelaUiTheme.MutedInk);
 
             var footer = SelaUiTheme.CreateUIObject("FooterButtons", cardRt);
+            var footerLe = footer.AddComponent<LayoutElement>();
+            footerLe.minHeight = 52f;
+            footerLe.preferredHeight = 54f;
+            footerLe.flexibleHeight = 0f;
             var hlg = footer.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 14f;
             hlg.childControlWidth = true;
             hlg.childControlHeight = true;
             hlg.childForceExpandWidth = true;
+            hlg.childForceExpandHeight = true;
 
             btnReviewAgain = SelaUiTheme.CreateButton("BtnReview", footer.transform, "Tinjau Lagi [Esc]", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 17f, 52f);
             btnReviewAgain.onClick.AddListener(OnReviewAgainClicked);
@@ -665,9 +717,9 @@ namespace SELA.UI
             hlg.childForceExpandWidth = true;
 
             var cancelBtn = SelaUiTheme.CreateButton("CancelRiskBtn", row.transform, "Batal, Tinjau Lagi", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 16f, 48f);
-            cancelBtn.onClick.AddListener(() => { PlayClick(); riskModal.SetActive(false); });
+            cancelBtn.onClick.AddListener(() => { PlayClick(); ShowRiskModal(false); });
 
-            var okBtn = SelaUiTheme.CreateButton("ConfirmRiskBtn", row.transform, "Saya Paham Risikonya, Kunci", SelaUiTheme.WarningBrick, SelaUiTheme.CardPaper, 16f, 48f);
+            var okBtn = SelaUiTheme.CreateButton("ConfirmRiskBtn", row.transform, "Saya Paham, Kunci", SelaUiTheme.WarningBrick, SelaUiTheme.CardPaper, 16f, 52f);
             okBtn.onClick.AddListener(OnConfirmRiskyModalClicked);
 
             riskModal.SetActive(false);
@@ -675,7 +727,7 @@ namespace SELA.UI
 
         void BuildEpiloguePage(Transform parent)
         {
-            var cardRt = CreateCenteredLetterCard("EpilogueCard", parent, 920f, 820f);
+            var cardRt = CreateCenteredLetterCard("EpilogueCard", parent, 920f, 660f);
             epiloguePage = cardRt.gameObject;
 
             SelaUiTheme.CreateText("Tag", cardRt, "EPILOG  ·  HARI 8", 14f, SelaUiTheme.Terracotta, FontStyles.Bold);
@@ -685,16 +737,16 @@ namespace SELA.UI
             var content = CreateScrollBody(cardRt);
             var letterBox = SelaUiTheme.CreatePanel("LetterSurface", content, SelaUiTheme.PaperCream, withGrain: true);
             var lVlg = letterBox.gameObject.AddComponent<VerticalLayoutGroup>();
-            lVlg.padding = new RectOffset(26, 26, 22, 22);
-            epilogueBody = SelaUiTheme.CreateText("EpilogueBody", letterBox.transform, "", 18f, SelaUiTheme.InkDark);
+            lVlg.padding = new RectOffset(28, 28, 24, 24);
+            epilogueBody = SelaUiTheme.CreateText("EpilogueBody", letterBox.transform, "", 19f, SelaUiTheme.InkDark);
 
-            var nextBtn = SelaUiTheme.CreateButton("NextToReflectionBtn", cardRt, "Lanjut ke Refleksi & Catatan →", SelaUiTheme.SlateAccent, SelaUiTheme.CardPaper, 18f, 54f);
+            var nextBtn = SelaUiTheme.CreateButton("NextToReflectionBtn", cardRt, "Lanjut ke Refleksi & Catatan  >", SelaUiTheme.SlateAccent, SelaUiTheme.CardPaper, 18f, 54f);
             nextBtn.onClick.AddListener(OnOpenReflectionClicked);
         }
 
         void BuildReflectionPage(Transform parent)
         {
-            var cardRt = CreateCenteredLetterCard("ReflectionCard", parent, 920f, 820f);
+            var cardRt = CreateCenteredLetterCard("ReflectionCard", parent, 920f, 680f);
             reflectionPage = cardRt.gameObject;
 
             SelaUiTheme.CreateText("Tag", cardRt, "REFLEKSI & BANTUAN  ·  SELA", 14f, SelaUiTheme.SageGreen, FontStyles.Bold);
@@ -718,16 +770,22 @@ namespace SELA.UI
             reflectionSupportText = SelaUiTheme.CreateText("Support", helpBox.transform, "", 16f, SelaUiTheme.InkDark);
 
             var footer = SelaUiTheme.CreateUIObject("ReflectionActions", cardRt);
+            var footerLe = footer.AddComponent<LayoutElement>();
+            footerLe.minHeight = 74f;
+            footerLe.preferredHeight = 74f;
+            footerLe.flexibleHeight = 0f;
             var hlg = footer.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 12f;
             hlg.childControlWidth = true;
             hlg.childControlHeight = true;
             hlg.childForceExpandWidth = true;
+            hlg.childForceExpandHeight = true;
 
-            var backBtn = SelaUiTheme.CreateButton("BackEpilogueBtn", footer.transform, "← Baca Epilog", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 15f, 50f);
+            var backBtn = SelaUiTheme.CreateButton("BackEpilogueBtn", footer.transform, "< Baca Epilog", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 15f, 50f);
             backBtn.onClick.AddListener(OnBackToEpilogueClicked);
 
             var reviewBtn = SelaUiTheme.CreateButton("ReloadLastBtn", footer.transform, "Tinjau Keputusan Terakhir", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 15f, 50f);
+            reviewBtn.GetComponent<LayoutElement>().minWidth = 245f;
             reviewBtn.onClick.AddListener(OnReloadBeforeDecisionClicked);
 
             var restartBtn = SelaUiTheme.CreateButton("NewGameBtn", footer.transform, "Mulai Baru", SelaUiTheme.Terracotta, SelaUiTheme.CardPaper, 15f, 50f);

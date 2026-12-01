@@ -101,6 +101,12 @@ namespace SELA.Core
         Epilogue = 4
     }
 
+    public enum PhoneContact
+    {
+        Mother,
+        Dita
+    }
+
     public enum SleepTarget
     {
         UntilNoon = 0,    // Tidur sampai Siang (12:00)

@@ -46,8 +46,8 @@ namespace SELA.UI
         [Header("Settings Controls")]
         [SerializeField] UnityEngine.UI.Slider masterVolumeSlider;
         [SerializeField] TMP_Text masterVolumeValue;
-        [SerializeField] UnityEngine.UI.Slider bgmVolumeSlider;   // <-- TAMBAHKAN INI
-        [SerializeField] TMP_Text bgmVolumeValue;   
+        [SerializeField] UnityEngine.UI.Slider bgmVolumeSlider;
+        [SerializeField] TMP_Text bgmVolumeValue;
         [SerializeField] UnityEngine.UI.Slider ambienceVolumeSlider;
         [SerializeField] TMP_Text ambienceVolumeValue;
         [SerializeField] UnityEngine.UI.Slider effectsVolumeSlider;
@@ -74,6 +74,7 @@ namespace SELA.UI
         SaveSystem saveSystem;
         bool isTransitioning;
         GameObject contentNoticePanel;
+        CanvasGroup menuControls;
         TMP_Text noticeScaleBtnLabel;
         TMP_Text noticeMotionBtnLabel;
         TMP_Text noticeAtmoBtnLabel;
@@ -82,6 +83,12 @@ namespace SELA.UI
         {
             saveSystem = new SaveSystem();
             GameSettings.ApplyAudio();
+            if (newGameButton != null)
+            {
+                var menuColumn = newGameButton.transform.parent.gameObject;
+                menuControls = menuColumn.GetComponent<CanvasGroup>();
+                if (menuControls == null) menuControls = menuColumn.AddComponent<CanvasGroup>();
+            }
 
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -93,8 +100,8 @@ namespace SELA.UI
 
         void Start()
         {
-            CloseAllSubPanels();
             RefreshSaveStateUI();
+            CloseAllSubPanels();
             SyncSettingsUI();
             GameSettings.ApplyMixer(mainMixer);
             GameSettings.OnTextScaleChanged += HandleTextScaleChanged;
@@ -115,7 +122,7 @@ namespace SELA.UI
 
         void HandleTextScaleChanged()
         {
-            SelaUiTheme.ApplyTextScaleToHierarchy(transform, maxScaleCap: 1.32f);
+            SelaUiTheme.ApplyTextScaleToHierarchy(transform);
         }
 
 
@@ -298,7 +305,7 @@ namespace SELA.UI
             cardRt.anchorMin = new Vector2(0.5f, 0.5f);
             cardRt.anchorMax = new Vector2(0.5f, 0.5f);
             cardRt.pivot = new Vector2(0.5f, 0.5f);
-            cardRt.sizeDelta = new Vector2(680f, 0f);
+            cardRt.sizeDelta = new Vector2(760f, 0f);
 
             var outline = card.gameObject.AddComponent<UnityEngine.UI.Outline>();
             outline.effectColor = new Color(0.18f, 0.23f, 0.20f, 0.35f);
@@ -330,7 +337,7 @@ namespace SELA.UI
             rowHlg.childControlHeight = true;
             rowHlg.childForceExpandWidth = true;
 
-            var btnScale = SelaUiTheme.CreateButton("QuickScaleBtn", optsRow.transform, "Skala Teks: 100%", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 14f, 40f);
+            var btnScale = SelaUiTheme.CreateButton("QuickScaleBtn", optsRow.transform, "Ukuran Teks: 100%", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 14f, 48f);
             noticeScaleBtnLabel = btnScale.GetComponentInChildren<TMP_Text>(true);
             btnScale.onClick.AddListener(() =>
             {
@@ -340,7 +347,7 @@ namespace SELA.UI
                 RefreshContentNoticeLabels();
             });
 
-            var btnMotion = SelaUiTheme.CreateButton("QuickMotionBtn", optsRow.transform, "Kurangi Gerak: Mati", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 14f, 40f);
+            var btnMotion = SelaUiTheme.CreateButton("QuickMotionBtn", optsRow.transform, "Gerak Kamera: Normal", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 14f, 48f);
             noticeMotionBtnLabel = btnMotion.GetComponentInChildren<TMP_Text>(true);
             btnMotion.onClick.AddListener(() =>
             {
@@ -350,7 +357,7 @@ namespace SELA.UI
                 RefreshContentNoticeLabels();
             });
 
-            var btnAtmo = SelaUiTheme.CreateButton("QuickAtmoBtn", optsRow.transform, "Atmosfer Ringan: Mati", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 14f, 40f);
+            var btnAtmo = SelaUiTheme.CreateButton("QuickAtmoBtn", optsRow.transform, "Atmosfer: Normal", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 14f, 48f);
             noticeAtmoBtnLabel = btnAtmo.GetComponentInChildren<TMP_Text>(true);
             btnAtmo.onClick.AddListener(() =>
             {
@@ -383,17 +390,17 @@ namespace SELA.UI
             if (fadeOverlay != null)
                 fadeOverlay.transform.SetAsLastSibling();
 
-            SelaUiTheme.ApplyTextScaleToHierarchy(contentNoticePanel.transform, maxScaleCap: 1.32f);
+            SelaUiTheme.ApplyTextScaleToHierarchy(contentNoticePanel.transform);
         }
 
         void RefreshContentNoticeLabels()
         {
             if (noticeScaleBtnLabel != null)
-                noticeScaleBtnLabel.text = $"Skala Teks: {Mathf.RoundToInt(GameSettings.TextScaleMultiplier * 100f)}%";
+                noticeScaleBtnLabel.text = $"Ukuran Teks: {Mathf.RoundToInt(GameSettings.TextScaleMultiplier * 100f)}%";
             if (noticeMotionBtnLabel != null)
-                noticeMotionBtnLabel.text = $"Kurangi Gerak: {(GameSettings.ReduceMotion ? "Aktif" : "Mati")}";
+                noticeMotionBtnLabel.text = $"Gerak Kamera: {(GameSettings.ReduceMotion ? "Kurangi" : "Normal")}";
             if (noticeAtmoBtnLabel != null)
-                noticeAtmoBtnLabel.text = $"Atmosfer Ringan: {(GameSettings.LowAtmosphere ? "Aktif" : "Mati")}";
+                noticeAtmoBtnLabel.text = $"Atmosfer: {(GameSettings.LowAtmosphere ? "Tenang" : "Normal")}";
         }
 
         public void OnContinueClicked()
@@ -469,12 +476,26 @@ namespace SELA.UI
 
         public void ShowOnlyPanel(GameObject panelToOpen)
         {
-            CloseAllSubPanels();
-            if (panelToOpen != null)
-                panelToOpen.SetActive(true);
+            if (panelToOpen == null)
+            {
+                CloseAllSubPanels();
+                return;
+            }
+
+            HideSubPanels();
+            if (menuControls != null) menuControls.interactable = false;
+            panelToOpen.SetActive(true);
+            SelaUiTheme.FocusControl(null, panelToOpen.transform);
         }
 
         public void CloseAllSubPanels()
+        {
+            HideSubPanels();
+            if (menuControls != null) menuControls.interactable = true;
+            SelaUiTheme.FocusControl(continueButton != null && continueButton.IsInteractable() ? continueButton : newGameButton);
+        }
+
+        void HideSubPanels()
         {
             if (loadPanel) loadPanel.SetActive(false);
             if (settingsPanel) settingsPanel.SetActive(false);

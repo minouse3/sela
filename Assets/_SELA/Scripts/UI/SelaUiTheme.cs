@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 
@@ -11,6 +12,8 @@ namespace SELA.UI
     /// </summary>
     public static class SelaUiTheme
     {
+        public const string SaveWarningText = "Progres terbaru belum tersimpan. Periksa penyimpanan sebelum keluar.";
+
         public static readonly Color PaperCream = new Color32(240, 230, 210, 255);      // #F0E6D2
         public static readonly Color CardPaper = new Color32(248, 241, 227, 255);       // #F8F1E3
         public static readonly Color CardBorder = new Color32(189, 178, 155, 255);      // #BDB29B
@@ -67,10 +70,10 @@ namespace SELA.UI
             return cachedPaperGrainSprite;
         }
 
-        public static void ApplyTextScaleToHierarchy(Transform root, float maxScaleCap = 1.38f)
+        public static void ApplyTextScaleToHierarchy(Transform root)
         {
             if (root == null) return;
-            float factor = Mathf.Min(GameSettings.TextScaleMultiplier, maxScaleCap);
+            float factor = GameSettings.TextScaleMultiplier;
             var texts = root.GetComponentsInChildren<TMP_Text>(true);
             for (int i = 0; i < texts.Length; i++)
             {
@@ -82,11 +85,52 @@ namespace SELA.UI
                     baseSize = txt.fontSize;
                     BaseFontSizes[id] = baseSize;
                 }
-                txt.fontSize = Mathf.Round(baseSize * factor);
+                txt.fontSize = baseSize * factor;
             }
 
             if (root is RectTransform rt)
                 LayoutRebuilder.ForceRebuildLayoutImmediate(rt);
+        }
+
+        public static void FocusControl(Selectable preferred, Transform scope = null)
+        {
+            var events = EventSystem.current;
+            if (events == null) return;
+
+            if (preferred != null && preferred.IsActive() && preferred.IsInteractable())
+            {
+                events.SetSelectedGameObject(preferred.gameObject);
+                return;
+            }
+
+            if (scope != null)
+            {
+                foreach (var control in scope.GetComponentsInChildren<Selectable>())
+                {
+                    if (!control.IsActive() || !control.IsInteractable() ||
+                        control.navigation.mode == Navigation.Mode.None) continue;
+                    events.SetSelectedGameObject(control.gameObject);
+                    return;
+                }
+            }
+            events.SetSelectedGameObject(null);
+        }
+
+        public static void RevealControl(Selectable control)
+        {
+            var scroll = control.GetComponentInParent<ScrollRect>();
+            if (scroll == null || !scroll.vertical || scroll.viewport == null || scroll.content == null) return;
+
+            var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, control.transform);
+            var viewport = scroll.viewport.rect;
+            float contentHeight = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, scroll.content).size.y;
+            float scrollableHeight = contentHeight - viewport.height;
+            if (scrollableHeight <= 0f) return;
+
+            float offset = bounds.min.y < viewport.yMin ? viewport.yMin - bounds.min.y :
+                           Mathf.Min(0f, viewport.yMax - bounds.max.y);
+            if (offset != 0f)
+                scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition - offset / scrollableHeight);
         }
 
         public static void ApplyPaperGrainIfPlain(Image img)

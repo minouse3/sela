@@ -38,6 +38,7 @@ namespace SELA.Core
         public SaveSystem Save { get; }
         public string LastStatusMessage { get; private set; } = "";
         public SaveOperationResult LastSaveResult { get; private set; }
+        public bool HasSaveFailure => !LastSaveResult.Success && !string.IsNullOrEmpty(LastSaveResult.Message);
 
         public event Action<GameState> OnStateChanged;
         public event Action<ActivityRequest, ActivityExecutionResult> OnActivityResolved;
@@ -62,9 +63,9 @@ namespace SELA.Core
             LastStatusMessage = "Hari 1 dimulai.";
             if (saveInitialCheckpoints)
             {
-                Save.SaveDayStartCheckpoint(State);
-                LastSaveResult = Save.SaveAutosave(State);
+                SaveDayStart();
             }
+            else LastSaveResult = default;
             OnDayStarted?.Invoke(State.day, State);
             NotifyStateChanged();
         }
@@ -76,6 +77,7 @@ namespace SELA.Core
             {
                 State = result.State;
                 LastStatusMessage = result.Message;
+                LastSaveResult = default;
                 NotifyStateChanged();
             }
             else
@@ -266,11 +268,11 @@ namespace SELA.Core
             exec.Summary = $"{ActivitySystem.GetActivityTitle(request)} selesai ({State.FormattedTime} · {State.session}).{extraNotes}";
             LastStatusMessage = exec.Summary;
 
-            // 4. FinalPrep opens FinalDecision immediately (saving pre-finalization checkpoint first).
+            // 4. Save the open decision so Continue can return to it.
             if (request.Type == ActivityType.FinalPrep)
             {
-                LastSaveResult = Save.SaveAutosave(State);
                 State.phase = GamePhase.FinalDecision;
+                LastSaveResult = Save.SaveAutosave(State);
                 exec.OpenedFinalDecision = true;
                 OnActivityResolved?.Invoke(request, exec);
                 OnFinalDecisionOpened?.Invoke(State);
@@ -278,16 +280,14 @@ namespace SELA.Core
                 return exec;
             }
 
-            // 5. Save stable checkpoint BEFORE Rift/Jeda so quitting mid-Rift never erases completed work/interviews.
-            LastSaveResult = Save.SaveAutosave(State);
-
-            // 6. Option B: Check Pressure-Driven Retakan Ruang (Tekanan >= 5, unlocked by Day 1/3/5, max 1/day).
+            // Persist the completed activity and the pending scene in the same save.
             int eligibleRift = ActivitySystem.GetEligiblePressureRift(State, State.pressure);
             if (eligibleRift > 0)
             {
                 State.phase = GamePhase.InRift;
                 State.activeRiftIndex = eligibleRift;
                 State.riftTriggeredToday = true;
+                LastSaveResult = Save.SaveAutosave(State);
                 exec.TriggeredRift = eligibleRift;
                 LastStatusMessage += $" Tekanan mencapai {State.pressure} — Retakan Ruang {eligibleRift} dimulai!";
                 OnActivityResolved?.Invoke(request, exec);
@@ -300,6 +300,7 @@ namespace SELA.Core
             if (State.pressure >= GameState.MaxPressure && !State.jedaTriggeredToday)
             {
                 State.phase = GamePhase.AwaitingJeda;
+                LastSaveResult = Save.SaveAutosave(State);
                 exec.TriggeredJeda = true;
                 OnActivityResolved?.Invoke(request, exec);
                 OnJedaRequired?.Invoke(State);
@@ -307,6 +308,7 @@ namespace SELA.Core
                 return exec;
             }
 
+            LastSaveResult = Save.SaveAutosave(State);
             OnActivityResolved?.Invoke(request, exec);
             NotifyStateChanged();
             return exec;
@@ -378,8 +380,8 @@ namespace SELA.Core
             // Day 7 overnight sleep opens FinalDecision directly.
             if (preview.OpensFinalDecision)
             {
-                LastSaveResult = Save.SaveAutosave(State);
                 State.phase = GamePhase.FinalDecision;
+                LastSaveResult = Save.SaveAutosave(State);
                 res.OpenedFinalDecision = true;
                 res.WakeCaption = $"Hari {State.day} · Keputusan Akhir";
                 res.Summary = $"Hari {State.day} · {State.FormattedTime}. Tentukan keputusan akhir Raka.";
@@ -426,8 +428,7 @@ namespace SELA.Core
                 State.riftTriggeredToday = false;
                 State.isDeskTidy = false;
 
-                Save.SaveDayStartCheckpoint(State);
-                LastSaveResult = Save.SaveAutosave(State);
+                SaveDayStart();
 
                 res.AdvancedDay = true;
                 res.WakeCaption = $"Hari {State.day}  ·  08:00  ·  Pagi";
@@ -475,8 +476,19 @@ namespace SELA.Core
 
         public bool MarkOpeningMotherMessageRead()
         {
-            if (State == null || State.readOpeningMotherMessage) return false;
-            State.readOpeningMotherMessage = true;
+            return MarkPhoneMessagesRead(PhoneContact.Mother, GameState.MinDay);
+        }
+
+        public bool MarkPhoneThreadRead(PhoneContact contact)
+        {
+            return MarkPhoneMessagesRead(contact, State.day);
+        }
+
+        bool MarkPhoneMessagesRead(PhoneContact contact, int throughDay)
+        {
+            if (State.phase != GamePhase.FreeRoam || !State.MarkPhoneMessagesRead(contact, throughDay))
+                return false;
+
             AutosaveIfStable();
             NotifyStateChanged();
             return true;
@@ -578,6 +590,7 @@ namespace SELA.Core
             {
                 State.phase = GamePhase.FreeRoam;
                 LastStatusMessage = "Kembali meninjau tawaran sebelum mengunci keputusan.";
+                AutosaveIfStable();
                 NotifyStateChanged();
             }
         }
@@ -608,21 +621,40 @@ namespace SELA.Core
             return true;
         }
 
+        public void ReviewPreviousDecision()
+        {
+            if (State.phase != GamePhase.Epilogue) return;
+
+            State.phase = GamePhase.FinalDecision;
+            State.ending = EndingType.None;
+            LastStatusMessage = "Kembali ke keputusan terakhir.";
+            AutosaveIfStable();
+            NotifyStateChanged();
+        }
+
+        public bool RetryAutosave()
+        {
+            if (State.phase == GamePhase.Epilogue) return false;
+
+            LastSaveResult = Save.SaveAutosave(State);
+            NotifyStateChanged();
+            return LastSaveResult.Success;
+        }
+
         // --- Internal Helpers ---
 
         void AutosaveIfStable()
         {
-            if (State.phase == GamePhase.FreeRoam)
-            {
+            if (State.phase == GamePhase.FreeRoam || State.phase == GamePhase.FinalDecision)
                 LastSaveResult = Save.SaveAutosave(State);
-            }
-            else if (State.phase == GamePhase.FinalDecision)
-            {
-                // Persist offerChoice / decisionNote changes while keeping reloadable FreeRoam state.
-                var snapshot = State.Clone();
-                snapshot.phase = GamePhase.FreeRoam;
-                LastSaveResult = Save.SaveAutosave(snapshot);
-            }
+        }
+
+        void SaveDayStart()
+        {
+            var checkpoint = Save.SaveDayStartCheckpoint(State);
+            LastSaveResult = Save.SaveAutosave(State);
+            if (LastSaveResult.Success && !checkpoint.Success)
+                LastSaveResult = checkpoint;
         }
 
         void NotifyStateChanged()

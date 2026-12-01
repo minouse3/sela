@@ -113,7 +113,7 @@ namespace SELA.UI
 
         void HandleTextScaleChanged()
         {
-            SelaUiTheme.ApplyTextScaleToHierarchy(transform, maxScaleCap: 1.32f);
+            SelaUiTheme.ApplyTextScaleToHierarchy(transform);
         }
 
         void Update()
@@ -189,6 +189,7 @@ namespace SELA.UI
             PlayClick();
             IsLogOpen = true;
             mainPausePanel.SetActive(false);
+            SelaUiTheme.FocusControl(null);
         }
 
         internal void CloseLog()
@@ -196,6 +197,7 @@ namespace SELA.UI
             PlayClick();
             IsLogOpen = false;
             mainPausePanel.SetActive(true);
+            SelaUiTheme.FocusControl(resumeButton);
         }
 
         void BindSettings()
@@ -254,6 +256,7 @@ namespace SELA.UI
 
             RefreshDynamicState();
             SyncSettingsUI();
+            SelaUiTheme.FocusControl(resumeButton);
         }
 
         public void Resume()
@@ -267,6 +270,8 @@ namespace SELA.UI
 
             if (rootOverlay != null) rootOverlay.SetActive(false);
             if (settingsPanel != null) settingsPanel.SetActive(false);
+            if (SleepMenuController.IsOpen) SleepMenuController.Instance?.FocusOptions();
+            else SelaUiTheme.FocusControl(null);
 
             PlayerInteractor.Blocked = wasBlockedBeforePause;
             Cursor.lockState = wasBlockedBeforePause ? prevCursorLock : CursorLockMode.Locked;
@@ -278,6 +283,7 @@ namespace SELA.UI
             SyncSettingsUI();
             if (mainPausePanel != null) mainPausePanel.SetActive(false);
             if (settingsPanel != null) settingsPanel.SetActive(true);
+            SelaUiTheme.FocusControl(masterVolumeSlider);
         }
 
         public void CloseSettings()
@@ -286,6 +292,7 @@ namespace SELA.UI
             if (settingsPanel != null) settingsPanel.SetActive(false);
             if (mainPausePanel != null) mainPausePanel.SetActive(true);
             RefreshDynamicState();
+            SelaUiTheme.FocusControl(settingsButton);
         }
 
         void RefreshDynamicState()

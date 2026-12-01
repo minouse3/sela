@@ -152,7 +152,6 @@ public class GameLoopController : MonoBehaviour
 
         if (boot == BootLoadMode.NewGame)
         {
-            CoreLoopDebugUI.ResetUnreadPhoneTracking();
             Engine.StartNewGame(saveInitialCheckpoints: true);
         }
         else if (boot == BootLoadMode.ContinueAutosave && Engine.Save.HasAnySave())
@@ -171,6 +170,11 @@ public class GameLoopController : MonoBehaviour
             Engine.State.riftTriggeredToday = true;
             Engine.ResolveRift(skippedViaHelp: completedSkipped);
             StartCoroutine(ShowPostRiftNotice(completedSkipped));
+        }
+        else if (State.phase == GamePhase.InRift)
+        {
+            screenFadeAlpha = 1f;
+            if (TryLaunchRiftScene(State.activeRiftIndex)) return;
         }
 
         fadeTex = RiftSceneGuard.CreateBackdropTexture();
@@ -238,6 +242,8 @@ public class GameLoopController : MonoBehaviour
         string sceneName = GetRiftSceneName(riftIndex);
         if (string.IsNullOrEmpty(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName))
             return false;
+        if (Engine.HasSaveFailure && !Engine.RetryAutosave())
+            return false;
 
         IsLoadingRiftScene = true;
         StartCoroutine(TransitionToRiftScene(riftIndex, sceneName));
@@ -259,7 +265,7 @@ public class GameLoopController : MonoBehaviour
         transitionCaption = string.Empty;
 
         float fadeDuration = RiftSceneGuard.FadeDuration(0.45f);
-        float elapsed = 0f;
+        float elapsed = screenFadeAlpha * fadeDuration;
         while (elapsed < fadeDuration)
         {
             elapsed += Time.unscaledDeltaTime;

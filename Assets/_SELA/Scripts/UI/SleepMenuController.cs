@@ -91,7 +91,7 @@ namespace SELA.UI
 
         void HandleTextScaleChanged()
         {
-            SelaUiTheme.ApplyTextScaleToHierarchy(transform, maxScaleCap: 1.32f);
+            SelaUiTheme.ApplyTextScaleToHierarchy(transform);
         }
 
         void Update()
@@ -138,6 +138,12 @@ namespace SELA.UI
 
             RefreshOptions();
             if (dialogRoot) dialogRoot.SetActive(true);
+            FocusOptions();
+        }
+
+        internal void FocusOptions()
+        {
+            SelaUiTheme.FocusControl(null, dialogRoot != null ? dialogRoot.transform : null);
         }
 
         public void CloseDialog()
@@ -145,6 +151,7 @@ namespace SELA.UI
             if (!IsOpen) return;
             IsOpen = false;
             if (dialogRoot) dialogRoot.SetActive(false);
+            SelaUiTheme.FocusControl(null);
 
             if (!IsSleeping && !PauseMenuController.IsPaused)
             {

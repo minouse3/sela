@@ -29,20 +29,25 @@ public partial class CoreLoopDebugUI
             "Bandingkan tawaran yang masuk dengan tiket pulang sebelum mengunci keputusan.", calendarHeaderSubStyle);
 
         string backText = confirming ? "Kembali [Esc]" : "Tutup [Esc]";
-        bool close = GUI.Button(new Rect(panel.xMax - 146f, panel.y + 14f, 128f, 30f), backText, buttonStyle);
+        bool close = PanelButton(new Rect(panel.xMax - 146f, panel.y + 14f, 128f, 30f), backText, buttonStyle);
 
         var bodyRect = new Rect(panel.x + 18f, panel.y + 68f, panel.width - 36f, panel.height - 82f);
         if (confirming)
         {
             GUILayout.BeginArea(bodyRect);
+            scrollPos = GUILayout.BeginScrollView(scrollPos);
             GUILayout.BeginVertical(cardStyle);
             DrawConfirmationView(engine, state, pendingRequest.Value);
             GUILayout.EndVertical();
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
         else
         {
-            DrawOfferComparisonGrid(engine, state, bodyRect);
+            var content = new Rect(0f, 0f, bodyRect.width - 18f, Mathf.Max(bodyRect.height, 410f));
+            scrollPos = GUI.BeginScrollView(bodyRect, scrollPos, content);
+            DrawOfferComparisonGrid(engine, state, content);
+            GUI.EndScrollView();
         }
 
         if (close) BackOrClose();
@@ -95,7 +100,7 @@ public partial class CoreLoopDebugUI
 
         GUILayout.Space(12);
         GUI.enabled = prepPrev.Availability.IsAvailable;
-        if (GUILayout.Button($"Kemas & Putuskan ({prepPrev.DurationHours} jam)", portalPrimaryBtnStyle, GUILayout.Width(220), GUILayout.Height(46)))
+        if (PanelButton($"Kemas & Putuskan ({prepPrev.DurationHours} jam)", portalPrimaryBtnStyle, GUILayout.Width(220), GUILayout.Height(46)))
         {
             pendingRequest = prepReq;
             scrollPos = Vector2.zero;
@@ -167,7 +172,7 @@ public partial class CoreLoopDebugUI
 
         GUI.enabled = hasOffer;
         string btnText = isPicked ? "[✓] Dipilih Sementara" : (hasOffer ? "Pilih Sementara" : "Belum Tersedia");
-        if (GUILayout.Button(btnText, isPicked ? selectedChoiceStyle : buttonStyle, GUILayout.Height(28)))
+        if (PanelButton(btnText, isPicked ? selectedChoiceStyle : buttonStyle, GUILayout.Height(28)))
         {
             if (isPicked) engine.WithdrawOfferChoice();
             else engine.SetOfferChoice(choice);
@@ -200,7 +205,7 @@ public partial class CoreLoopDebugUI
         GUILayout.FlexibleSpace();
 
         string btnText = isPicked ? "[✓] Dipilih Sementara" : "Pilih Pulang ke Rumah";
-        if (GUILayout.Button(btnText, isPicked ? selectedChoiceStyle : buttonStyle, GUILayout.Height(28)))
+        if (PanelButton(btnText, isPicked ? selectedChoiceStyle : buttonStyle, GUILayout.Height(28)))
             engine.WithdrawOfferChoice();
         GUILayout.EndArea();
     }
@@ -228,7 +233,7 @@ public partial class CoreLoopDebugUI
             $"Tenaga {state.energy}/4  ·  Tekanan {state.pressure}/6  ·  Pilihan sementara: {OfferChoiceLabel(state.offerChoice)}",
             calendarHeaderSubStyle);
 
-        bool close = GUI.Button(new Rect(panel.xMax - 138f, panel.y + 12f, 120f, 30f), "Tutup [Tab]", buttonStyle);
+        bool close = PanelButton(new Rect(panel.xMax - 138f, panel.y + 12f, 120f, 30f), "Tutup [Esc]", buttonStyle);
 
         var bodyRect = new Rect(panel.x + 18f, panel.y + 66f, panel.width - 36f, panel.height - 80f);
         GUILayout.BeginArea(bodyRect);

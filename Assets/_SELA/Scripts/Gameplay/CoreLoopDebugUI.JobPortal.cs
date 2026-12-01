@@ -157,7 +157,7 @@ public partial class CoreLoopDebugUI
         GUILayout.BeginHorizontal();
         GUILayout.Label("KerjaLokal.id", portalTitleStyle);
         GUILayout.FlexibleSpace();
-        if (GUILayout.Button("Buka CV Builder", buttonStyle, GUILayout.Width(140), GUILayout.Height(30)))
+        if (PanelButton("Buka CV Builder", buttonStyle, GUILayout.Width(140), GUILayout.Height(30)))
             SetLaptopPage(LaptopPage.CvBuilder);
         GUILayout.EndHorizontal();
 
@@ -242,7 +242,7 @@ public partial class CoreLoopDebugUI
             GUI.Label(chkRect, job.HasRedFlags ? "Risiko!" : "Dicek ✓", portalBadgeStyle);
         }
 
-        if (GUI.Button(rect, GUIContent.none, GUIStyle.none))
+        if (PanelButton(rect, GUIContent.none, GUIStyle.none))
             selectedJobCompany = job.Company;
     }
 
@@ -281,7 +281,7 @@ public partial class CoreLoopDebugUI
             var verPrev = engine.GetPreview(verReq);
             GUILayout.Space(4);
             GUI.enabled = verPrev.Availability.IsAvailable;
-            if (GUILayout.Button($"Cek Perusahaan ({verPrev.DurationHours} jam)", buttonStyle, GUILayout.MinWidth(210), GUILayout.ExpandWidth(false), GUILayout.Height(30)))
+            if (PanelButton($"Cek Perusahaan ({verPrev.DurationHours} jam)", buttonStyle, GUILayout.MinWidth(210), GUILayout.ExpandWidth(false), GUILayout.Height(30)))
             {
                 pendingRequest = verReq;
                 scrollPos = Vector2.zero;
@@ -307,7 +307,7 @@ public partial class CoreLoopDebugUI
                 GUILayout.Box($"Jadwal interview: Hari {app.interviewDay} · {app.interviewHour:00}:00", noticeStyle);
                 GUILayout.Space(4);
                 GUI.enabled = intPrev.Availability.IsAvailable;
-                if (GUILayout.Button($"Masuk Interview ({intPrev.DurationHours} jam)", portalPrimaryBtnStyle, GUILayout.MinWidth(220), GUILayout.ExpandWidth(false), GUILayout.Height(34)))
+                if (PanelButton($"Masuk Interview ({intPrev.DurationHours} jam)", portalPrimaryBtnStyle, GUILayout.MinWidth(220), GUILayout.ExpandWidth(false), GUILayout.Height(34)))
                 {
                     pendingRequest = intReq;
                     scrollPos = Vector2.zero;
@@ -353,7 +353,7 @@ public partial class CoreLoopDebugUI
         GUILayout.BeginHorizontal();
         GUILayout.Label(att, portalSmallStyle, GUILayout.ExpandWidth(true));
         GUILayout.Space(8);
-        if (GUILayout.Button("Ubah CV", buttonStyle, GUILayout.Width(96), GUILayout.Height(26)))
+        if (PanelButton("Ubah CV", buttonStyle, GUILayout.Width(96), GUILayout.Height(26)))
             SetLaptopPage(LaptopPage.CvBuilder);
         GUILayout.EndHorizontal();
         GUILayout.Space(6);
@@ -361,7 +361,7 @@ public partial class CoreLoopDebugUI
         var applyReq = new ActivityRequest(ActivityType.SubmitApplication, job.Company);
         var applyPrev = engine.GetPreview(applyReq);
         GUI.enabled = applyPrev.Availability.IsAvailable;
-        if (GUILayout.Button($"Kirim Lamaran ({applyPrev.DurationHours} jam)", portalPrimaryBtnStyle, GUILayout.MinWidth(215), GUILayout.ExpandWidth(false), GUILayout.Height(34)))
+        if (PanelButton($"Kirim Lamaran ({applyPrev.DurationHours} jam)", portalPrimaryBtnStyle, GUILayout.MinWidth(215), GUILayout.ExpandWidth(false), GUILayout.Height(34)))
         {
             pendingRequest = applyReq;
             scrollPos = Vector2.zero;
@@ -383,12 +383,12 @@ public partial class CoreLoopDebugUI
         GUILayout.BeginHorizontal();
         if (isPicked)
         {
-            if (GUILayout.Button("Dipilih Sementara ✓  (Batal)", buttonStyle, GUILayout.MinWidth(245), GUILayout.ExpandWidth(false), GUILayout.Height(32)))
+            if (PanelButton("Dipilih Sementara ✓  (Batal)", buttonStyle, GUILayout.MinWidth(245), GUILayout.ExpandWidth(false), GUILayout.Height(32)))
                 engine.WithdrawOfferChoice();
         }
         else
         {
-            if (GUILayout.Button("Simpan Pilihan", portalPrimaryBtnStyle, GUILayout.MinWidth(180), GUILayout.ExpandWidth(false), GUILayout.Height(32)))
+            if (PanelButton("Simpan Pilihan", portalPrimaryBtnStyle, GUILayout.MinWidth(180), GUILayout.ExpandWidth(false), GUILayout.Height(32)))
                 engine.SetOfferChoice(target);
         }
         GUILayout.EndHorizontal();
