@@ -3057,6 +3057,7 @@ MonoBehaviour:
   - {fileID: 1509369458}
   energyFilledColor: {r: 0.682, g: 0.455, b: 0.384, a: 1}
   pressureFilledColor: {r: 0.769, g: 0.361, b: 0.243, a: 1}
+  pressureHighColor: {r: 0.706, g: 0.22, b: 0.165, a: 1}
   slotEmptyColor: {r: 0.812, g: 0.776, b: 0.706, a: 1}
 --- !u!114 &133016197
 MonoBehaviour:
@@ -13000,7 +13001,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: ce483098478901e4585d375dbb90cf24, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.42
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -51298,9 +51299,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 8391429408002193859, guid: f529c37715d5de348bc819a3624fc965, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: b200c201c68a01c40afbbd9de787dbc5, type: 3}
+  m_Resource: {fileID: 8300000, guid: 271e40d1c3afe6b47b56710f8c52aa95, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.55
   m_Pitch: 1
   Loop: 1
   Mute: 0

@@ -12062,7 +12062,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: ce483098478901e4585d375dbb90cf24, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.42
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -19726,6 +19726,7 @@ GameObject:
   - component: {fileID: 859616778}
   - component: {fileID: 859616780}
   - component: {fileID: 859616779}
+  - component: {fileID: 859616781}
   m_Layer: 0
   m_Name: SELA_CoreLoop
   m_TagString: Untagged
@@ -19876,6 +19877,20 @@ MonoBehaviour:
   rejectionPaperExtra: {fileID: 110069051}
   offerFolderObject: {fileID: 2052117256}
   busTicketObject: {fileID: 173435431}
+--- !u!114 &859616781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859616774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8379ef9babc94ce4cbc290c1d05667ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SELA.Gameplay.PressureAtmosphereController
+  globalVolume: {fileID: 0}
+  blendSpeed: 2.5
 --- !u!1 &860014725
 GameObject:
   m_ObjectHideFlags: 0
@@ -49081,7 +49096,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: b200c201c68a01c40afbbd9de787dbc5, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.55
   m_Pitch: 1
   Loop: 1
   Mute: 0

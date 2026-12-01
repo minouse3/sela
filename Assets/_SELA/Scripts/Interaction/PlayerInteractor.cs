@@ -43,7 +43,17 @@ public class PlayerInteractor : MonoBehaviour
 
     void Update()
     {
-        if (Blocked || !cam) { SetTarget(null); SetMessage(null); return; }
+        if (Blocked || !cam ||
+            SELA.UI.PauseMenuController.IsPaused ||
+            SELA.UI.SleepMenuController.IsOpen ||
+            SELA.UI.SleepMenuController.IsSleeping ||
+            SELA.UI.EndingFlowController.IsOpen ||
+            SELA.Gameplay.DiegeticActivityController.IsBusy)
+        {
+            SetTarget(null);
+            SetMessage(null);
+            return;
+        }
 
         var kb = Keyboard.current;
         var seat = SeatInteraction.Current;

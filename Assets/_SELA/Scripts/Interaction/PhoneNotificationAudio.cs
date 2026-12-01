@@ -72,7 +72,14 @@ public class PhoneNotificationAudio : MonoBehaviour
         SimpanSnapshot(s);
 
         if (hariBaru || tawaranBaruC || statusABerubah || statusBBerubah)
-            PicuNotif();
+        {
+            string caption = tawaranBaruC
+                ? "Ponsel bergetar — ada email tawaran langsung dari Akses Prima."
+                : (statusABerubah || statusBBerubah)
+                    ? "Ponsel bergetar — ada balasan baru di Email Laptop."
+                    : "Ponsel bergetar — ada pesan pagi baru dari Ibu dan Dita.";
+            PicuNotif(caption);
+        }
     }
 
     public void PicuNotif(string pesanKustom = null)

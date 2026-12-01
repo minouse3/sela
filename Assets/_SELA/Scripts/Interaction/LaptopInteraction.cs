@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using SELA.UI;
 
 public class LaptopInteraction : MonoBehaviour
 {
@@ -62,11 +63,12 @@ public class LaptopInteraction : MonoBehaviour
     {
         Vector3 p0 = cam.transform.position;
         Quaternion r0 = cam.transform.rotation;
+        float dur = GameSettings.ReduceMotion ? 0.05f : Mathf.Max(0.01f, moveTime);
         float t = 0f;
         while (t < 1f)
         {
-            t += Time.deltaTime / Mathf.Max(0.01f, moveTime);
-            float k = Mathf.SmoothStep(0f, 1f, t);
+            t += Time.deltaTime / dur;
+            float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
             cam.transform.position = Vector3.Lerp(p0, laptopView.position, k);
             cam.transform.rotation = Quaternion.Slerp(r0, laptopView.rotation, k);
             yield return null;

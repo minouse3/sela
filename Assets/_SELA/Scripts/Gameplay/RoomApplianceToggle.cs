@@ -21,11 +21,15 @@ namespace SELA.Gameplay
         [SerializeField] string promptWhenOff = "Nyalakan lampu";
 
         Interactable interactable;
+        AudioSource applianceAudio;
         bool isOn;
 
         void Awake()
         {
             interactable = GetComponent<Interactable>();
+            applianceAudio = GetComponent<AudioSource>();
+            if (applianceAudio == null && fanSpinner != null)
+                applianceAudio = fanSpinner.GetComponentInParent<AudioSource>();
             isOn = startOn;
             ApplyState();
         }
@@ -34,6 +38,18 @@ namespace SELA.Gameplay
         {
             isOn = !isOn;
             ApplyState();
+
+            if (SFXManager.instance != null)
+                SFXManager.instance.PlayUIClick();
+
+            var ui = FindFirstObjectByType<CoreLoopDebugUI>();
+            if (ui != null)
+            {
+                string caption = kind == ApplianceKind.Fan
+                    ? (isOn ? "[Suara kipas berputar pelan]" : "[Kipas berhenti — kamar lebih sunyi]")
+                    : (isOn ? "[Klik saklar — lampu menyala]" : "[Klik saklar — lampu padam]");
+                ui.ShowNoticeThought(caption);
+            }
         }
 
         void ApplyState()
@@ -57,8 +73,13 @@ namespace SELA.Gameplay
                 }
             }
 
-            if (kind == ApplianceKind.Fan && fanSpinner != null)
-                fanSpinner.running = isOn;
+            if (kind == ApplianceKind.Fan)
+            {
+                if (fanSpinner != null)
+                    fanSpinner.running = isOn;
+                if (applianceAudio != null)
+                    applianceAudio.mute = !isOn;
+            }
 
             if (interactable != null)
                 interactable.prompt = isOn ? promptWhenOn : promptWhenOff;

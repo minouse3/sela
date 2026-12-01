@@ -2764,6 +2764,7 @@ MonoBehaviour:
   - {fileID: 1509369458}
   energyFilledColor: {r: 0.682, g: 0.455, b: 0.384, a: 1}
   pressureFilledColor: {r: 0.769, g: 0.361, b: 0.243, a: 1}
+  pressureHighColor: {r: 0.706, g: 0.22, b: 0.165, a: 1}
   slotEmptyColor: {r: 0.812, g: 0.776, b: 0.706, a: 1}
 --- !u!114 &133016197
 MonoBehaviour:
@@ -12230,7 +12231,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: ce483098478901e4585d375dbb90cf24, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.42
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -49917,7 +49918,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 271e40d1c3afe6b47b56710f8c52aa95, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.55
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -50837,7 +50838,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1958360934}
-  - component: {fileID: 1958360933}
   - component: {fileID: 1958360930}
   - component: {fileID: 1958360929}
   m_Layer: 0
@@ -50965,103 +50965,6 @@ MonoBehaviour:
   suaraPintuBenar: {fileID: 8300000, guid: a8eadaa8f2eb011428bb3894dc3e26f2, type: 3}
   suaraPintuTerkunci: {fileID: 8300000, guid: b302aab49b73cec4da481aaeb10f395b, type: 3}
   suaraSelesaiRetakan: {fileID: 8300000, guid: bcc06322fbda62c4bb0fa81fc40b28fb, type: 3}
---- !u!82 &1958360933
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1958360928}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 8391429408002193859, guid: f529c37715d5de348bc819a3624fc965, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!4 &1958360934
 Transform:
   m_ObjectHideFlags: 0

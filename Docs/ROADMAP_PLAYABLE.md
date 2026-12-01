@@ -187,31 +187,32 @@ flowchart LR
 
 ## Fase 4: Atmosfer Tekanan, Audio Polish, dan Kenyamanan Bermain
 
-### Task 9: Efek Atmosfer Tekanan (`Tekanan 3-4` & `5-6`) + Caption Audio Aksesibel
+### Task 9: Efek Atmosfer Tekanan (`Tekanan 3-4` & `5-6`) + Caption Audio Aksesibel *(Selesai)*
 - **Tujuan**: Membuat perubahan kondisi mental Raka terasa secara visual dan auditori di ruang 3D tanpa *jumpscare* atau efek melelahkan.
 - **File Target**:
-  - `Assets/_SELA/Scripts/Gameplay/EnvironmentTimeController.cs` *(atau `PressureAtmosphereController.cs` baru)*
+  - `Assets/_SELA/Scripts/Gameplay/PressureAtmosphereController.cs` *(baru)*
   - `Assets/_SELA/Settings/SELA_PostProcessProfile.asset`
-  - `Assets/_SELA/Scripts/UI/GameplayHudController.cs`
+  - `Assets/_SELA/Scripts/Gameplay/RoomApplianceToggle.cs`
   - `Assets/_SELA/Scripts/Interaction/PhoneNotificationAudio.cs`
 - **Rincian Pekerjaan**:
-  - [ ] Tambah transisi halus `Post-Processing` saat `Tekanan >= 3` (vignette sedikit menyempit, saturasi/temperature bergeser sedikit lebih dingin; otomatis nonaktif bila `GameSettings.LowAtmosphere == true`).
-  - [ ] Pastikan seluruh isyarat audio penting (ponsel bergetar, pintu terkunci di Retakan 2, suara kipas/shower) memiliki caption teks singkat yang jelas agar game tetap 100% bisa ditamatkan dengan audio dimatikan.
-  - [ ] Cek volume relatif seluruh 15 klip audio di `Master.mixer` (`BGM`, `Ambience`, `SFX`) agar tidak ada suara yang terlalu keras atau tenggelam.
+  - [x] Tambah transisi halus `Post-Processing` saat `Tekanan >= 3` (vignette sedikit menyempit, saturasi/temperature bergeser sedikit lebih dingin; otomatis nonaktif bila `GameSettings.LowAtmosphere == true`).
+  - [x] Pastikan seluruh isyarat audio penting (ponsel bergetar, pintu terkunci di Retakan 2, suara kipas/shower) memiliki caption teks singkat yang jelas agar game tetap 100% bisa ditamatkan dengan audio dimatikan.
+  - [x] Cek volume relatif seluruh klip audio di `Master.mixer` (`BGM`, `Ambience`, `SFX`) di 5 scene agar tidak ada suara yang terlalu keras atau tenggelam (termasuk perbaikan `BGM_Game` di `Kos_RetakanTiga` & duplikat `AudioSource` di `Kos_RetakanDua`).
 - **Kriteria Selesai**: Perbedaan suasana `Tekanan 1` vs `Tekanan 4` terasa nyata namun tetap nyaman dilihat; slider `Low Atmosphere` dan mute audio berfungsi penuh.
 
-### Task 10: Polish Kontrol, Navigasi Keyboard/Mouse, dan Transisi Halus
+### Task 10: Polish Kontrol, Navigasi Keyboard/Mouse, dan Transisi Halus *(Selesai)*
 - **Tujuan**: Memastikan rasa kontrol di ruang 3D dan UI terasa responsif, bebas macet, dan menghormati pengaturan `Reduce Motion`.
 - **File Target**:
   - `Assets/_SELA/Scripts/Interaction/PlayerInteractor.cs`
   - `Assets/_SELA/Scripts/Interaction/SeatInteraction.cs`
+  - `Assets/_SELA/Scripts/Interaction/LaptopInteraction.cs`
   - `Assets/_SELA/Scripts/Player/FirstPersonController.cs`
   - `Assets/_SELA/Scripts/UI/PauseMenuController.cs`
 - **Rincian Pekerjaan**:
-  - [ ] Pastikan setiap layar UI utama mendukung tombol `Esc` yang konsisten, fokus tombol terlihat jelas, dan tidak pernah meninggalkan kursor terkunci saat modal terbuka atau kursor lepas saat Free Roam.
-  - [ ] Verifikasi semua pintu (`SM_Pintu`, `SM_Pintu (1)`, `SM_Pintu (2)`, `SM_Pintu_KM` kamar utama & Dita) dan collider kamar agar pemain tidak pernah tersangkut saat keluar-masuk ruangan.
-  - [ ] Pastikan `Reduce Motion` mematikan transisi kamera dan fade panjang di seluruh sistem (`MainMenu`, `SleepMenu`, `DiegeticActivityController`, `Retakan 1-3`).
-  - [ ] Pastikan seluruh pembatasan interaksi berbasis waktu/event di `Kos_Main` ([NASKAH.md §3.5](NASKAH.md)) aktif dengan pesan umpan balik jelas (mis. Dita istirahat lewat `21:00`, `E2` mulai Hari 2, batas jam `22:00`, dan *fade-in* pembuka `Kos_Main`).
+  - [x] Pastikan setiap layar UI utama mendukung tombol `Esc` yang konsisten, fokus tombol terlihat jelas, dan tidak pernah meninggalkan kursor terkunci saat modal terbuka atau kursor lepas saat Free Roam.
+  - [x] Verifikasi semua pintu (`SM_Pintu`, `SM_Pintu (1)`, `SM_Pintu (2)`, `SM_Pintu_KM` kamar utama & Dita) dan collider kamar (`CharacterController` radius `0.24`, height `1.80`) agar pemain tidak pernah tersangkut saat keluar-masuk ruangan.
+  - [x] Pastikan `Reduce Motion` mematikan transisi kamera dan fade panjang di seluruh sistem (`MainMenu`, `SleepMenu`, `DiegeticActivityController`, `SeatInteraction`, `LaptopInteraction`, `FirstPersonController`, `Retakan 1-3`).
+  - [x] Pastikan seluruh pembatasan interaksi berbasis waktu/event di `Kos_Main` ([NASKAH.md §3.5](NASKAH.md)) aktif dengan pesan umpan balik jelas (mis. Dita istirahat lewat `21:00`, `E2` mulai Hari 2, batas jam `22:00`, dan *fade-in* pembuka `Kos_Main`).
 - **Kriteria Selesai**: Berjalan, duduk, buka laptop, bangun, mandi, keluar-masuk kamar Dita, pause, dan pindah Retakan terasa mulus tanpa freeze, input nyangkut, atau interaksi yang tidak masuk akal di waktu/scene tertentu.
 
 ---

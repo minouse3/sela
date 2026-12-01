@@ -43,6 +43,17 @@ public static class RiftSceneGuard
                 npcs[i].gameObject.SetActive(false);
         }
 
+        if (GameSettings.LowAtmosphere)
+        {
+            var audioSources = Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            for (int i = 0; i < audioSources.Length; i++)
+            {
+                var src = audioSources[i];
+                if (src != null && src.loop)
+                    src.Stop();
+            }
+        }
+
         PlayerInteractor.Blocked = false;
         FirstPersonController.SetCursorLocked(true);
     }

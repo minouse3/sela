@@ -127,7 +127,9 @@ public class FirstPersonController : MonoBehaviour
         var keyboard = Keyboard.current;
         var mouse = Mouse.current;
 
-        if (PauseMenuController.IsPaused) return;
+        if (PauseMenuController.IsPaused || SleepMenuController.IsOpen || SleepMenuController.IsSleeping ||
+            EndingFlowController.IsOpen || CoreLoopDebugUI.IsPanelOpen || LaptopInteraction.AnyOpen ||
+            SELA.Gameplay.DiegeticActivityController.IsBusy) return;
         if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && PauseMenuController.Instance == null)
             SetCursorLocked(false);
         else if (Cursor.lockState != CursorLockMode.Locked && mouse != null && mouse.leftButton.wasPressedThisFrame)
@@ -200,8 +202,8 @@ public class FirstPersonController : MonoBehaviour
             // Dorong kamera maju di depan kepala saat animasi condong ke depan (lari / jongkok)
             targetLocal.z = Mathf.Max(standingCamLocalPos.z, eyesLocal.z + eyeForwardClearance);
 
-            // Ikuti tinggi mata aktual saat jongkok atau lari; jaga tetap stabil saat berdiri/jalan
-            if (isCrouching || isRunning)
+            // Ikuti tinggi mata aktual saat jongkok atau lari (tanpa head-bob saat Reduce Motion aktif)
+            if (isCrouching || (!GameSettings.ReduceMotion && isRunning))
                 targetLocal.y = eyesLocal.y;
         }
         else

@@ -88,11 +88,12 @@ public class SeatInteraction : MonoBehaviour
     {
         Vector3 startPos = player.transform.position;
         Quaternion startRot = player.transform.rotation;
+        float dur = GameSettings.ReduceMotion ? 0.06f : Mathf.Max(0.01f, moveTime);
         float t = 0f;
         while (t < 1f)
         {
-            t += Time.deltaTime / Mathf.Max(0.01f, moveTime);
-            float k = Mathf.SmoothStep(0f, 1f, t);
+            t += Time.deltaTime / dur;
+            float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
             player.transform.position = Vector3.Lerp(startPos, targetPos, k);
             player.transform.rotation = Quaternion.Slerp(startRot, targetRot, k);
             yield return null;
@@ -213,13 +214,13 @@ public class SeatInteraction : MonoBehaviour
         Quaternion startRot = player.transform.rotation;
         Quaternion targetRot = Quaternion.Euler(0f, standingPosition.eulerAngles.y, 0f);
 
-        float durasi = followEyes ? standUpTime : 0.2f;
+        float durasi = GameSettings.ReduceMotion ? 0.06f : (followEyes ? standUpTime : 0.2f);
         float t = 0f;
 
         while (t < 1f)
         {
             t += Time.deltaTime / Mathf.Max(0.01f, durasi);
-            float k = Mathf.SmoothStep(0f, 1f, t);
+            float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
 
             // Geser badan ke Standing Position secara halus sembari kamera terus mengikuti mata di LateUpdate
             player.transform.position = Vector3.Lerp(startPos, standingPosition.position, k);
@@ -242,8 +243,12 @@ public class SeatInteraction : MonoBehaviour
         seated = false;
         moveRoutine = null;
         if (Current == this) Current = null;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        if (!PauseMenuController.IsPaused && !SleepMenuController.IsOpen &&
+            !CoreLoopDebugUI.IsPanelOpen && !EndingFlowController.IsOpen)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     void OnDrawGizmos()
