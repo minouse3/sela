@@ -67,7 +67,6 @@ namespace SELA.UI
         bool wasBlockedBeforePause;
         CursorLockMode prevCursorLock;
         bool prevCursorVisible;
-        float bgmVolume = 1f;
 
         void Awake()
         {
@@ -80,8 +79,7 @@ namespace SELA.UI
             IsPaused = false;
             Time.timeScale = 1f;
 
-            bgmVolume = PlayerPrefs.GetFloat("SELA_BGMVolume", 1f); // <-- TAMBAHKAN INI
-            GameSettings.ApplyAudio();  
+            GameSettings.ApplyAudio();
 
             BindButtons();
             CreateLogButton();
@@ -94,7 +92,7 @@ namespace SELA.UI
 
         void Start()
         {
-            ApplyMixerAudio();
+            GameSettings.ApplyMixer(mainMixer);
         }
 
         void OnDestroy()
@@ -178,13 +176,13 @@ namespace SELA.UI
         void BindSettings()
         {
             if (masterVolumeSlider)
-                masterVolumeSlider.onValueChanged.AddListener(v => { GameSettings.MasterVolume = v; ApplyMixerAudio(); UpdateSettingsLabels(); });
+                masterVolumeSlider.onValueChanged.AddListener(v => { GameSettings.MasterVolume = v; GameSettings.ApplyMixer(mainMixer); UpdateSettingsLabels(); });
             if (bgmVolumeSlider)
-                bgmVolumeSlider.onValueChanged.AddListener(v => { bgmVolume = v; PlayerPrefs.SetFloat("SELA_BGMVolume", v); ApplyMixerAudio(); UpdateSettingsLabels(); });
+                bgmVolumeSlider.onValueChanged.AddListener(v => { GameSettings.BgmVolume = v; GameSettings.ApplyMixer(mainMixer); UpdateSettingsLabels(); });
             if (ambienceVolumeSlider)
-                ambienceVolumeSlider.onValueChanged.AddListener(v => { GameSettings.AmbienceVolume = v; ApplyMixerAudio(); UpdateSettingsLabels(); });
+                ambienceVolumeSlider.onValueChanged.AddListener(v => { GameSettings.AmbienceVolume = v; GameSettings.ApplyMixer(mainMixer); UpdateSettingsLabels(); });
             if (effectsVolumeSlider)
-                effectsVolumeSlider.onValueChanged.AddListener(v => { GameSettings.EffectsVolume = v; ApplyMixerAudio(); UpdateSettingsLabels(); });
+                effectsVolumeSlider.onValueChanged.AddListener(v => { GameSettings.EffectsVolume = v; GameSettings.ApplyMixer(mainMixer); UpdateSettingsLabels(); });
             if (sensitivitySlider)
                 sensitivitySlider.onValueChanged.AddListener(v => { GameSettings.MouseSensitivity = v; UpdateSettingsLabels(); });
             if (fovSlider)
@@ -207,20 +205,6 @@ namespace SELA.UI
                     GameSettings.TextScaleIndex = (GameSettings.TextScaleIndex + 1) % 3;
                     UpdateSettingsLabels();
                 });
-        }
-
-        void ApplyMixerAudio()
-        {
-            if (mainMixer == null) return;
-            mainMixer.SetFloat("MasterVol", 0f);
-
-            float b = bgmVolume > 1f ? bgmVolume / 100f : bgmVolume;
-            float a = GameSettings.AmbienceVolume > 1f ? GameSettings.AmbienceVolume / 100f : GameSettings.AmbienceVolume;
-            float s = GameSettings.EffectsVolume > 1f ? GameSettings.EffectsVolume / 100f : GameSettings.EffectsVolume;
-
-            mainMixer.SetFloat("BGMVol", b <= 0.001f ? -80f : Mathf.Log10(b) * 20f);
-            mainMixer.SetFloat("AmbienceVol", a <= 0.001f ? -80f : Mathf.Log10(a) * 20f);
-            mainMixer.SetFloat("SFXVol", s <= 0.001f ? -80f : Mathf.Log10(s) * 20f);
         }
 
 
@@ -306,8 +290,10 @@ namespace SELA.UI
 
         void SyncSettingsUI()
         {
-            bgmVolume = PlayerPrefs.GetFloat("SELA_BGMVolume", 1f);
             if (masterVolumeSlider) masterVolumeSlider.SetValueWithoutNotify(GameSettings.MasterVolume);
+            if (bgmVolumeSlider) bgmVolumeSlider.SetValueWithoutNotify(GameSettings.BgmVolume);
+            if (ambienceVolumeSlider) ambienceVolumeSlider.SetValueWithoutNotify(GameSettings.AmbienceVolume);
+            if (effectsVolumeSlider) effectsVolumeSlider.SetValueWithoutNotify(GameSettings.EffectsVolume);
             if (sensitivitySlider) sensitivitySlider.SetValueWithoutNotify(GameSettings.MouseSensitivity);
             if (fovSlider) fovSlider.SetValueWithoutNotify(GameSettings.FieldOfView);
             if (invertYToggle) invertYToggle.SetIsOnWithoutNotify(GameSettings.InvertY);
@@ -319,7 +305,7 @@ namespace SELA.UI
         void UpdateSettingsLabels()
         {
             if (masterVolumeValue) masterVolumeValue.text = $"{Mathf.RoundToInt(GameSettings.MasterVolume * 100f)}%";
-            if (bgmVolumeValue) bgmVolumeValue.text = $"{Mathf.RoundToInt(bgmVolume * 100f)}%"; 
+            if (bgmVolumeValue) bgmVolumeValue.text = $"{Mathf.RoundToInt(GameSettings.BgmVolume * 100f)}%";
             if (ambienceVolumeValue) ambienceVolumeValue.text = $"{Mathf.RoundToInt(GameSettings.AmbienceVolume * 100f)}%";
             if (effectsVolumeValue) effectsVolumeValue.text = $"{Mathf.RoundToInt(GameSettings.EffectsVolume * 100f)}%";
             if (sensitivityValue) sensitivityValue.text = $"{GameSettings.MouseSensitivity:0.00}";
@@ -354,6 +340,12 @@ namespace SELA.UI
         {
             PlayClick();
             var ctrl = GameLoopController.Instance;
+            if (ctrl != null && ctrl.IsInRiftScene)
+            {
+                Resume();
+                GameLoopController.FinishActiveRiftAndReturnToMain(ctrl.ActiveSceneRiftIndex, "Kos_Main", skippedViaHelp: true);
+                return;
+            }
             if (ctrl != null && ctrl.Engine != null)
                 ctrl.Engine.ResolveRift(skippedViaHelp: true);
             Resume();

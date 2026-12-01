@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace SELA.UI
 {
@@ -10,15 +11,24 @@ namespace SELA.UI
         LoadDayStart = 3
     }
 
-    /// <summary>
-    /// Passes menu launch intent (New Game / Continue / Load Day Start) across scene loads
-    /// and stores persistent user settings separately from game saves (GDD §3.13 - §3.14).
-    /// </summary>
     public static class GameSettings
     {
         public static BootLoadMode PendingBootMode = BootLoadMode.Default;
+        public static int PendingRiftSceneIndex;
+        public static int PendingCompletedRiftIndex;
+        public static bool PendingCompletedRiftSkipped;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            PendingBootMode = BootLoadMode.Default;
+            PendingRiftSceneIndex = 0;
+            PendingCompletedRiftIndex = 0;
+            PendingCompletedRiftSkipped = false;
+        }
 
         const string KeyMasterVol = "SELA_MasterVol";
+        const string KeyBgmVol = "SELA_BGMVolume";
         const string KeyAmbienceVol = "SELA_AmbienceVol";
         const string KeyEffectsVol = "SELA_EffectsVol";
         const string KeySensitivity = "SELA_Sensitivity";
@@ -32,6 +42,12 @@ namespace SELA.UI
         {
             get => PlayerPrefs.GetFloat(KeyMasterVol, 0.85f);
             set { PlayerPrefs.SetFloat(KeyMasterVol, Mathf.Clamp01(value)); AudioListener.volume = Mathf.Clamp01(value); }
+        }
+
+        public static float BgmVolume
+        {
+            get => PlayerPrefs.GetFloat(KeyBgmVol, 1f);
+            set => PlayerPrefs.SetFloat(KeyBgmVol, Mathf.Clamp01(value));
         }
 
         public static float AmbienceVolume
@@ -88,6 +104,23 @@ namespace SELA.UI
         public static void ApplyAudio()
         {
             AudioListener.volume = MasterVolume;
+        }
+
+        public static void ApplyMixer(AudioMixer mixer)
+        {
+            if (mixer == null) return;
+            ApplyAudio();
+            // Master volume is handled via AudioListener.volume so mixer MasterVol stays at 0 dB.
+            mixer.SetFloat("MasterVol", 0f);
+            mixer.SetFloat("BGMVol", ToDecibels(BgmVolume));
+            mixer.SetFloat("AmbienceVol", ToDecibels(AmbienceVolume));
+            mixer.SetFloat("SFXVol", ToDecibels(EffectsVolume));
+        }
+
+        static float ToDecibels(float linear)
+        {
+            float v = linear > 1f ? linear / 100f : linear;
+            return v <= 0.001f ? -80f : Mathf.Log10(Mathf.Clamp01(v)) * 20f;
         }
 
         public static void Save()

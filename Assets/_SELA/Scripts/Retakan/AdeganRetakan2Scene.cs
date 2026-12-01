@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using SELA.UI;
 
 public class AdeganRetakan2Scene : MonoBehaviour
@@ -15,12 +14,12 @@ public class AdeganRetakan2Scene : MonoBehaviour
     public AudioSource riftAudioSource;
     public AudioClip suaraWhooshMasuk;
     public AudioClip bgmRetakan;
-    public AudioClip suaraPintuBenar;    // Isi file 'door'
-    public AudioClip suaraPintuTerkunci; // Suara gagang pintu terkunci jika salah pilih
+    public AudioClip suaraPintuBenar;
+    public AudioClip suaraPintuTerkunci;
     public AudioClip suaraSelesaiRetakan;
 
-    bool sudahSelesai = false;
-    float fadeAlpha = 0f;
+    bool sudahSelesai;
+    float fadeAlpha;
     Texture2D blackTex;
 
     void Start()
@@ -29,7 +28,9 @@ public class AdeganRetakan2Scene : MonoBehaviour
         blackTex.SetPixel(0, 0, Color.black);
         blackTex.Apply();
 
-        // 1. Bunyikan WHOOSH & mulai BGM Retakan saat masuk
+        PlayerInteractor.Blocked = false;
+        FirstPersonController.SetCursorLocked(true);
+
         if (suaraWhooshMasuk != null && SFXManager.instance != null)
             SFXManager.instance.PlaySFX(suaraWhooshMasuk);
 
@@ -41,7 +42,6 @@ public class AdeganRetakan2Scene : MonoBehaviour
         }
     }
 
-    // Hubungkan ke Interactable pada Pintu 07 (Pilihan Benar)
     public void PilihPintu07()
     {
         if (sudahSelesai) return;
@@ -49,7 +49,6 @@ public class AdeganRetakan2Scene : MonoBehaviour
         StartCoroutine(CutscenePintuBenar());
     }
 
-    // Hubungkan ke Interactable pada Pintu DITERIMA & TERLAMBAT (Pilihan Salah)
     public void PilihPintuSalah()
     {
         if (sudahSelesai) return;
@@ -63,24 +62,35 @@ public class AdeganRetakan2Scene : MonoBehaviour
         var ui = FindFirstObjectByType<CoreLoopDebugUI>();
         if (ui != null)
             ui.ShowNoticeThought("Pintu ini terkunci... Bukan pintu kamar.");
-
     }
 
     IEnumerator CutscenePintuBenar()
     {
-        // 1. Layar LANGSUNG hitam pekat seketika pintu dibuka
-        fadeAlpha = 1f;
+        PlayerInteractor.Blocked = true;
 
-        // 2. Bunyikan suara pintu terbuka di dalam gelap
         if (SFXManager.instance != null)
         {
             AudioClip klipPintu = suaraPintuBenar != null ? suaraPintuBenar : SFXManager.instance.door;
             if (klipPintu != null) SFXManager.instance.PlaySFX(klipPintu);
         }
 
-        yield return new WaitForSeconds(0.8f);
+        if (daunPintu07 != null && !GameSettings.ReduceMotion)
+        {
+            Quaternion startRot = daunPintu07.localRotation;
+            Quaternion endRot = startRot * Quaternion.Euler(0f, 0f, -Mathf.Abs(sudutBukaPintu));
+            float tDoor = 0f;
+            while (tDoor < 1f)
+            {
+                tDoor += Time.deltaTime / 0.45f;
+                daunPintu07.localRotation = Quaternion.Slerp(startRot, endRot, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tDoor)));
+                fadeAlpha = Mathf.Clamp01(tDoor * 1.15f);
+                yield return null;
+            }
+        }
 
-        // 3. Bunyikan whoosh keluar & kecilkan BGM Retakan sampai habis
+        fadeAlpha = 1f;
+        yield return new WaitForSeconds(0.45f);
+
         if (suaraSelesaiRetakan != null && SFXManager.instance != null)
             SFXManager.instance.PlaySFX(suaraSelesaiRetakan);
 
@@ -88,7 +98,7 @@ public class AdeganRetakan2Scene : MonoBehaviour
         float tAudio = 0f;
         while (tAudio < 1f)
         {
-            tAudio += Time.deltaTime / 1.0f;
+            tAudio += Time.deltaTime / 0.9f;
             if (riftAudioSource != null)
                 riftAudioSource.volume = Mathf.Lerp(volAwal, 0f, tAudio);
             yield return null;
@@ -97,20 +107,17 @@ public class AdeganRetakan2Scene : MonoBehaviour
         if (riftAudioSource != null && riftAudioSource.isPlaying)
             riftAudioSource.Stop();
 
-        // 4. Pindah kembali ke Kos_Main
-        if (Application.CanStreamedLevelBeLoaded(namaSceneUtama))
-            SceneManager.LoadScene(namaSceneUtama);
+        GameLoopController.FinishActiveRiftAndReturnToMain(2, namaSceneUtama, skippedViaHelp: false);
     }
 
     void OnGUI()
     {
         if (fadeAlpha <= 0.001f || blackTex == null) return;
-        GUI.depth = -1000; // Pastikan layar hitam menutupi semua UI di layar
+        GUI.depth = -1000;
         GUI.color = new Color(0f, 0f, 0f, fadeAlpha);
         GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), blackTex);
         GUI.color = Color.white;
     }
-
 
     void OnDestroy()
     {

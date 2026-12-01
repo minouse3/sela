@@ -113,9 +113,17 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     {
         if (PauseMenuController.IsPaused || SleepMenuController.IsOpen || SleepMenuController.IsSleeping) return;
 
-        var state = GameLoopController.Instance?.State;
+        var ctrl = GameLoopController.Instance;
+        var state = ctrl != null ? ctrl.State : null;
         if (state == null) return;
-        if (state.phase != GamePhase.FreeRoam && (IsDedicatedStation || !panelOpen))
+
+        bool inDedicatedRift = state.phase == GamePhase.InRift && (ctrl.IsInRiftScene || ctrl.IsLoadingRiftScene);
+        if (inDedicatedRift)
+        {
+            if (panelOpen || IsDedicatedStation)
+                ClosePanel();
+        }
+        else if (state.phase != GamePhase.FreeRoam && (IsDedicatedStation || !panelOpen))
         {
             ReleaseLaptop();
             ReleaseDitaShot();
@@ -131,7 +139,7 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         if (!initialThoughtChecked)
         {
             initialThoughtChecked = true;
-            if (state.day == 1 && state.currentHour == GameState.StartHour && !state.hasE1)
+            if (!ctrl.IsInRiftScene && state.day == 1 && state.currentHour == GameState.StartHour && !state.hasE1)
                 ShowThought(NarrativeContent.MorningThought);
         }
         if (CanShowThought) thoughtTime -= Time.unscaledDeltaTime;
@@ -556,12 +564,8 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         
         if (GUIUtility.hotControl != 0 && GUIUtility.hotControl != prevHot)
         {
-            if (SFXManager.instance != null && SFXManager.instance.sfxSource != null)
-            {
-                SFXManager.instance.sfxSource.pitch = 1f;
-                SFXManager.instance.sfxSource.volume = 1f;
-                SFXManager.instance.PlaySFX(SFXManager.instance.click);
-            }
+            if (SFXManager.instance != null)
+                SFXManager.instance.PlayUIClick();
         }
 
         GUI.matrix = prevMatrix;
@@ -1095,6 +1099,13 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         GUILayout.Label(riftTitle, headerStyle);
         GUILayout.Label("Kamar terasa menjauh. Pegang benda jangkar untuk tenang lagi (Tekanan turun ke 3).", bodyStyle);
         GUILayout.Space(8);
+        var ctrl = GameLoopController.Instance;
+        string riftScene = GameLoopController.GetRiftSceneName(state.activeRiftIndex);
+        if (ctrl != null && !ctrl.IsInRiftScene && !string.IsNullOrEmpty(riftScene) && Application.CanStreamedLevelBeLoaded(riftScene))
+        {
+            if (GUILayout.Button("Masuk ke Ruang Retakan", buttonStyle, GUILayout.Height(34)))
+                ctrl.TryLaunchRiftScene(state.activeRiftIndex);
+        }
         if (GUILayout.Button("Selesaikan Retakan", buttonStyle, GUILayout.Height(34)))
             engine.ResolveRift(skippedViaHelp: false);
         if (GUILayout.Button("Lewati adegan ini", buttonStyle, GUILayout.Height(30)))

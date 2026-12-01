@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
+using SELA.UI;
 
 public class AudioSettings : MonoBehaviour
 {
@@ -14,44 +15,34 @@ public class AudioSettings : MonoBehaviour
 
     void Start()
     {
-        // Muat pengaturan volume tersimpan (default 1 = penuh)
-        float master = PlayerPrefs.GetFloat("MasterVol", 1f);
-        float bgm = PlayerPrefs.GetFloat("BGMVol", 1f);
-        float ambience = PlayerPrefs.GetFloat("AmbienceVol", 1f);
-        float sfx = PlayerPrefs.GetFloat("SFXVol", 1f);
-
-        if (masterSlider != null) masterSlider.value = master;
-        if (bgmSlider != null) bgmSlider.value = bgm;
-        if (ambienceSlider != null) ambienceSlider.value = ambience;
-        if (sfxSlider != null) sfxSlider.value = sfx;
-
-        SetMasterVolume(master);
-        SetBGMVolume(bgm);
-        SetAmbienceVolume(ambience);
-        SetSFXVolume(sfx);
+        if (masterSlider != null) masterSlider.SetValueWithoutNotify(GameSettings.MasterVolume);
+        if (bgmSlider != null) bgmSlider.SetValueWithoutNotify(GameSettings.BgmVolume);
+        if (ambienceSlider != null) ambienceSlider.SetValueWithoutNotify(GameSettings.AmbienceVolume);
+        if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(GameSettings.EffectsVolume);
+        GameSettings.ApplyMixer(mainMixer);
     }
 
     public void SetMasterVolume(float value)
     {
-        mainMixer.SetFloat("MasterVol", Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
-        PlayerPrefs.SetFloat("MasterVol", value);
+        GameSettings.MasterVolume = value;
+        GameSettings.ApplyMixer(mainMixer);
     }
 
     public void SetBGMVolume(float value)
     {
-        mainMixer.SetFloat("BGMVol", Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
-        PlayerPrefs.SetFloat("BGMVol", value);
+        GameSettings.BgmVolume = value;
+        GameSettings.ApplyMixer(mainMixer);
     }
 
     public void SetAmbienceVolume(float value)
     {
-        mainMixer.SetFloat("AmbienceVol", Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
-        PlayerPrefs.SetFloat("AmbienceVol", value);
+        GameSettings.AmbienceVolume = value;
+        GameSettings.ApplyMixer(mainMixer);
     }
 
     public void SetSFXVolume(float value)
     {
-        mainMixer.SetFloat("SFXVol", Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
-        PlayerPrefs.SetFloat("SFXVol", value);
+        GameSettings.EffectsVolume = value;
+        GameSettings.ApplyMixer(mainMixer);
     }
 }

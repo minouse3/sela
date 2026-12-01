@@ -18,7 +18,7 @@ public class PhoneNotificationAudio : MonoBehaviour
     float waktuTerakhirNotif = -10f;
 
     int lastDay = -1;
-    int lastHour = -1;
+    bool lastHasRiskyOffer;
     ApplicationStatus lastStatusA;
     ApplicationStatus lastStatusB;
 
@@ -37,7 +37,7 @@ public class PhoneNotificationAudio : MonoBehaviour
     {
         ui = FindFirstObjectByType<CoreLoopDebugUI>();
         var ctrl = GameLoopController.Instance;
-        if (ctrl != null && ctrl.Engine != null)
+        if (ctrl != null && !ctrl.IsInRiftScene && ctrl.Engine != null)
         {
             SimpanSnapshot(ctrl.State);
             ctrl.Engine.OnStateChanged += CekPerubahanUntukNotif;
@@ -55,24 +55,23 @@ public class PhoneNotificationAudio : MonoBehaviour
     {
         if (s == null) return;
         lastDay = s.day;
-        lastHour = s.currentHour;
+        lastHasRiskyOffer = s.HasOffer(CompanyId.AksesPrima);
         lastStatusA = s.applicationA.status;
         lastStatusB = s.applicationB.status;
     }
 
     void CekPerubahanUntukNotif(GameState s)
     {
-        if (s == null) return;
+        if (s == null || s.phase != GamePhase.FreeRoam) return;
 
-        bool adaPesanBaru =
-            (s.day != lastDay) ||
-            (s.currentHour != lastHour && s.currentHour > GameState.StartHour) ||
-            (s.applicationA.status != lastStatusA && s.applicationA.status != ApplicationStatus.NotSent) ||
-            (s.applicationB.status != lastStatusB && s.applicationB.status != ApplicationStatus.NotSent);
+        bool hariBaru = s.day != lastDay;
+        bool tawaranBaruC = !lastHasRiskyOffer && s.HasOffer(CompanyId.AksesPrima);
+        bool statusABerubah = s.applicationA.status != lastStatusA && s.applicationA.status != ApplicationStatus.NotSent;
+        bool statusBBerubah = s.applicationB.status != lastStatusB && s.applicationB.status != ApplicationStatus.NotSent;
 
         SimpanSnapshot(s);
 
-        if (adaPesanBaru)
+        if (hariBaru || tawaranBaruC || statusABerubah || statusBBerubah)
             PicuNotif();
     }
 

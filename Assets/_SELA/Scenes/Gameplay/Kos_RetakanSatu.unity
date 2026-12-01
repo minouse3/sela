@@ -4398,8 +4398,6 @@ GameObject:
   - component: {fileID: 183110695}
   - component: {fileID: 183110698}
   - component: {fileID: 183110697}
-  - component: {fileID: 183110699}
-  - component: {fileID: 183110700}
   m_Layer: 0
   m_Name: SM_Kasur
   m_TagString: Untagged
@@ -4459,7 +4457,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 183110700}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: SFXManager, Assembly-CSharp
         m_MethodName: PlaySFX
         m_Mode: 2
@@ -4535,39 +4533,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.9, y: 0.42, z: 2}
   m_Center: {x: 0, y: 0.21, z: 0}
---- !u!114 &183110699
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 183110692}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed236c44fb729514e98e0e3fc1b9d011, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BedSitAudio
---- !u!114 &183110700
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 183110692}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bffaa41554dc414c98f905d505481fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SFXManager
-  sfxSource: {fileID: 0}
-  skipAwalClick: 0.08
-  bed: {fileID: 0}
-  click: {fileID: 0}
-  hover: {fileID: 0}
-  door: {fileID: 0}
-  keyboard: {fileID: 0}
-  shower: {fileID: 0}
-  lightSwitch: {fileID: 0}
 --- !u!1 &185193580
 GameObject:
   m_ObjectHideFlags: 0
@@ -10081,9 +10046,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1694388104871626409, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 417408431}
-    - targetCorrespondingSourceObject: {fileID: 1694388104871626409, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 417408430}
   m_SourcePrefab: {fileID: 100100000, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
 --- !u!4 &417408424 stripped
 Transform:
@@ -10166,21 +10128,6 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 1694388104864216425, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
   m_PrefabInstance: {fileID: 417408423}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &417408430
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 417408425}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 930c44fa8313d2f4a811655b67fccfbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FootstepAudio
-  footstepSource: {fileID: 0}
-  walkClip: {fileID: 0}
-  runClip: {fileID: 0}
 --- !u!82 &417408431
 AudioSource:
   m_ObjectHideFlags: 0
@@ -17619,8 +17566,6 @@ GameObject:
   - component: {fileID: 727822885}
   - component: {fileID: 727822884}
   - component: {fileID: 727822883}
-  - component: {fileID: 727822882}
-  - component: {fileID: 727822881}
   m_Layer: 0
   m_Name: PengaturRetakan1
   m_TagString: Untagged
@@ -17628,57 +17573,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &727822881
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 727822880}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fed455e3a4103f4381efb3335ed7eab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  prompt: Pegang Meja
-  singleUse: 0
-  canInteract: 1
-  onInteract:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 727822883}
-        m_TargetAssemblyTypeName: AdeganRetakan1Scene, Assembly-CSharp
-        m_MethodName: SelesaikanRetakan
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!65 &727822882
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 727822880}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &727822883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34605,7 +34499,6 @@ GameObject:
   - component: {fileID: 1269604893}
   - component: {fileID: 1269604895}
   - component: {fileID: 1269604894}
-  - component: {fileID: 1269604896}
   m_Layer: 0
   m_Name: SM_Kursi_Jendela
   m_TagString: Untagged
@@ -34661,18 +34554,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1269604896}
-        m_TargetAssemblyTypeName: BedSitAudio, Assembly-CSharp
-        m_MethodName: MulaiDudukAtauTidur
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1269604895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34695,18 +34576,6 @@ MonoBehaviour:
   cameraForward: 0.22
   followEyes: 1
   lookLocked: 0
---- !u!114 &1269604896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1269604892}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed236c44fb729514e98e0e3fc1b9d011, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BedSitAudio
 --- !u!1 &1273816706
 GameObject:
   m_ObjectHideFlags: 0
@@ -45745,6 +45614,7 @@ GameObject:
   - component: {fileID: 1735226402}
   - component: {fileID: 1735226404}
   - component: {fileID: 1735226403}
+  - component: {fileID: 1735226405}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -45795,7 +45665,7 @@ CharacterController:
   m_Height: 1.8
   m_Radius: 0.24
   m_SlopeLimit: 45
-  m_StepOffset: 0.12
+  m_StepOffset: 0.15
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.9, z: 0}
@@ -45996,6 +45866,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1735226405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735226395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b038b4fa6ad7046a396c616ef5959b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SELACameraEyes
+  animator: {fileID: 0}
+  cam: {fileID: 0}
+  ikutiKepala: 0.9
+  lamaBlend: 0.12
+  stateAktif:
+  - JumpStart
+  - JumpAir
+  - JumpLand
 --- !u!1 &1741662892
 GameObject:
   m_ObjectHideFlags: 0
@@ -49513,7 +49403,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1880319668}
   - component: {fileID: 1880319671}
-  - component: {fileID: 1880319670}
   m_Layer: 0
   m_Name: SM_Meja
   m_TagString: Untagged
@@ -49538,19 +49427,6 @@ Transform:
   - {fileID: 1517315800}
   m_Father: {fileID: 128822829}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1880319670
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1880319667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4a05d373d97c1c4c89f9d55acaa7bf1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldObjectHook
-  station: 6
 --- !u!114 &1880319671
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49563,15 +49439,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fed455e3a4103f4381efb3335ed7eab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  prompt: "Rapikan meja \xB7 1 jam"
+  prompt: Pegang meja
   singleUse: 0
   canInteract: 1
   onInteract:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 859616779}
-        m_TargetAssemblyTypeName: SELA.Gameplay.DiegeticActivityController, Assembly-CSharp
-        m_MethodName: TriggerTidyDesk
+      - m_Target: {fileID: 727822883}
+        m_TargetAssemblyTypeName: AdeganRetakan1Scene, Assembly-CSharp
+        m_MethodName: SelesaikanRetakan
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

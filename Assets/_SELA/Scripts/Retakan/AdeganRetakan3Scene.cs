@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using SELA.UI;
 
 public class AdeganRetakan3Scene : MonoBehaviour
@@ -12,11 +11,11 @@ public class AdeganRetakan3Scene : MonoBehaviour
     public AudioSource riftAudioSource;
     public AudioClip suaraWhooshMasuk;
     public AudioClip bgmRetakan;
-    public AudioClip suaraDudukKursi;     // Isi file 'bed'
-    public AudioClip suaraSelesaiRetakan; // Isi file 'whoosh'
+    public AudioClip suaraDudukKursi;
+    public AudioClip suaraSelesaiRetakan;
 
-    bool sudahSelesai = false;
-    float fadeAlpha = 0f;
+    bool sudahSelesai;
+    float fadeAlpha;
     Texture2D blackTex;
 
     void Start()
@@ -25,7 +24,9 @@ public class AdeganRetakan3Scene : MonoBehaviour
         blackTex.SetPixel(0, 0, Color.black);
         blackTex.Apply();
 
-        // 1. Bunyikan WHOOSH & mulai BGM Retakan saat masuk
+        PlayerInteractor.Blocked = false;
+        FirstPersonController.SetCursorLocked(true);
+
         if (suaraWhooshMasuk != null && SFXManager.instance != null)
             SFXManager.instance.PlaySFX(suaraWhooshMasuk);
 
@@ -37,7 +38,6 @@ public class AdeganRetakan3Scene : MonoBehaviour
         }
     }
 
-    // Hubungkan ke Interactable (tombol E) pada Kursi Dekat Jendela
     public void PilihKursiJendela()
     {
         if (sudahSelesai) return;
@@ -47,7 +47,7 @@ public class AdeganRetakan3Scene : MonoBehaviour
 
     IEnumerator CutsceneSelesaiKursi()
     {
-        // 1. Layar langsung hitam & bunyi suara duduk/kursi
+        PlayerInteractor.Blocked = true;
         fadeAlpha = 1f;
 
         if (SFXManager.instance != null)
@@ -58,7 +58,6 @@ public class AdeganRetakan3Scene : MonoBehaviour
 
         yield return new WaitForSeconds(0.8f);
 
-        // 2. Bunyikan whoosh keluar & kecilkan BGM Retakan sampai habis
         if (suaraSelesaiRetakan != null && SFXManager.instance != null)
             SFXManager.instance.PlaySFX(suaraSelesaiRetakan);
 
@@ -75,9 +74,7 @@ public class AdeganRetakan3Scene : MonoBehaviour
         if (riftAudioSource != null && riftAudioSource.isPlaying)
             riftAudioSource.Stop();
 
-        // 3. Pindah kembali ke Kos_Main
-        if (Application.CanStreamedLevelBeLoaded(namaSceneUtama))
-            SceneManager.LoadScene(namaSceneUtama);
+        GameLoopController.FinishActiveRiftAndReturnToMain(3, namaSceneUtama, skippedViaHelp: false);
     }
 
     void OnGUI()

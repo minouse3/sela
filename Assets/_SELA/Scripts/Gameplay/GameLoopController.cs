@@ -1,16 +1,19 @@
 using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using SELA.Core;
 using SELA.Gameplay;
 using SELA.UI;
 
-/// <summary>
-/// Scene host for SELA's pure GameLoopEngine.
-/// Also applies Pagi / Siang / Malam skybox, directional, ambient & exterior lighting cues.
-/// </summary>
 public class GameLoopController : MonoBehaviour
 {
     public static GameLoopController Instance { get; private set; }
+
+    public const string MainGameplaySceneName = "Kos_Main";
+    public const string Rift1SceneName = "Kos_RetakanSatu";
+    public const string Rift2SceneName = "Kos_RetakanDua";
+    public const string Rift3SceneName = "Kos_RetakanTiga";
 
     [Header("Startup")]
     [SerializeField] bool autoLoadSaveOnStart = false;
@@ -27,8 +30,49 @@ public class GameLoopController : MonoBehaviour
 
     public GameLoopEngine Engine { get; private set; }
     public GameState State => Engine?.State;
+    public bool IsInRiftScene { get; private set; }
+    public int ActiveSceneRiftIndex { get; private set; }
+    public bool IsLoadingRiftScene { get; private set; }
 
     public event Action<string> OnWorldFocusRequested;
+
+    public static int InferRiftIndexFromSceneName(string sceneName)
+    {
+        if (string.Equals(sceneName, Rift1SceneName, StringComparison.OrdinalIgnoreCase)) return 1;
+        if (string.Equals(sceneName, Rift2SceneName, StringComparison.OrdinalIgnoreCase)) return 2;
+        if (string.Equals(sceneName, Rift3SceneName, StringComparison.OrdinalIgnoreCase)) return 3;
+        return 0;
+    }
+
+    public static string GetRiftSceneName(int riftIndex)
+    {
+        switch (riftIndex)
+        {
+            case 1: return Rift1SceneName;
+            case 2: return Rift2SceneName;
+            case 3: return Rift3SceneName;
+            default: return string.Empty;
+        }
+    }
+
+    public static void FinishActiveRiftAndReturnToMain(int fallbackRiftIndex, string mainSceneName = MainGameplaySceneName, bool skippedViaHelp = false)
+    {
+        int resolvedIndex = fallbackRiftIndex;
+        if (Instance != null && Instance.State != null && Instance.State.activeRiftIndex > 0)
+            resolvedIndex = Instance.State.activeRiftIndex;
+
+        GameSettings.PendingRiftSceneIndex = 0;
+        GameSettings.PendingCompletedRiftIndex = Mathf.Clamp(resolvedIndex, 1, 3);
+        GameSettings.PendingCompletedRiftSkipped = skippedViaHelp;
+        GameSettings.PendingBootMode = BootLoadMode.ContinueAutosave;
+
+        Time.timeScale = 1f;
+        PlayerInteractor.Blocked = false;
+
+        string target = string.IsNullOrWhiteSpace(mainSceneName) ? MainGameplaySceneName : mainSceneName;
+        if (Application.CanStreamedLevelBeLoaded(target))
+            SceneManager.LoadScene(target);
+    }
 
     void Awake()
     {
@@ -38,15 +82,26 @@ public class GameLoopController : MonoBehaviour
             return;
         }
         Instance = this;
+
+        ActiveSceneRiftIndex = InferRiftIndexFromSceneName(SceneManager.GetActiveScene().name);
+        IsInRiftScene = ActiveSceneRiftIndex > 0;
+        IsLoadingRiftScene = false;
+
         GameSettings.ApplyAudio();
         Engine = new GameLoopEngine();
         Engine.OnStateChanged += HandleStateChanged;
+        if (!IsInRiftScene)
+            Engine.OnRiftTriggered += HandleRiftTriggered;
     }
 
     void Start()
     {
         if (environmentTimeController == null)
-            environmentTimeController = GetComponent<EnvironmentTimeController>() ?? FindFirstObjectByType<EnvironmentTimeController>();
+        {
+            environmentTimeController = GetComponent<EnvironmentTimeController>();
+            if (environmentTimeController == null)
+                environmentTimeController = FindFirstObjectByType<EnvironmentTimeController>();
+        }
 
         if (mainDirectionalLight == null)
         {
@@ -60,8 +115,32 @@ public class GameLoopController : MonoBehaviour
             }
         }
 
+        if (IsInRiftScene)
+        {
+            // Never overwrite saves while loading a standalone Retakan scene.
+            if (Engine.Save.HasAnySave())
+                Engine.LoadAutosave(true);
+            else
+                Engine.StartNewGame(saveInitialCheckpoints: false);
+
+            int riftIndex = GameSettings.PendingRiftSceneIndex > 0
+                ? GameSettings.PendingRiftSceneIndex
+                : ActiveSceneRiftIndex;
+            GameSettings.PendingRiftSceneIndex = 0;
+
+            Engine.State.phase = GamePhase.InRift;
+            Engine.State.activeRiftIndex = riftIndex;
+            Engine.State.riftTriggeredToday = true;
+            return;
+        }
+
         BootLoadMode boot = GameSettings.PendingBootMode;
         GameSettings.PendingBootMode = BootLoadMode.Default;
+
+        int completedRift = GameSettings.PendingCompletedRiftIndex;
+        bool completedSkipped = GameSettings.PendingCompletedRiftSkipped;
+        GameSettings.PendingCompletedRiftIndex = 0;
+        GameSettings.PendingCompletedRiftSkipped = false;
 
         if (boot == BootLoadMode.NewGame)
             Engine.StartNewGame(saveInitialCheckpoints: true);
@@ -73,12 +152,36 @@ public class GameLoopController : MonoBehaviour
             Engine.LoadAutosave(true);
         else
             Engine.StartNewGame(saveInitialCheckpoints: !Engine.Save.HasAnySave());
+
+        if (completedRift > 0)
+        {
+            Engine.State.phase = GamePhase.InRift;
+            Engine.State.activeRiftIndex = completedRift;
+            Engine.State.riftTriggeredToday = true;
+            Engine.ResolveRift(skippedViaHelp: completedSkipped);
+            StartCoroutine(ShowPostRiftNotice(completedSkipped));
+        }
+    }
+
+    IEnumerator ShowPostRiftNotice(bool skipped)
+    {
+        yield return null;
+        var ui = FindFirstObjectByType<CoreLoopDebugUI>();
+        if (ui != null)
+        {
+            ui.ShowNoticeThought(skipped
+                ? "Tarik napas pelan. Kamar kembali seperti biasa."
+                : "Napas mulai teratur lagi. Kamar kembali seperti biasa.");
+        }
     }
 
     void OnDestroy()
     {
         if (Engine != null)
+        {
             Engine.OnStateChanged -= HandleStateChanged;
+            Engine.OnRiftTriggered -= HandleRiftTriggered;
+        }
         if (Instance == this)
             Instance = null;
     }
@@ -88,9 +191,36 @@ public class GameLoopController : MonoBehaviour
         OnWorldFocusRequested?.Invoke(stationId);
     }
 
+    public bool TryLaunchRiftScene(int riftIndex)
+    {
+        if (IsInRiftScene || IsLoadingRiftScene) return false;
+        string sceneName = GetRiftSceneName(riftIndex);
+        if (string.IsNullOrEmpty(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName))
+            return false;
+
+        IsLoadingRiftScene = true;
+        StartCoroutine(TransitionToRiftScene(riftIndex, sceneName));
+        return true;
+    }
+
+    void HandleRiftTriggered(int riftIndex, GameState state)
+    {
+        TryLaunchRiftScene(riftIndex);
+    }
+
+    IEnumerator TransitionToRiftScene(int riftIndex, string sceneName)
+    {
+        yield return new WaitForSecondsRealtime(GameSettings.ReduceMotion ? 0.05f : 0.35f);
+        GameSettings.PendingRiftSceneIndex = riftIndex;
+        Time.timeScale = 1f;
+        PlayerInteractor.Blocked = false;
+        SceneManager.LoadScene(sceneName);
+    }
+
     void HandleStateChanged(GameState state)
     {
-        ApplySessionLighting(state);
+        if (!IsInRiftScene)
+            ApplySessionLighting(state);
     }
 
     void ApplySessionLighting(GameState state)

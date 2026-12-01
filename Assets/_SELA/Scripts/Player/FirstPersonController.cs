@@ -170,6 +170,8 @@ public class FirstPersonController : MonoBehaviour
 
         // Lompat (Spasi)
         if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame && controller.isGrounded && !isCrouching && !jumping
+            && !isSeated && !PlayerInteractor.Blocked && !PauseMenuController.IsPaused
+            && (flyCamera == null || !flyCamera.IsFlying)
             && Cursor.lockState == CursorLockMode.Locked)
             StartCoroutine(JumpRoutine());
 
@@ -288,12 +290,12 @@ public class FirstPersonController : MonoBehaviour
 
     IEnumerator JumpRoutine()
     {
-    jumping = true;
-    if (driver) driver.Jump();                       // mulai animasi menekuk
-    yield return new WaitForSeconds(jumpDelay);      // tunggu dasar tekukan
-    if (controller.isGrounded)
-        verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-    jumping = false;
+        jumping = true;
+        if (driver) driver.Jump();
+        yield return new WaitForSeconds(jumpDelay);
+        if (controller.isGrounded && !isSeated && !PlayerInteractor.Blocked && !PauseMenuController.IsPaused)
+            verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        jumping = false;
     }
 
     public void SetAnimationState(int stateCode) { }

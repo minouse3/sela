@@ -3,39 +3,37 @@ using UnityEngine.InputSystem;
 
 public class BedSitAudio : MonoBehaviour
 {
-    private bool sedangDudukAtauTidur = false;
+    bool sedangDudukAtauTidur;
+    bool handledBySeatInteraction;
+
+    void Awake()
+    {
+        // SeatInteraction already plays SFXManager.instance.bed on Sit() and StandUp().
+        handledBySeatInteraction = GetComponent<SeatInteraction>() != null;
+    }
 
     void Update()
     {
+        if (handledBySeatInteraction) return;
         var kb = Keyboard.current;
         if (kb == null) return;
 
-        // Jika sedang duduk/tidur dan pemain menekan Q untuk berdiri
         if (sedangDudukAtauTidur && kb.qKey.wasPressedThisFrame)
-        {
             Berdiri();
-        }
     }
 
-    // Panggil fungsi ini dari On Interact () saat pemain menekan E
     public void MulaiDudukAtauTidur()
     {
-        if (!sedangDudukAtauTidur)
-        {
-            sedangDudukAtauTidur = true;
-            if (SFXManager.instance != null)
-            {
-                SFXManager.instance.PlaySFX(SFXManager.instance.bed);
-            }
-        }
+        if (handledBySeatInteraction || sedangDudukAtauTidur) return;
+        sedangDudukAtauTidur = true;
+        if (SFXManager.instance != null)
+            SFXManager.instance.PlaySFX(SFXManager.instance.bed);
     }
 
     void Berdiri()
     {
         sedangDudukAtauTidur = false;
         if (SFXManager.instance != null)
-        {
             SFXManager.instance.PlaySFX(SFXManager.instance.bed);
-        }
     }
 }

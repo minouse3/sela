@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using SELA.UI;
 
 public class AdeganRetakan1Scene : MonoBehaviour
@@ -14,15 +13,22 @@ public class AdeganRetakan1Scene : MonoBehaviour
     public AudioClip bgmRetakan;
     public AudioClip suaraSelesaiRetakan;
 
-    bool sudahSelesai = false;
+    bool sudahSelesai;
+    float fadeAlpha;
+    Texture2D blackTex;
 
     void Start()
     {
-        // 1. Bunyikan WHOOSH saat baru masuk ke scene retakan
+        blackTex = new Texture2D(1, 1);
+        blackTex.SetPixel(0, 0, Color.black);
+        blackTex.Apply();
+
+        PlayerInteractor.Blocked = false;
+        FirstPersonController.SetCursorLocked(true);
+
         if (suaraWhooshMasuk != null && SFXManager.instance != null)
             SFXManager.instance.PlaySFX(suaraWhooshMasuk);
 
-        // 2. Putar BGM Retakan
         if (riftAudioSource != null && bgmRetakan != null && !GameSettings.LowAtmosphere)
         {
             riftAudioSource.clip = bgmRetakan;
@@ -31,7 +37,6 @@ public class AdeganRetakan1Scene : MonoBehaviour
         }
     }
 
-    // Hubungkan fungsi ini ke Interactable (tombol E) pada Meja di ujung lorong
     public void SelesaikanRetakan()
     {
         if (sudahSelesai) return;
@@ -41,15 +46,39 @@ public class AdeganRetakan1Scene : MonoBehaviour
 
     IEnumerator ProsesKeluarRetakan()
     {
+        PlayerInteractor.Blocked = true;
+        fadeAlpha = 1f;
+
         if (suaraSelesaiRetakan != null && SFXManager.instance != null)
             SFXManager.instance.PlaySFX(suaraSelesaiRetakan);
+
+        float volAwal = riftAudioSource != null ? riftAudioSource.volume : 1f;
+        float tAudio = 0f;
+        while (tAudio < 1f)
+        {
+            tAudio += Time.deltaTime / 0.8f;
+            if (riftAudioSource != null)
+                riftAudioSource.volume = Mathf.Lerp(volAwal, 0f, tAudio);
+            yield return null;
+        }
 
         if (riftAudioSource != null && riftAudioSource.isPlaying)
             riftAudioSource.Stop();
 
-        yield return new WaitForSeconds(0.8f);
+        GameLoopController.FinishActiveRiftAndReturnToMain(1, namaSceneUtama, skippedViaHelp: false);
+    }
 
-        if (Application.CanStreamedLevelBeLoaded(namaSceneUtama))
-            SceneManager.LoadScene(namaSceneUtama);
+    void OnGUI()
+    {
+        if (fadeAlpha <= 0.001f || blackTex == null) return;
+        GUI.depth = -1000;
+        GUI.color = new Color(0f, 0f, 0f, fadeAlpha);
+        GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), blackTex);
+        GUI.color = Color.white;
+    }
+
+    void OnDestroy()
+    {
+        if (blackTex != null) Destroy(blackTex);
     }
 }

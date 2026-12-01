@@ -4197,8 +4197,6 @@ GameObject:
   - component: {fileID: 183110695}
   - component: {fileID: 183110698}
   - component: {fileID: 183110697}
-  - component: {fileID: 183110699}
-  - component: {fileID: 183110700}
   m_Layer: 0
   m_Name: SM_Kasur
   m_TagString: Untagged
@@ -4258,7 +4256,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 183110700}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: SFXManager, Assembly-CSharp
         m_MethodName: PlaySFX
         m_Mode: 2
@@ -4334,39 +4332,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.9, y: 0.42, z: 2}
   m_Center: {x: 0, y: 0.21, z: 0}
---- !u!114 &183110699
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 183110692}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed236c44fb729514e98e0e3fc1b9d011, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BedSitAudio
---- !u!114 &183110700
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 183110692}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bffaa41554dc414c98f905d505481fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SFXManager
-  sfxSource: {fileID: 0}
-  skipAwalClick: 0.08
-  bed: {fileID: 0}
-  click: {fileID: 0}
-  hover: {fileID: 0}
-  door: {fileID: 0}
-  keyboard: {fileID: 0}
-  shower: {fileID: 0}
-  lightSwitch: {fileID: 0}
 --- !u!1 &185193580
 GameObject:
   m_ObjectHideFlags: 0
@@ -10008,9 +9973,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1694388104871626409, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 417408431}
-    - targetCorrespondingSourceObject: {fileID: 1694388104871626409, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 417408430}
   m_SourcePrefab: {fileID: 100100000, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
 --- !u!4 &417408424 stripped
 Transform:
@@ -10093,21 +10055,6 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 1694388104864216425, guid: 678bf8bc91771fa498236de892b83d1d, type: 3}
   m_PrefabInstance: {fileID: 417408423}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &417408430
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 417408425}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 930c44fa8313d2f4a811655b67fccfbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FootstepAudio
-  footstepSource: {fileID: 0}
-  walkClip: {fileID: 0}
-  runClip: {fileID: 0}
 --- !u!82 &417408431
 AudioSource:
   m_ObjectHideFlags: 0
@@ -16154,37 +16101,6 @@ Transform:
   - {fileID: 1957564046}
   m_Father: {fileID: 1385833712}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 90}
---- !u!1 &673107738
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 673107739}
-  m_Layer: 0
-  m_Name: TitikUjungNormal
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &673107739
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 673107738}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.37, y: 0, z: -3.528}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 727822885}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &673199280
 GameObject:
   m_ObjectHideFlags: 0
@@ -17392,207 +17308,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
   bedakanNadaHover: 1
---- !u!1 &727822880
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 727822885}
-  - component: {fileID: 727822884}
-  - component: {fileID: 727822883}
-  - component: {fileID: 727822882}
-  - component: {fileID: 727822881}
-  m_Layer: 0
-  m_Name: PengaturRetakan1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &727822881
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 727822880}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fed455e3a4103f4381efb3335ed7eab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  prompt: Pegang Meja
-  singleUse: 0
-  canInteract: 1
-  onInteract:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 727822883}
-        m_TargetAssemblyTypeName: AdeganRetakan1Scene, Assembly-CSharp
-        m_MethodName: SelesaikanRetakan
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!65 &727822882
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 727822880}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &727822883
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 727822880}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a7503d8017d4414087def62356fca17, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AdeganRetakan1Scene
-  namaSceneUtama: Kos_Main
-  riftAudioSource: {fileID: 727822884}
-  suaraWhooshMasuk: {fileID: 8300000, guid: bcc06322fbda62c4bb0fa81fc40b28fb, type: 3}
-  bgmRetakan: {fileID: 8300000, guid: 271e40d1c3afe6b47b56710f8c52aa95, type: 3}
-  suaraSelesaiRetakan: {fileID: 8300000, guid: bcc06322fbda62c4bb0fa81fc40b28fb, type: 3}
---- !u!82 &727822884
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 727822880}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 8391429408002193859, guid: f529c37715d5de348bc819a3624fc965, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!4 &727822885
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 727822880}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 673107739}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &730030450
 GameObject:
   m_ObjectHideFlags: 0
@@ -34288,7 +34003,6 @@ GameObject:
   - component: {fileID: 1269604893}
   - component: {fileID: 1269604895}
   - component: {fileID: 1269604894}
-  - component: {fileID: 1269604896}
   m_Layer: 0
   m_Name: SM_Kursi_Jendela
   m_TagString: Untagged
@@ -34344,18 +34058,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1269604896}
-        m_TargetAssemblyTypeName: BedSitAudio, Assembly-CSharp
-        m_MethodName: MulaiDudukAtauTidur
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1269604895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34378,18 +34080,6 @@ MonoBehaviour:
   cameraForward: 0.22
   followEyes: 1
   lookLocked: 0
---- !u!114 &1269604896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1269604892}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed236c44fb729514e98e0e3fc1b9d011, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BedSitAudio
 --- !u!1 &1273816706
 GameObject:
   m_ObjectHideFlags: 0
@@ -45417,6 +45107,7 @@ GameObject:
   - component: {fileID: 1735226402}
   - component: {fileID: 1735226404}
   - component: {fileID: 1735226403}
+  - component: {fileID: 1735226405}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -45467,7 +45158,7 @@ CharacterController:
   m_Height: 1.8
   m_Radius: 0.24
   m_SlopeLimit: 45
-  m_StepOffset: 0.12
+  m_StepOffset: 0.15
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.9, z: 0}
@@ -45668,6 +45359,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1735226405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735226395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b038b4fa6ad7046a396c616ef5959b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SELACameraEyes
+  animator: {fileID: 0}
+  cam: {fileID: 0}
+  ikutiKepala: 0.9
+  lamaBlend: 0.12
+  stateAktif:
+  - JumpStart
+  - JumpAir
+  - JumpLand
 --- !u!1 &1741662892
 GameObject:
   m_ObjectHideFlags: 0
@@ -46530,9 +46241,6 @@ PrefabInstance:
       addedObject: {fileID: 1767366314}
     - targetCorrespondingSourceObject: {fileID: -6361372226490606890, guid: 6ec5fc1301865dd49ae7c7d49a561f26, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1767366313}
-    - targetCorrespondingSourceObject: {fileID: -6361372226490606890, guid: 6ec5fc1301865dd49ae7c7d49a561f26, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1767366312}
     - targetCorrespondingSourceObject: {fileID: -6361372226490606890, guid: 6ec5fc1301865dd49ae7c7d49a561f26, type: 3}
       insertIndex: -1
@@ -46619,36 +46327,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.8800004, y: 0.090000026, z: 2.0800004}
   m_Center: {x: -0.44000068, y: -0.022500126, z: 1.0400002}
---- !u!114 &1767366313
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767366306}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fed455e3a4103f4381efb3335ed7eab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  prompt: Berinteraksi
-  singleUse: 0
-  canInteract: 1
-  onInteract:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1958360930}
-        m_TargetAssemblyTypeName: AdeganRetakan2Scene, Assembly-CSharp
-        m_MethodName: PilihPintu07
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1767366314
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51160,8 +50838,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1958360934}
   - component: {fileID: 1958360933}
-  - component: {fileID: 1958360932}
-  - component: {fileID: 1958360931}
   - component: {fileID: 1958360930}
   - component: {fileID: 1958360929}
   m_Layer: 0
@@ -51289,57 +50965,6 @@ MonoBehaviour:
   suaraPintuBenar: {fileID: 8300000, guid: a8eadaa8f2eb011428bb3894dc3e26f2, type: 3}
   suaraPintuTerkunci: {fileID: 8300000, guid: b302aab49b73cec4da481aaeb10f395b, type: 3}
   suaraSelesaiRetakan: {fileID: 8300000, guid: bcc06322fbda62c4bb0fa81fc40b28fb, type: 3}
---- !u!114 &1958360931
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1958360928}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fed455e3a4103f4381efb3335ed7eab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  prompt: Pegang Meja
-  singleUse: 0
-  canInteract: 1
-  onInteract:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1958360928}
-        m_TargetAssemblyTypeName: AdeganRetakan1Scene, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!65 &1958360932
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1958360928}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!82 &1958360933
 AudioSource:
   m_ObjectHideFlags: 0
@@ -55259,6 +54884,5 @@ SceneRoots:
   - {fileID: 1917421122}
   - {fileID: 520250302}
   - {fileID: 128822829}
-  - {fileID: 727822885}
   - {fileID: 1958360934}
   - {fileID: 1767366304}
