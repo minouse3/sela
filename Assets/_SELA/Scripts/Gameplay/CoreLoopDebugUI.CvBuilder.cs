@@ -63,7 +63,7 @@ public partial class CoreLoopDebugUI
         GUILayout.BeginHorizontal();
 
         // LEFT: Resume Editor
-        GUILayout.BeginVertical(cardStyle, GUILayout.Width(390));
+        GUILayout.BeginVertical(cardStyle, GUILayout.MinWidth(270), GUILayout.MaxWidth(380));
         GUILayout.Label("Isi Pengalaman", portalRoleStyle);
         GUILayout.Space(6);
 
@@ -102,7 +102,7 @@ public partial class CoreLoopDebugUI
         GUI.enabled = state.hasE2;
         string e2Text = state.hasE2
             ? $"{(attE2 ? "[✓]" : "[  ]")}  E2 · Catatan Pengujian Manual"
-            : "[  ]  E2 · Belum tersedia (Hari 3)";
+            : "[  ]  E2 · Belum tersedia (Hari 2)";
         if (GUILayout.Button(e2Text, attE2 ? selectedChoiceStyle : dialogueChoiceStyle))
             attE2 = !attE2;
         GUI.enabled = true;

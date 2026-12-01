@@ -72,14 +72,26 @@ namespace SELA.UI
             }
         }
 
+        void Start()
+        {
+            GameSettings.OnTextScaleChanged += HandleTextScaleChanged;
+            HandleTextScaleChanged();
+        }
+
         void OnDestroy()
         {
+            GameSettings.OnTextScaleChanged -= HandleTextScaleChanged;
             if (Instance == this)
             {
                 Instance = null;
                 IsOpen = false;
                 IsSleeping = false;
             }
+        }
+
+        void HandleTextScaleChanged()
+        {
+            SelaUiTheme.ApplyTextScaleToHierarchy(transform, maxScaleCap: 1.32f);
         }
 
         void Update()

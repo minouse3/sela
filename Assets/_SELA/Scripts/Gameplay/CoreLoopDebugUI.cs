@@ -120,7 +120,9 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         if (state == null) return;
 
         bool inDedicatedRift = state.phase == GamePhase.InRift && (ctrl.IsInRiftScene || ctrl.IsLoadingRiftScene);
-        if (inDedicatedRift)
+        bool handledByEndingUi = (state.phase == GamePhase.FinalDecision || state.phase == GamePhase.Epilogue) &&
+                                 EndingFlowController.Instance != null;
+        if (inDedicatedRift || handledByEndingUi)
         {
             if (panelOpen || IsDedicatedStation)
                 ClosePanel();
@@ -153,10 +155,19 @@ public partial class CoreLoopDebugUI : MonoBehaviour
             if (!kb.escapeKey.wasPressedThisFrame) ReadDialogueInput(kb);
         }
         else if (state.phase == GamePhase.FreeRoam && laptop == null && !IsDedicatedStation &&
-                 !kb.escapeKey.wasPressedThisFrame && (kb.f1Key.wasPressedThisFrame || kb.tabKey.wasPressedThisFrame))
+                 !kb.escapeKey.wasPressedThisFrame)
         {
-            if (panelOpen) ClosePanel();
-            else if (!PlayerInteractor.Blocked) OpenStation(kb.tabKey.wasPressedThisFrame ? "Notes" : "Overview");
+            bool tabPressed = kb.tabKey.wasPressedThisFrame;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            bool f1Pressed = kb.f1Key.wasPressedThisFrame;
+#else
+            bool f1Pressed = false;
+#endif
+            if (tabPressed || f1Pressed)
+            {
+                if (panelOpen) ClosePanel();
+                else if (!PlayerInteractor.Blocked) OpenStation(tabPressed ? "Notes" : "Overview");
+            }
         }
     }
 
@@ -683,6 +694,8 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         else if (ditaShot != null || ditaPanelActive) DrawDitaScene(width, height);
         else if (activeSection == "Calendar") DrawCalendarView(state, width, height);
         else if (activeSection == "EvidenceBoard") DrawEvidenceBoardView(engine, state, width, height);
+        else if (activeSection == "BagAndOffers") DrawOfferFolderView(engine, state, width, height);
+        else if (activeSection == "Notes") DrawNotesSurfaceView(state, width, height);
         else return false;
         return true;
     }
@@ -752,8 +765,8 @@ public partial class CoreLoopDebugUI : MonoBehaviour
     void DrawDitaScene(float width, float height)
     {
         var line = dialogue?.Current;
-        float w = Mathf.Min(width - 40f, 850f);
-        float h = Mathf.Min(height * 0.33f, line != null && line.ChoiceCount > 0 ? 204f : 153f);
+        float w = Mathf.Min(width - 40f, 860f);
+        float h = Mathf.Min(height * 0.42f, line != null && line.ChoiceCount > 0 ? 248f : 168f);
         var box = new Rect((width - w) * 0.5f, height - h - 14f, w, h);
         GUI.DrawTexture(new Rect(box.x - 2f, box.y - 2f, box.width + 4f, box.height + 4f), borderTex);
         GUI.Box(box, "", panelStyle);
@@ -818,15 +831,18 @@ public partial class CoreLoopDebugUI : MonoBehaviour
         if (line.ChoiceCount == 0)
         {
             bool isLast = dialogue.WillFinishOnAdvance;
-            return GUILayout.Button(isLast ? finishLabel : nextLabel, buttonStyle, GUILayout.Height(29)) ? -1 : (int?)null;
+            return GUILayout.Button(isLast ? finishLabel : nextLabel, buttonStyle, GUILayout.Height(34)) ? -1 : (int?)null;
         }
 
         int? choice = null;
         for (int i = 0; i < line.ChoiceCount; i++)
         {
-            var style = dialogueChoice == i ? selectedChoiceStyle : dialogueChoiceStyle;
-            if (GUILayout.Button($"[{i + 1}] {line.ChoiceAt(i).Text}", style, GUILayout.MinHeight(30)))
+            bool selected = dialogueChoice == i;
+            var style = selected ? selectedChoiceStyle : dialogueChoiceStyle;
+            string prefix = selected ? $"► [{i + 1}] " : $"[{i + 1}] ";
+            if (GUILayout.Button($"{prefix}{line.ChoiceAt(i).Text}", style, GUILayout.MinHeight(36)))
                 choice = i;
+            GUILayout.Space(4);
         }
         return choice;
     }
@@ -967,13 +983,45 @@ public partial class CoreLoopDebugUI : MonoBehaviour
 
     void DrawNotes(GameState state)
     {
-        GUILayout.Label("Tujuan", subStyle);
+        GUILayout.BeginVertical(cardStyle);
+        GUILayout.Label("Tujuan Saat Ini", subStyle);
         GUILayout.Label(ActivitySystem.GetObjectiveHint(state), bodyStyle);
-        GUILayout.Space(10);
-        GUILayout.Label("Bukti", subStyle);
-        if (state.hasE0) GUILayout.Label("E0 · Contoh antarmuka dari proyek kuliah yang kukerjakan bersama tim.", bodyStyle);
-        if (state.hasE1) GUILayout.Label(EvidenceE1, bodyStyle);
-        if (state.hasE2) GUILayout.Label(EvidenceE2, bodyStyle);
+        GUILayout.EndVertical();
+        GUILayout.Space(8);
+
+        GUILayout.BeginVertical(cardStyle);
+        GUILayout.Label("Jadwal & Tenggat Minggu Ini", subStyle);
+        if (state.HasScheduledInterviewOn(state.day, out CompanyId todayCompany))
+            GUILayout.Label($"• Hari ini jam 13:00 — Interview {ActivitySystem.GetCompanyName(todayCompany)}", bodyStyle);
+        GUILayout.Label($"• Studio Lajur: Tutup Hari 3, 22:00 ({ApplicationLabel(state.applicationA.status)})", bodyStyle);
+        GUILayout.Label($"• Koperasi Pijar: Buka Hari 3 – Tutup Hari 5, 22:00 ({ApplicationLabel(state.applicationB.status)})", bodyStyle);
+        GUILayout.Label($"• Sewa Kamar 07 berakhir Hari 7 malam  ·  Tiket bus pulang: Tanggal 8 pagi", mutedStyle);
+        GUILayout.EndVertical();
+        GUILayout.Space(8);
+
+        GUILayout.BeginVertical(cardStyle);
+        GUILayout.Label("Portofolio Bukti", subStyle);
+        GUILayout.Label($"• E0 {(state.hasE0 ? "[✓]" : "[  ]")} — Contoh antarmuka proyek kuliah bersama tim.", bodyStyle);
+        GUILayout.Label($"• E1 {(state.hasE1 ? "[✓]" : $"[{state.GetEvidenceProgress(EvidenceId.E1)}/{GameState.EvidenceStepsRequired}]")} — {EvidenceE1}", bodyStyle);
+        GUILayout.Label($"• E2 {(state.hasE2 ? "[✓]" : $"[{state.GetEvidenceProgress(EvidenceId.E2)}/{GameState.EvidenceStepsRequired}]")} — {EvidenceE2}", bodyStyle);
+        GUILayout.EndVertical();
+        GUILayout.Space(8);
+
+        GUILayout.BeginVertical(cardStyle);
+        GUILayout.Label("Ringkasan Verifikasi Perusahaan", subStyle);
+        DrawVerificationSummaryLine(state, CompanyId.StudioLajur);
+        DrawVerificationSummaryLine(state, CompanyId.KoperasiPijar);
+        DrawVerificationSummaryLine(state, CompanyId.AksesPrima);
+        GUILayout.EndVertical();
+    }
+
+    void DrawVerificationSummaryLine(GameState state, CompanyId company)
+    {
+        var ver = state.GetVerification(company);
+        string status = ver != null && ver.isVerified
+            ? (company == CompanyId.AksesPrima ? "Sudah dicek (Berisiko: tahan ijazah & penalti)" : "Sudah dicek (4 aspek jelas)")
+            : "Belum dicek";
+        GUILayout.Label($"• {ActivitySystem.GetCompanyName(company)}: {status}", bodyStyle);
     }
 
     void DrawActivityButton(GameLoopEngine engine, ActivityRequest req)

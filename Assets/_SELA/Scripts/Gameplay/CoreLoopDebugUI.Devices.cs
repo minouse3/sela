@@ -27,6 +27,39 @@ public partial class CoreLoopDebugUI
     readonly GUIContent deviceMeasureContent = new GUIContent();
     int deviceClockHour = -1;
     string deviceClockText;
+    static int lastReadMotherDay;
+    static int lastReadDitaDay;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetDeviceReadState()
+    {
+        lastReadMotherDay = 0;
+        lastReadDitaDay = 0;
+    }
+
+    public static void ResetUnreadPhoneTracking()
+    {
+        lastReadMotherDay = 0;
+        lastReadDitaDay = 0;
+    }
+
+    public static bool HasUnreadMotherMessage(GameState state)
+    {
+        if (state == null) return false;
+        if (state.day == 1 && !state.readOpeningMotherMessage) return true;
+        return state.day > lastReadMotherDay;
+    }
+
+    public static bool HasUnreadDitaMessage(GameState state)
+    {
+        if (state == null) return false;
+        return state.day > lastReadDitaDay;
+    }
+
+    public static bool HasUnreadPhoneMessages(GameState state)
+    {
+        return HasUnreadMotherMessage(state) || HasUnreadDitaMessage(state);
+    }
 
     void DrawLaptopDevice(GameLoopEngine engine, GameState state, float width, float height)
     {
@@ -202,10 +235,10 @@ public partial class CoreLoopDebugUI
         switch (page)
         {
             case PhonePage.Home:
-                DrawPhoneLauncher(content, DeviceTime(state));
+                DrawPhoneLauncher(content, DeviceTime(state), HasUnreadPhoneMessages(state));
                 break;
             case PhonePage.Inbox:
-                DrawPhoneInbox(content);
+                DrawPhoneInbox(content, state);
                 break;
             case PhonePage.Mother:
             case PhonePage.Dita:
@@ -221,7 +254,7 @@ public partial class CoreLoopDebugUI
         }
     }
 
-    void DrawPhoneLauncher(Rect content, string time)
+    void DrawPhoneLauncher(Rect content, string time, bool hasUnread)
     {
         GUI.Label(new Rect(content.x + 4f, content.y + 8f, content.width - 8f, 49f), time, deviceClockStyle);
         DeviceFill(new Rect(content.x + 4f, content.y + 67f, content.width - 8f, 1f), PhoneSage);
@@ -233,27 +266,39 @@ public partial class CoreLoopDebugUI
         DeviceFill(new Rect(x + 5f, y + 14f, 5f, 7f), PhoneOlive, 2f);
         DeviceFill(new Rect(x + 6f, y + 6f, 14f, 2f), DevicePaper, 1f);
         DeviceFill(new Rect(x + 6f, y + 11f, 10f, 2f), DevicePaper, 1f);
+        if (hasUnread)
+        {
+            var dot = new Rect(tile.xMax - 36f, tile.y - 6f, 40f, 17f);
+            DeviceFill(dot, PhoneClay, 8f);
+            GUI.Label(dot, "BARU", deviceLightLabel);
+        }
         GUI.Label(new Rect(tile.x, tile.y + 39f, tile.width, 25f), "Pesan", deviceCenteredLabel);
         if (GUI.Button(tile, GUIContent.none, GUIStyle.none))
             SetPhonePage(PhonePage.Inbox);
     }
 
-    void DrawPhoneInbox(Rect content)
+    void DrawPhoneInbox(Rect content, GameState state)
     {
         GUI.Label(new Rect(content.x, content.y, content.width, 26f), "Kotak masuk", headerStyle);
-        if (DrawPhoneInboxRow(new Rect(content.x, content.y + 34f, content.width, 53f), "I", NarrativeContent.MotherGreeting.Speaker, PhoneBlush))
+        if (DrawPhoneInboxRow(new Rect(content.x, content.y + 34f, content.width, 53f), "I", NarrativeContent.MotherGreeting.Speaker, PhoneBlush, HasUnreadMotherMessage(state)))
             SetPhonePage(PhonePage.Mother);
-        if (DrawPhoneInboxRow(new Rect(content.x, content.y + 94f, content.width, 53f), "D", NarrativeContent.DitaMessage.Speaker, PhoneSage))
+        if (DrawPhoneInboxRow(new Rect(content.x, content.y + 94f, content.width, 53f), "D", NarrativeContent.DitaMessage.Speaker, PhoneSage, HasUnreadDitaMessage(state)))
             SetPhonePage(PhonePage.Dita);
     }
 
-    bool DrawPhoneInboxRow(Rect rect, string initial, string sender, Color accent)
+    bool DrawPhoneInboxRow(Rect rect, string initial, string sender, Color accent, bool unread)
     {
         DeviceFill(rect, rect.Contains(Event.current.mousePosition) ? accent : DeviceLight, 8f);
         var avatar = new Rect(rect.x + 9f, rect.y + 11f, 31f, 31f);
         DeviceFill(avatar, accent, 15f);
         GUI.Label(avatar, initial, deviceCenteredLabel);
-        GUI.Label(new Rect(rect.x + 49f, rect.y + 15f, rect.width - 76f, 24f), sender, subStyle);
+        GUI.Label(new Rect(rect.x + 49f, rect.y + 15f, rect.width - 118f, 24f), sender, subStyle);
+        if (unread)
+        {
+            var pill = new Rect(rect.xMax - 68f, rect.y + 16f, 42f, 20f);
+            DeviceFill(pill, PhoneClay, 6f);
+            GUI.Label(pill, "Baru", deviceLightLabel);
+        }
         GUI.Label(new Rect(rect.xMax - 24f, rect.y, 20f, rect.height), "›", deviceCenteredLabel);
         return GUI.Button(rect, GUIContent.none, GUIStyle.none);
     }
@@ -261,6 +306,11 @@ public partial class CoreLoopDebugUI
     void DrawPhoneThread(Rect content, PhonePage page, GameState state)
     {
         bool mother = page == PhonePage.Mother;
+        if (state != null)
+        {
+            if (mother) lastReadMotherDay = Mathf.Max(lastReadMotherDay, state.day);
+            else lastReadDitaDay = Mathf.Max(lastReadDitaDay, state.day);
+        }
         string headerName = mother ? "Ibu" : "Dita";
         GUI.Label(new Rect(content.x, content.y, content.width, 25f), headerName, headerStyle);
         DeviceFill(new Rect(content.x, content.y + 31f, content.width, 1f), mother ? PhoneBlush : PhoneSage);

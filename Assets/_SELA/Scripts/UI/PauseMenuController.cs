@@ -96,16 +96,24 @@ namespace SELA.UI
         void Start()
         {
             GameSettings.ApplyMixer(mainMixer);
+            GameSettings.OnTextScaleChanged += HandleTextScaleChanged;
+            HandleTextScaleChanged();
         }
 
         void OnDestroy()
         {
+            GameSettings.OnTextScaleChanged -= HandleTextScaleChanged;
             if (Instance == this)
             {
                 Instance = null;
                 IsPaused = false;
                 Time.timeScale = 1f;
             }
+        }
+
+        void HandleTextScaleChanged()
+        {
+            SelaUiTheme.ApplyTextScaleToHierarchy(transform, maxScaleCap: 1.32f);
         }
 
         void Update()
@@ -132,8 +140,9 @@ namespace SELA.UI
                 return;
             }
 
-            // Let active gameplay overlays (Sleep, Laptop, or CoreLoop panel) consume Escape first.
+            // Let active gameplay overlays (Sleep, Ending, Laptop, or CoreLoop panel) consume Escape first.
             if (SleepMenuController.IsOpen || SleepMenuController.IsSleeping ||
+                EndingFlowController.IsOpen ||
                 LaptopInteraction.AnyOpen || CoreLoopDebugUI.IsPanelOpen)
                 return;
 

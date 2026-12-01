@@ -552,5 +552,31 @@ namespace SELA.Core.Tests
             StringAssert.Contains("Terlambat", NarrativeContent.GetRiftWrongTargetLine(2, 1));
             StringAssert.Contains("Kursi", NarrativeContent.GetRiftWrongTargetLine(3, 0));
         }
+
+        [Test]
+        public void ObjectiveHint_TracksOnboardingInterviewOfferAndRiftStates()
+        {
+            // Onboarding sequence -> normal gameplay objective
+            Assert.IsTrue(engine.MarkOpeningMotherMessageRead());
+            Assert.IsTrue(engine.MarkEvidenceBoardInspected());
+            Assert.IsTrue(engine.MarkLaptopOpened());
+
+            // Scheduled interview today highlights interview
+            engine.State.day = 2;
+            engine.State.applicationA.status = ApplicationStatus.Scheduled;
+            engine.State.applicationA.interviewDay = 2;
+            engine.State.applicationA.interviewHour = 13;
+            StringAssert.Contains("13:00", ActivitySystem.GetObjectiveHint(engine.State));
+
+            // Offer received on Day 4+ highlights Map Tawaran / keputusan
+            engine.State.day = 4;
+            engine.State.applicationA.status = ApplicationStatus.Offered;
+            Assert.IsFalse(string.IsNullOrWhiteSpace(ActivitySystem.GetObjectiveHint(engine.State)));
+
+            // Active Rift phase returns Rift objective guidance
+            engine.State.phase = GamePhase.InRift;
+            engine.State.activeRiftIndex = 2;
+            Assert.IsFalse(string.IsNullOrWhiteSpace(ActivitySystem.GetObjectiveHint(engine.State)));
+        }
     }
 }

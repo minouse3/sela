@@ -2718,6 +2718,7 @@ MonoBehaviour:
   - {fileID: 1509369458}
   energyFilledColor: {r: 0.682, g: 0.455, b: 0.384, a: 1}
   pressureFilledColor: {r: 0.769, g: 0.361, b: 0.243, a: 1}
+  pressureHighColor: {r: 0.706, g: 0.22, b: 0.165, a: 1}
   slotEmptyColor: {r: 0.812, g: 0.776, b: 0.706, a: 1}
 --- !u!114 &133016197
 MonoBehaviour:
@@ -14512,6 +14513,51 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!1 &588226204
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 588226206}
+  - component: {fileID: 588226205}
+  m_Layer: 0
+  m_Name: EndingFlowCanvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &588226205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588226204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 241991ee4129e4f49b0b12de1fc454c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SELA.UI.EndingFlowController
+  mainMenuSceneName: MainMenu
+--- !u!4 &588226206
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588226204}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &592800412
 GameObject:
   m_ObjectHideFlags: 0
@@ -53846,3 +53892,4 @@ SceneRoots:
   - {fileID: 265488719}
   - {fileID: 1917421122}
   - {fileID: 520250302}
+  - {fileID: 588226206}

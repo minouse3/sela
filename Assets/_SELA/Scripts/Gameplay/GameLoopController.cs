@@ -151,7 +151,10 @@ public class GameLoopController : MonoBehaviour
         GameSettings.PendingCompletedRiftSkipped = false;
 
         if (boot == BootLoadMode.NewGame)
+        {
+            CoreLoopDebugUI.ResetUnreadPhoneTracking();
             Engine.StartNewGame(saveInitialCheckpoints: true);
+        }
         else if (boot == BootLoadMode.ContinueAutosave && Engine.Save.HasAnySave())
             Engine.LoadAutosave(true);
         else if (boot == BootLoadMode.LoadDayStart && Engine.Save.HasDayStartCheckpoint())

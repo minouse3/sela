@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -17,6 +18,7 @@ namespace SELA.UI
         public static int PendingRiftSceneIndex;
         public static int PendingCompletedRiftIndex;
         public static bool PendingCompletedRiftSkipped;
+        public static event Action OnTextScaleChanged;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
@@ -25,6 +27,7 @@ namespace SELA.UI
             PendingRiftSceneIndex = 0;
             PendingCompletedRiftIndex = 0;
             PendingCompletedRiftSkipped = false;
+            OnTextScaleChanged = null;
         }
 
         const string KeyMasterVol = "SELA_MasterVol";
@@ -37,6 +40,7 @@ namespace SELA.UI
         const string KeyReduceMotion = "SELA_ReduceMotion";
         const string KeyTextScaleIndex = "SELA_TextScaleIndex"; // 0 = 100%, 1 = 125%, 2 = 150%
         const string KeyLowAtmosphere = "SELA_LowAtmosphere";
+        const string KeyContentNoticeSeen = "SELA_ContentNoticeSeen";
 
         public static float MasterVolume
         {
@@ -90,10 +94,21 @@ namespace SELA.UI
         public static int TextScaleIndex
         {
             get => Mathf.Clamp(PlayerPrefs.GetInt(KeyTextScaleIndex, 0), 0, 2);
-            set => PlayerPrefs.SetInt(KeyTextScaleIndex, Mathf.Clamp(value, 0, 2));
+            set
+            {
+                int clamped = Mathf.Clamp(value, 0, 2);
+                PlayerPrefs.SetInt(KeyTextScaleIndex, clamped);
+                OnTextScaleChanged?.Invoke();
+            }
         }
 
         public static float TextScaleMultiplier => TextScaleIndex == 2 ? 1.5f : (TextScaleIndex == 1 ? 1.25f : 1.0f);
+
+        public static bool HasSeenContentNotice
+        {
+            get => PlayerPrefs.GetInt(KeyContentNoticeSeen, 0) == 1;
+            set => PlayerPrefs.SetInt(KeyContentNoticeSeen, value ? 1 : 0);
+        }
 
         public static bool LowAtmosphere
         {

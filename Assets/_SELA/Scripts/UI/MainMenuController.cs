@@ -73,6 +73,10 @@ namespace SELA.UI
 
         SaveSystem saveSystem;
         bool isTransitioning;
+        GameObject contentNoticePanel;
+        TMP_Text noticeScaleBtnLabel;
+        TMP_Text noticeMotionBtnLabel;
+        TMP_Text noticeAtmoBtnLabel;
 
         void Awake()
         {
@@ -93,6 +97,8 @@ namespace SELA.UI
             RefreshSaveStateUI();
             SyncSettingsUI();
             GameSettings.ApplyMixer(mainMixer);
+            GameSettings.OnTextScaleChanged += HandleTextScaleChanged;
+            HandleTextScaleChanged();
 
             if (fadeOverlay != null)
             {
@@ -100,6 +106,16 @@ namespace SELA.UI
                 fadeOverlay.blocksRaycasts = false;
                 StartCoroutine(FadeTo(0f, GameSettings.ReduceMotion ? 0f : 0.3f));
             }
+        }
+
+        void OnDestroy()
+        {
+            GameSettings.OnTextScaleChanged -= HandleTextScaleChanged;
+        }
+
+        void HandleTextScaleChanged()
+        {
+            SelaUiTheme.ApplyTextScaleToHierarchy(transform, maxScaleCap: 1.32f);
         }
 
 
@@ -245,13 +261,139 @@ namespace SELA.UI
                 ShowOnlyPanel(confirmNewGamePanel);
                 return;
             }
-            StartGameplay(BootLoadMode.NewGame);
+            BeginNewGameOrShowNotice();
         }
 
         public void OnConfirmNewGameYes()
         {
             PlayClick();
+            BeginNewGameOrShowNotice();
+        }
+
+        void BeginNewGameOrShowNotice()
+        {
+            if (!GameSettings.HasSeenContentNotice)
+            {
+                EnsureContentNoticePanel();
+                RefreshContentNoticeLabels();
+                ShowOnlyPanel(contentNoticePanel);
+                return;
+            }
             StartGameplay(BootLoadMode.NewGame);
+        }
+
+        void EnsureContentNoticePanel()
+        {
+            if (contentNoticePanel != null) return;
+
+            var canvas = GetComponentInParent<Canvas>();
+            Transform parent = canvas != null ? canvas.transform : transform;
+
+            var backdrop = SelaUiTheme.CreatePanel("ContentNoticePanel", parent, SelaUiTheme.BackdropDark, withGrain: false);
+            SelaUiTheme.Stretch(backdrop.rectTransform);
+            contentNoticePanel = backdrop.gameObject;
+
+            var card = SelaUiTheme.CreatePanel("NoticeCard", backdrop.transform, SelaUiTheme.CardPaper, withGrain: true);
+            var cardRt = card.rectTransform;
+            cardRt.anchorMin = new Vector2(0.5f, 0.5f);
+            cardRt.anchorMax = new Vector2(0.5f, 0.5f);
+            cardRt.pivot = new Vector2(0.5f, 0.5f);
+            cardRt.sizeDelta = new Vector2(680f, 0f);
+
+            var outline = card.gameObject.AddComponent<UnityEngine.UI.Outline>();
+            outline.effectColor = new Color(0.18f, 0.23f, 0.20f, 0.35f);
+            outline.effectDistance = new Vector2(2f, -2f);
+
+            var vlg = card.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
+            vlg.padding = new RectOffset(32, 32, 28, 28);
+            vlg.spacing = 12f;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+
+            var fitter = card.gameObject.AddComponent<UnityEngine.UI.ContentSizeFitter>();
+            fitter.horizontalFit = UnityEngine.UI.ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
+
+            SelaUiTheme.CreateText("Tag", card.transform, "INFORMASI KONTEN & PENGATURAN AWAL", 13f, SelaUiTheme.Terracotta, FontStyles.Bold);
+            SelaUiTheme.CreateText("Title", card.transform, "Sebelum Memulai 7 Hari di Kamar 07", 24f, SelaUiTheme.InkDark, FontStyles.Bold);
+            SelaUiTheme.CreateText("Body", card.transform,
+                "SELA adalah cerita interaktif tentang tekanan transisi kerja setelah lulus, keraguan diri, dan hak membaca syarat kerja secara sadar.\n\n" +
+                "Game ini tidak menggunakan jumpscare atau konten kekerasan. Saat tekanan tinggi, beberapa adegan reflektif (Retakan) dapat dilewati kapan saja lewat menu Jeda [Esc], dan seluruh isyarat penting tersedia dalam bentuk teks.",
+                15f, SelaUiTheme.InkDark);
+
+            var optsRow = SelaUiTheme.CreateUIObject("QuickPrefsRow", card.transform);
+            var rowHlg = optsRow.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
+            rowHlg.spacing = 10f;
+            rowHlg.childControlWidth = true;
+            rowHlg.childControlHeight = true;
+            rowHlg.childForceExpandWidth = true;
+
+            var btnScale = SelaUiTheme.CreateButton("QuickScaleBtn", optsRow.transform, "Skala Teks: 100%", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 14f, 40f);
+            noticeScaleBtnLabel = btnScale.GetComponentInChildren<TMP_Text>(true);
+            btnScale.onClick.AddListener(() =>
+            {
+                PlayClick();
+                GameSettings.TextScaleIndex = (GameSettings.TextScaleIndex + 1) % 3;
+                SyncSettingsUI();
+                RefreshContentNoticeLabels();
+            });
+
+            var btnMotion = SelaUiTheme.CreateButton("QuickMotionBtn", optsRow.transform, "Kurangi Gerak: Mati", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 14f, 40f);
+            noticeMotionBtnLabel = btnMotion.GetComponentInChildren<TMP_Text>(true);
+            btnMotion.onClick.AddListener(() =>
+            {
+                PlayClick();
+                GameSettings.ReduceMotion = !GameSettings.ReduceMotion;
+                SyncSettingsUI();
+                RefreshContentNoticeLabels();
+            });
+
+            var btnAtmo = SelaUiTheme.CreateButton("QuickAtmoBtn", optsRow.transform, "Atmosfer Ringan: Mati", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 14f, 40f);
+            noticeAtmoBtnLabel = btnAtmo.GetComponentInChildren<TMP_Text>(true);
+            btnAtmo.onClick.AddListener(() =>
+            {
+                PlayClick();
+                GameSettings.LowAtmosphere = !GameSettings.LowAtmosphere;
+                SyncSettingsUI();
+                RefreshContentNoticeLabels();
+            });
+
+            var actionsRow = SelaUiTheme.CreateUIObject("ActionsRow", card.transform);
+            var actHlg = actionsRow.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
+            actHlg.spacing = 12f;
+            actHlg.childControlWidth = true;
+            actHlg.childControlHeight = true;
+            actHlg.childForceExpandWidth = true;
+
+            var backBtn = SelaUiTheme.CreateButton("BackBtn", actionsRow.transform, "Kembali", SelaUiTheme.PaperCream, SelaUiTheme.InkDark, 16f, 46f);
+            backBtn.onClick.AddListener(OnCloseSubPanelsClicked);
+
+            var startBtn = SelaUiTheme.CreateButton("StartDay1Btn", actionsRow.transform, "Paham, Mulai Hari 1", SelaUiTheme.SlateAccent, SelaUiTheme.CardPaper, 16f, 46f);
+            startBtn.onClick.AddListener(() =>
+            {
+                PlayClick();
+                GameSettings.HasSeenContentNotice = true;
+                GameSettings.Save();
+                CloseAllSubPanels();
+                StartGameplay(BootLoadMode.NewGame);
+            });
+
+            if (fadeOverlay != null)
+                fadeOverlay.transform.SetAsLastSibling();
+
+            SelaUiTheme.ApplyTextScaleToHierarchy(contentNoticePanel.transform, maxScaleCap: 1.32f);
+        }
+
+        void RefreshContentNoticeLabels()
+        {
+            if (noticeScaleBtnLabel != null)
+                noticeScaleBtnLabel.text = $"Skala Teks: {Mathf.RoundToInt(GameSettings.TextScaleMultiplier * 100f)}%";
+            if (noticeMotionBtnLabel != null)
+                noticeMotionBtnLabel.text = $"Kurangi Gerak: {(GameSettings.ReduceMotion ? "Aktif" : "Mati")}";
+            if (noticeAtmoBtnLabel != null)
+                noticeAtmoBtnLabel.text = $"Atmosfer Ringan: {(GameSettings.LowAtmosphere ? "Aktif" : "Mati")}";
         }
 
         public void OnContinueClicked()
@@ -338,6 +480,7 @@ namespace SELA.UI
             if (settingsPanel) settingsPanel.SetActive(false);
             if (creditsPanel) creditsPanel.SetActive(false);
             if (confirmNewGamePanel) confirmNewGamePanel.SetActive(false);
+            if (contentNoticePanel) contentNoticePanel.SetActive(false);
         }
 
         bool HasOpenSubPanel()
@@ -345,7 +488,8 @@ namespace SELA.UI
             return (loadPanel && loadPanel.activeSelf) ||
                    (settingsPanel && settingsPanel.activeSelf) ||
                    (creditsPanel && creditsPanel.activeSelf) ||
-                   (confirmNewGamePanel && confirmNewGamePanel.activeSelf);
+                   (confirmNewGamePanel && confirmNewGamePanel.activeSelf) ||
+                   (contentNoticePanel && contentNoticePanel.activeSelf);
         }
 
         void SetToast(string msg)

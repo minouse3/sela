@@ -127,60 +127,60 @@ flowchart LR
 
 ## Fase 3: Sistem UI Kustom Konsisten (*Cat Poster Kos*, Anti-Glitch)
 
-### Task 5: Buat UI Theme Kit & Polish Font/Kertas untuk uGUI (`MainMenu`, `HUD`, `Pause`, `Sleep`)
+### Task 5: Buat UI Theme Kit & Polish Font/Kertas untuk uGUI (`MainMenu`, `HUD`, `Pause`, `Sleep`) *(Selesai)*
 - **Tujuan**: Menyamakan kualitas visual dan kestabilan seluruh layar uGUI agar tidak ada teks buram/kepotong, tidak terasa seperti kotak polos, dan tampil bersih di 720p maupun 1080p.
 - **File Target**:
   - `Assets/_SELA/Scripts/UI/SelaUiTheme.cs` *(baru: palet warna, helper pembuatan kartu kertas, lipatan sudut, tombol, dan tekstur grain prosedural ringan)*
-  - `Assets/_SELA/Scripts/Editor/MainMenuSceneBuilder.cs`
+  - `Assets/_SELA/Scripts/UI/GameSettings.cs`
+  - `Assets/_SELA/Scripts/UI/MainMenuController.cs`
   - `Assets/_SELA/Scripts/UI/GameplayHudController.cs`
   - `Assets/_SELA/Scripts/UI/PauseMenuController.cs`
   - `Assets/_SELA/Scripts/UI/SleepMenuController.cs`
   - `Assets/_SELA/Scenes/MainMenu/MainMenu.unity` & `Assets/_SELA/Scenes/Gameplay/Kos_Main.unity`
 - **Rincian Pekerjaan**:
-  - [ ] Impor/siapkan 1 pasangan font bersih TMP (mis. sans-serif hangat yang mendukung tanda baca Indonesia rapi) atau setel tipografi hierarki seragam + tekstur grain kertas tipis (`256x256` tileable) di semua kartu kertas.
-  - [ ] Pastikan `TextScaleIndex` (`100% / 125% / 150%`) benar-benar memengaruhi ukuran teks uGUI (HUD, Pause, Sleep, Main Menu) secara *live* tanpa membuat teks keluar dari batas tombol/kartu.
-  - [ ] Tambah **Layar Informasi Konten & Pengaturan Awal** singkat saat pertama kali klik `Mulai Baru` (sesuai GDD §3.14).
-  - [ ] Pastikan indikator `TENAGA` & `TEKANAN` di `GameplayHudCanvas` punya animasi transisi warna halus + badge notifikasi kecil bila ada pesan baru di Ponsel/Email.
+  - [x] Impor/siapkan 1 pasangan font bersih TMP (mis. sans-serif hangat yang mendukung tanda baca Indonesia rapi) atau setel tipografi hierarki seragam + tekstur grain kertas tipis (`128x128` tileable) di semua kartu kertas.
+  - [x] Pastikan `TextScaleIndex` (`100% / 125% / 150%`) benar-benar memengaruhi ukuran teks uGUI (HUD, Pause, Sleep, Main Menu) secara *live* tanpa membuat teks keluar dari batas tombol/kartu.
+  - [x] Tambah **Layar Informasi Konten & Pengaturan Awal** singkat saat pertama kali klik `Mulai Baru` (sesuai GDD §3.14).
+  - [x] Pastikan indikator `TENAGA` & `TEKANAN` di `GameplayHudCanvas` punya animasi transisi warna halus + badge notifikasi kecil bila ada pesan baru di Ponsel/Email.
 - **Kriteria Selesai**: Uji `Canvas.ForceUpdateCanvases()` di `1280x720` dan `1920x1080` pada `100%/125%/150%`: nol teks terpotong, nol tombol tumpang-tindih, dan semua layar tampak satu keluarga visual.
 
-### Task 6: Migrasi & Polish UI Laptop (`KerjaLokal.id`, `CV Builder`, `Email`, `Catatan`) dan Ponsel
+### Task 6: Migrasi & Polish UI Laptop (`KerjaLokal.id`, `CV Builder`, `Email`, `Catatan`) dan Ponsel *(Selesai)*
 - **Tujuan**: Menghilangkan sisa kelemahan IMGUI (font default kasar, potensi teks kepotong saat skala berubah, navigasi keyboard terbatas) dan membuat pengalaman memakai Laptop & Ponsel terasa mulus, konsisten dengan palet *Cat Poster Kos*.
 - **File Target**:
   - `Assets/_SELA/Scripts/Gameplay/CoreLoopDebugUI.Devices.cs`
   - `Assets/_SELA/Scripts/Gameplay/CoreLoopDebugUI.JobPortal.cs`
   - `Assets/_SELA/Scripts/Gameplay/CoreLoopDebugUI.CvBuilder.cs`
-  - *(atau modul uGUI pengganti di `Assets/_SELA/Scripts/UI/Devices/`)*
 - **Rincian Pekerjaan**:
-  - [ ] Terapkan font, warna, dan rasio ruang seragam di layar Laptop penuh (`KerjaLokal.id`, `CV Builder`, `Email`, `Catatan`) serta Ponsel (`Inbox`, `Ibu`, `Dita`).
-  - [ ] Tambahkan panel **Hasil Verifikasi 4 Aspek** (`Tugas`, `Kompensasi`, `Jam kerja`, `Dokumen`) dengan badge teks (`Jelas` / `Perlu ditanyakan` / `Berisiko`) langsung di halaman detail lowongan `KerjaLokal.id` setelah pemain menjalankan `Cek Profil Perusahaan`.
-  - [ ] Tampilkan daftar pesan harian Ibu dan Dita yang terurut per hari di Ponsel dengan tanda pesan belum dibaca (`Baru`).
-  - [ ] Tampilkan email penolakan lama, undangan interview, tawaran, dan peringatan `Akses Prima` secara lengkap dan bisa digulir di aplikasi `Email`.
-  - [ ] Kunci seluruh style teks agar tidak pernah berubah warna aneh saat hover/klik, dan pastikan semua scroll view + tombol nyaman di 720p dan 1080p.
+  - [x] Terapkan font, warna, dan rasio ruang seragam di layar Laptop penuh (`KerjaLokal.id`, `CV Builder`, `Email`, `Catatan`) serta Ponsel (`Inbox`, `Ibu`, `Dita`).
+  - [x] Tambahkan panel **Hasil Verifikasi 4 Aspek** (`Tugas`, `Kompensasi`, `Jam kerja`, `Dokumen`) dengan badge teks (`Jelas` / `Perlu ditanyakan` / `Berisiko`) langsung di halaman detail lowongan `KerjaLokal.id` setelah pemain menjalankan `Cek Profil Perusahaan`.
+  - [x] Tampilkan daftar pesan harian Ibu dan Dita yang terurut per hari di Ponsel dengan tanda pesan belum dibaca (`Baru`).
+  - [x] Tampilkan email penolakan lama, undangan interview, tawaran, dan peringatan `Akses Prima` secara lengkap dan bisa digulir di aplikasi `Email`.
+  - [x] Kunci seluruh style teks agar tidak pernah berubah warna aneh saat hover/klik, dan pastikan semua scroll view + tombol nyaman di 720p dan 1080p.
 - **Kriteria Selesai**: Seluruh 4 aplikasi Laptop dan layar Ponsel nyaman dibaca pada `100%/125%/150%`, tidak ada teks bertabrakan/kepotong, dan data dari `NarrativeContent.cs` tampil lengkap.
 
-### Task 7: Polish UI Station Kamar (`Papan Bukti`, `Kalender`, `Map Tawaran`, & Dialog Dita/Interview)
+### Task 7: Polish UI Station Kamar (`Papan Bukti`, `Kalender`, `Map Tawaran`, & Dialog Dita/Interview) *(Selesai)*
 - **Tujuan**: Membuat seluruh stasiun 3D di kamar bebas dari kesan "tab debug", sekaligus memisahkan shortcut debug `F1` agar tidak mengganggu pemain biasa.
 - **File Target**:
   - `Assets/_SELA/Scripts/Gameplay/CoreLoopDebugUI.EvidenceBoard.cs`
+  - `Assets/_SELA/Scripts/Gameplay/CoreLoopDebugUI.OfferFolder.cs`
   - `Assets/_SELA/Scripts/Gameplay/CoreLoopDebugUI.cs`
-  - `Assets/_SELA/Scripts/Gameplay/WorldObjectHook.cs`
 - **Rincian Pekerjaan**:
-  - [ ] Perbarui tampilan **Papan Bukti** agar menampilkan progres tahap (`0/2`, `1/2`, `2/2`) untuk `E1` dan `E2`, keterangan proyek `E0`, dan status lampiran CV.
-  - [ ] Buat tampilan khusus **Map Tawaran (`SM_Map_Tawaran` / `SM_Tas`)** bergaya map dokumen kertas yang membandingkan tawaran resmi & `Akses Prima` berdampingan, memilih `offerChoice` + `decisionNote`, serta tombol menjalankan `Kemas barang & putuskan` mulai Hari 4+.
-  - [ ] Poles kotak dialog **Dita** dan **Interview (Nara/Bagas)** agar opsi `[1]/[2]/[3]` punya jarak lega, teks tidak kepotong, dan respons langsung terasa mulus lewat mouse maupun keyboard (`Panah + Enter` / `1-3`).
-  - [ ] Ubah `Tab` agar khusus membuka **Catatan** bersih (tujuan saat ini, jadwal, bukti, ringkasan verifikasi), dan sembunyikan tab debug `F1` di balik `#if UNITY_EDITOR || DEVELOPMENT_BUILD`.
+  - [x] Perbarui tampilan **Papan Bukti** agar menampilkan progres tahap (`0/2`, `1/2`, `2/2`) untuk `E1` dan `E2`, keterangan proyek `E0`, dan status lampiran CV.
+  - [x] Buat tampilan khusus **Map Tawaran (`SM_Map_Tawaran` / `SM_Tas`)** bergaya map dokumen kertas yang membandingkan tawaran resmi & `Akses Prima` berdampingan, memilih `offerChoice` + `decisionNote`, serta tombol menjalankan `Kemas barang & putuskan` mulai Hari 4+.
+  - [x] Poles kotak dialog **Dita** dan **Interview (Nara/Bagas)** agar opsi `[1]/[2]/[3]` punya jarak lega, teks tidak kepotong, dan respons langsung terasa mulus lewat mouse maupun keyboard (`Panah + Enter` / `1-3`).
+  - [x] Ubah `Tab` agar khusus membuka **Catatan** bersih (tujuan saat ini, jadwal, bukti, ringkasan verifikasi), dan sembunyikan tab debug `F1` di balik `#if UNITY_EDITOR || DEVELOPMENT_BUILD`.
 - **Kriteria Selesai**: Pemain dapat menyelesaikan seluruh game Hari 1-7 murni dari interaksi objek 3D (`[E]`/`[P]`/`[Tab]`) tanpa pernah menyentuh menu debug.
 
-### Task 8: Layar Keputusan Akhir, 4 Epilog Naratif, dan Halaman Refleksi (uGUI Penuh)
+### Task 8: Layar Keputusan Akhir, 4 Epilog Naratif, dan Halaman Refleksi (uGUI Penuh) *(Selesai)*
 - **Tujuan**: Mengubah klimaks 7 hari dari kotak teks IMGUI polos menjadi penutup cerita yang utuh dan emosional.
 - **File Target**:
   - `Assets/_SELA/Scripts/UI/EndingFlowController.cs` *(baru, uGUI)*
   - `Assets/_SELA/Scripts/Gameplay/CoreLoopDebugUI.cs`
   - `Assets/_SELA/Scenes/Gameplay/Kos_Main.unity`
 - **Rincian Pekerjaan**:
-  - [ ] Bangun layar uGUI **Keputusan Akhir** bergaya surat kertas: memilih tawaran (`Studio Lajur`, `Koperasi Pijar`, `Pulang`, atau `Akses Prima`), memilih 1 `decisionNote` yang relevan, modal konfirmasi risiko khusus untuk `Akses Prima`, tombol `Tinjau Lagi`, dan tombol `Kunci Keputusan`.
-  - [ ] Bangun layar uGUI **Epilog** dengan transisi *fade* lembut yang menampilkan naskah penuh sesuai jalur ending dari [NASKAH.md §4.9](NASKAH.md) (lengkap dengan sisipan `decisionNote` & progres bukti `E0/E1/E2`).
-  - [ ] Bangun layar **Refleksi & Bantuan** di halaman berikutnya (ringkasan perjalanan non-menghakimi, catatan penutup, tombol `Tinjau Keputusan Terakhir`, `Mulai Baru`, dan `Kembali ke Menu`).
+  - [x] Bangun layar uGUI **Keputusan Akhir** bergaya surat kertas: memilih tawaran (`Studio Lajur`, `Koperasi Pijar`, `Pulang`, atau `Akses Prima`), memilih 1 `decisionNote` yang relevan, modal konfirmasi risiko khusus untuk `Akses Prima`, tombol `Tinjau Lagi`, dan tombol `Kunci Keputusan`.
+  - [x] Bangun layar uGUI **Epilog** dengan transisi *fade* lembut yang menampilkan naskah penuh sesuai jalur ending dari [NASKAH.md §4.9](NASKAH.md) (lengkap dengan sisipan `decisionNote` & progres bukti `E0/E1/E2`).
+  - [x] Bangun layar **Refleksi & Bantuan** di halaman berikutnya (ringkasan perjalanan non-menghakimi, catatan penutup, tombol `Tinjau Keputusan Terakhir`, `Mulai Baru`, dan `Kembali ke Menu`).
 - **Kriteria Selesai**: Keempat variasi ending (`Studio Lajur`, `Koperasi Pijar`, `Pulang`, `Akses Prima`) tampil utuh dengan tata letak bersih, bisa dibaca nyaman di 720p-1080p, dan `Lanjutkan` dari Main Menu kembali dengan benar ke titik sebelum finalisasi.
 
 ---

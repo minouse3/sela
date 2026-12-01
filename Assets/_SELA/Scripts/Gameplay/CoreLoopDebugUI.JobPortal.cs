@@ -14,6 +14,7 @@ public partial class CoreLoopDebugUI
     static readonly Color PortalSage = new Color32(113, 133, 121, 255);
     static readonly Color PortalBadgeBg = new Color32(226, 217, 198, 255);
     static readonly Color PortalWarnBg = new Color32(242, 213, 202, 255);
+    static readonly Color PortalAmberBg = new Color32(244, 232, 198, 255);
     static readonly Color PortalSafeBg = new Color32(215, 228, 218, 255);
 
     GUIStyle portalTitleStyle;
@@ -21,10 +22,12 @@ public partial class CoreLoopDebugUI
     GUIStyle portalSmallStyle;
     GUIStyle portalBadgeStyle;
     GUIStyle portalWarnBoxStyle;
+    GUIStyle portalAmberBoxStyle;
     GUIStyle portalSafeBoxStyle;
     GUIStyle portalPrimaryBtnStyle;
     Texture2D portalPrimaryTex;
     Texture2D portalPrimaryHoverTex;
+    Texture2D portalAmberTex;
     Texture2D portalSafeTex;
 
     struct JobPostingData
@@ -89,6 +92,7 @@ public partial class CoreLoopDebugUI
 
         portalPrimaryTex = MakeTex(PortalAccent);
         portalPrimaryHoverTex = MakeTex(new Color32(71, 88, 105, 255));
+        portalAmberTex = MakeTex(PortalAmberBg);
         portalSafeTex = MakeTex(PortalSafeBg);
 
         portalTitleStyle = LockTextColor(new GUIStyle(headerStyle) { fontSize = 16 }, InkColor);
@@ -105,6 +109,15 @@ public partial class CoreLoopDebugUI
             fontSize = 12,
             padding = new RectOffset(10, 10, 8, 8)
         }, new Color(0.45f, 0.14f, 0.08f, 1f));
+        portalAmberBoxStyle = LockTextColor(new GUIStyle(noticeStyle)
+        {
+            fontSize = 12,
+            normal = { background = portalAmberTex },
+            hover = { background = portalAmberTex },
+            active = { background = portalAmberTex },
+            focused = { background = portalAmberTex },
+            padding = new RectOffset(10, 10, 8, 8)
+        }, new Color(0.35f, 0.25f, 0.06f, 1f));
         portalSafeBoxStyle = LockTextColor(new GUIStyle(noticeStyle)
         {
             fontSize = 12,
@@ -132,6 +145,7 @@ public partial class CoreLoopDebugUI
     {
         if (portalPrimaryTex != null) Destroy(portalPrimaryTex);
         if (portalPrimaryHoverTex != null) Destroy(portalPrimaryHoverTex);
+        if (portalAmberTex != null) Destroy(portalAmberTex);
         if (portalSafeTex != null) Destroy(portalSafeTex);
     }
 
@@ -153,7 +167,7 @@ public partial class CoreLoopDebugUI
         GUILayout.BeginHorizontal();
 
         // LEFT COLUMN: Job Feed
-        GUILayout.BeginVertical(GUILayout.Width(300));
+        GUILayout.BeginVertical(GUILayout.MinWidth(235), GUILayout.MaxWidth(285));
         for (int i = 0; i < JobPostings.Length; i++)
         {
             DrawJobListCard(state, JobPostings[i]);
@@ -254,8 +268,10 @@ public partial class CoreLoopDebugUI
             var aspects = NarrativeContent.GetVerificationAspects(job.Company);
             foreach (var aspect in aspects)
             {
-                GUILayout.Box($"[{aspect.StatusTag}] {aspect.Label}: {aspect.Detail}",
-                    aspect.IsRisky ? portalWarnBoxStyle : portalSafeBoxStyle);
+                GUIStyle aspectStyle = aspect.IsRisky
+                    ? portalWarnBoxStyle
+                    : (aspect.StatusTag == "Perlu ditanyakan" ? portalAmberBoxStyle : portalSafeBoxStyle);
+                GUILayout.Box($"[{aspect.StatusTag}] {aspect.Label}: {aspect.Detail}", aspectStyle);
                 GUILayout.Space(3);
             }
         }
