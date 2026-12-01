@@ -15349,7 +15349,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: 14e1b02fa43b63d4385d01923fc947aa, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 51a9c35ac981aeb419913b294b4beacb, type: 3}
+  sourceAsset: {fileID: 0}
   m_SortingOrder: 100
   m_Position: 0
   m_WorldSpaceSizeMode: 1
