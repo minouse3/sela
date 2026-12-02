@@ -20,11 +20,11 @@ RenderSettings:
   m_FogDensity: 0.0055
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.054432172, g: 0.056942433, b: 0.20754719, a: 1}
+  m_AmbientSkyColor: {r: 0.48, g: 0.52, b: 0.57, a: 1}
   m_AmbientEquatorColor: {r: 0.46, g: 0.41, b: 0.35, a: 1}
   m_AmbientGroundColor: {r: 0.25, g: 0.21, b: 0.18, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 3
+  m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: 266e13167744ac246b3c1777ea82fbff, type: 2}
   m_HaloStrength: 0.5
@@ -17672,6 +17672,9 @@ GameObject:
   - component: {fileID: 727822885}
   - component: {fileID: 727822884}
   - component: {fileID: 727822883}
+  - component: {fileID: 727822886}
+  - component: {fileID: 727822887}
+  - component: {fileID: 727822888}
   m_Layer: 0
   m_Name: PengaturRetakan1
   m_TagString: Untagged
@@ -17809,6 +17812,66 @@ Transform:
   - {fileID: 673107739}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &727822886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727822880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91cdc84de4044864ab11c43f2719dc75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EfekLorongMenjauh
+  playerController: {fileID: 1735226397}
+  targetMeja: {fileID: 0}
+  durasiSulitDigapai: 6
+  persentaseTahan: 0.78
+  waktuBerusaha: 0
+  sudahBebas: 0
+--- !u!114 &727822887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727822880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2df9c75663afd3c458923de4b66d39ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LorongLoopingHalus
+  player: {fileID: 1735226397}
+  targetMeja: {fileID: 1880319668}
+  jarakBatasSebelumMeja: 4.5
+  jarakMundurLoop: 6
+  durasiTerjebakDetik: 6
+  waktuTerjebak: 0
+  sudahBebas: 0
+--- !u!114 &727822888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727822880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2655edfcc06bb66438a6ac6542208056, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MejaTerusMenjauh
+  player: {fileID: 1735226397}
+  grupUjungMeja: {fileID: 128822829}
+  lorongAssemble: {fileID: 1095580599}
+  durasiMenjauh: 5
+  rasioKecepatanMenjauh: 0.8
+  arahMenjauh: {x: 0, y: 0, z: 0}
+  posLorongAwal: {x: 0, y: 0, z: 0}
+  scaleLorongAwal: {x: 0, y: 0, z: 0}
+  jarakGeserTotal: 0
+  waktuBerjalan: 0
+  sudahBerhentiMenjauh: 0
 --- !u!1 &730030450
 GameObject:
   m_ObjectHideFlags: 0
@@ -24318,7 +24381,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 0, g: 0.004927886, b: 0.09433961, a: 1}
+  m_Color: {r: 1, g: 0.89, b: 0.72, a: 1}
   m_Intensity: 1.75
   m_Range: 10
   m_SpotAngle: 30
