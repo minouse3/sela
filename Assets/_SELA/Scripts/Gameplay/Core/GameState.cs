@@ -9,6 +9,7 @@ namespace SELA.Core
     {
         public ClaimChoice claim1 = ClaimChoice.Honest;
         public ClaimChoice claim2 = ClaimChoice.Honest;
+        public bool attachE0;
         public bool attachE1;
         public bool attachE2;
 
@@ -145,10 +146,11 @@ namespace SELA.Core
         {
             get
             {
-                string s = "E0";
-                if (hasE1) s += ", E1";
-                if (hasE2) s += ", E2";
-                return s;
+                var parts = new List<string>(3);
+                if (hasE0) parts.Add("E0");
+                if (hasE1) parts.Add("E1");
+                if (hasE2) parts.Add("E2");
+                return parts.Count > 0 ? string.Join(", ", parts) : "Belum ada";
             }
         }
         public int day = 1;
@@ -160,10 +162,11 @@ namespace SELA.Core
         public int energy = 3;
         public int pressure = 1;
 
-        // Evidence set: E0 available from start, E1 & E2 require 2 stages each (0..2).
-        public bool hasE0 = true;
+        // Evidence set: E0, E1 & E2 each require 2 grind stages (0..2).
+        public bool hasE0;
         public bool hasE1;
         public bool hasE2;
+        public int e0Progress;
         public int e1Progress;
         public int e2Progress;
 
@@ -310,12 +313,16 @@ namespace SELA.Core
 
         public void SyncEvidenceProgress()
         {
+            if (hasE0 && e0Progress < EvidenceStepsRequired) e0Progress = EvidenceStepsRequired;
             if (hasE1 && e1Progress < EvidenceStepsRequired) e1Progress = EvidenceStepsRequired;
             if (hasE2 && e2Progress < EvidenceStepsRequired) e2Progress = EvidenceStepsRequired;
+            e0Progress = Mathf.Clamp(e0Progress, 0, EvidenceStepsRequired);
             e1Progress = Mathf.Clamp(e1Progress, 0, EvidenceStepsRequired);
             e2Progress = Mathf.Clamp(e2Progress, 0, EvidenceStepsRequired);
+            hasE0 = e0Progress >= EvidenceStepsRequired;
             hasE1 = e1Progress >= EvidenceStepsRequired;
             hasE2 = e2Progress >= EvidenceStepsRequired;
+            if (cvDraft != null && !hasE0) cvDraft.attachE0 = false;
         }
 
         public int GetEvidenceProgress(EvidenceId id)
@@ -323,7 +330,7 @@ namespace SELA.Core
             SyncEvidenceProgress();
             switch (id)
             {
-                case EvidenceId.E0: return hasE0 ? EvidenceStepsRequired : 0;
+                case EvidenceId.E0: return e0Progress;
                 case EvidenceId.E1: return e1Progress;
                 case EvidenceId.E2: return e2Progress;
                 default: return 0;
@@ -335,6 +342,10 @@ namespace SELA.Core
             SyncEvidenceProgress();
             switch (id)
             {
+                case EvidenceId.E0:
+                    e0Progress = Mathf.Min(EvidenceStepsRequired, e0Progress + 1);
+                    hasE0 = e0Progress >= EvidenceStepsRequired;
+                    return hasE0;
                 case EvidenceId.E1:
                     e1Progress = Mathf.Min(EvidenceStepsRequired, e1Progress + 1);
                     hasE1 = e1Progress >= EvidenceStepsRequired;
@@ -363,7 +374,7 @@ namespace SELA.Core
         {
             switch (id)
             {
-                case EvidenceId.E0: hasE0 = true; break;
+                case EvidenceId.E0: hasE0 = true; e0Progress = EvidenceStepsRequired; break;
                 case EvidenceId.E1: hasE1 = true; e1Progress = EvidenceStepsRequired; break;
                 case EvidenceId.E2: hasE2 = true; e2Progress = EvidenceStepsRequired; break;
             }

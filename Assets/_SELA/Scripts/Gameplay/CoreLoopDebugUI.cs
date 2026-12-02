@@ -514,7 +514,9 @@ public partial class CoreLoopDebugUI : MonoBehaviour
             return;
         }
 
-        if (request.Type == ActivityType.ImproveUiExample && state.hasE1)
+        if (request.Type == ActivityType.PrepareCollegeProject && state.hasE0)
+            ShowThought(new DialogueLine("Raka", "Dokumentasi proyek kuliah E0 akhirnya rapi dan sudah terpasang di CV."));
+        else if (request.Type == ActivityType.ImproveUiExample && state.hasE1)
             ShowThought(new DialogueLine("Raka", "Contoh sebelum dan sesudah formulirnya sudah rapi. Tinggal lampirkan di CV Builder."));
         else if (request.Type == ActivityType.CompleteTestNotes && state.hasE2)
             ShowThought(new DialogueLine("Raka", "Catatan uji manualnya sudah masuk semua. Paling tidak sekarang ada yang bisa kutunjukkan ke Koperasi Pijar."));

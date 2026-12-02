@@ -97,6 +97,7 @@ namespace SELA.Core
         {
             switch (req.Type)
             {
+                case ActivityType.PrepareCollegeProject: return "Susun bukti E0";
                 case ActivityType.ImproveUiExample: return "Rapikan bukti E1";
                 case ActivityType.CompleteTestNotes: return "Lengkapi catatan E2";
                 case ActivityType.VerifyCompany: return "Cek " + GetCompanyName(req.Company);
@@ -116,6 +117,7 @@ namespace SELA.Core
         {
             switch (type)
             {
+                case ActivityType.PrepareCollegeProject:
                 case ActivityType.ImproveUiExample:
                 case ActivityType.CompleteTestNotes: return "Papan Bukti";
                 case ActivityType.VerifyCompany:
@@ -135,6 +137,7 @@ namespace SELA.Core
         {
             switch (type)
             {
+                case ActivityType.PrepareCollegeProject: return 2;
                 case ActivityType.ImproveUiExample: return 2;
                 case ActivityType.CompleteTestNotes: return 2;
                 case ActivityType.VerifyCompany: return 2;
@@ -154,24 +157,26 @@ namespace SELA.Core
         {
             switch (type)
             {
+                case ActivityType.PrepareCollegeProject: energyDelta = -1; pressureDelta = +1; break;
                 case ActivityType.ImproveUiExample: energyDelta = -1; pressureDelta = +1; break;
                 case ActivityType.CompleteTestNotes: energyDelta = -1; pressureDelta = +1; break;
-                case ActivityType.VerifyCompany: energyDelta = -1; pressureDelta = 0; break;
+                case ActivityType.VerifyCompany: energyDelta = -1; pressureDelta = +1; break;
                 case ActivityType.SubmitApplication: energyDelta = -1; pressureDelta = +1; break;
                 case ActivityType.AttendInterview: energyDelta = -1; pressureDelta = +2; break;
                 case ActivityType.Rest: energyDelta = +3; pressureDelta = -1; break;
-                case ActivityType.Shower: energyDelta = +2; pressureDelta = -2; break;
+                case ActivityType.Shower: energyDelta = +2; pressureDelta = -1; break;
                 case ActivityType.CallDita: energyDelta = +2; pressureDelta = -2; break;
-                case ActivityType.SitWithoutScreen: energyDelta = +1; pressureDelta = -2; break;
+                case ActivityType.SitWithoutScreen: energyDelta = +1; pressureDelta = -1; break;
                 case ActivityType.TidyDesk: energyDelta = +1; pressureDelta = -1; break;
-                case ActivityType.FinalPrep: energyDelta = 0; pressureDelta = 0; break;
+                case ActivityType.FinalPrep: energyDelta = 0; pressureDelta = +1; break;
                 default: energyDelta = 0; pressureDelta = 0; break;
             }
         }
 
         static bool IsWorkActivity(ActivityType type)
         {
-            return type == ActivityType.ImproveUiExample ||
+            return type == ActivityType.PrepareCollegeProject ||
+                   type == ActivityType.ImproveUiExample ||
                    type == ActivityType.CompleteTestNotes ||
                    type == ActivityType.VerifyCompany ||
                    type == ActivityType.SubmitApplication;
@@ -191,12 +196,25 @@ namespace SELA.Core
             }
 
             var notes = new List<string>();
-            if (IsWorkActivity(req.Type) && (state.energy <= 1 || state.currentHour >= GameState.OvertimeHour))
+            if (IsWorkActivity(req.Type) && (state.energy <= 1 || state.currentHour >= GameState.MalamStartHour))
             {
                 pressureDelta += 1;
-                notes.Add(state.currentHour >= GameState.OvertimeHour
-                    ? "Lembur malam (+1 Tekanan)"
+                notes.Add(state.currentHour >= GameState.MalamStartHour
+                    ? "Kerja malam (+1 Tekanan)"
                     : "Memaksakan kerja saat tenaga tipis (+1 Tekanan)");
+            }
+
+            if (req.Type == ActivityType.AttendInterview && state.energy <= 1)
+            {
+                pressureDelta += 1;
+                notes.Add("Interview saat tenaga tipis (+1 Tekanan)");
+            }
+
+            if ((req.Type == ActivityType.VerifyCompany || req.Type == ActivityType.SubmitApplication) &&
+                req.Company == CompanyId.AksesPrima)
+            {
+                pressureDelta += 1;
+                notes.Add("Tawaran berisiko (+1 Tekanan)");
             }
 
             if (req.Type == ActivityType.SubmitApplication && state.cvDraft != null && state.cvDraft.HasExaggeratedClaim)
@@ -330,6 +348,14 @@ namespace SELA.Core
 
             switch (req.Type)
             {
+                case ActivityType.PrepareCollegeProject:
+                    if (state.hasE0)
+                    {
+                        result.Reason = "E0 sudah beres.";
+                        return result;
+                    }
+                    break;
+
                 case ActivityType.ImproveUiExample:
                     if (state.hasE1)
                     {

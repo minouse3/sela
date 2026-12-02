@@ -1293,7 +1293,9 @@ namespace SELA.UI.Toolkit
             var tog2 = root.Q(className: "togglee2-vars");
             if (tog0 != null && tog0.parent != null) SelaFigmaUiRuntime.ApplyGap(tog0.parent, 8f, isRow: true);
 
-            StyleEvidenceChip(tog0, root.Q<Label>(className: "togglee0_label-vars"), true, true, "✓ E0 · Kuliah", null);
+            StyleEvidenceChip(tog0, root.Q<Label>(className: "togglee0_label-vars"), state.hasE0, state.hasE0 && d.attachE0,
+                state.hasE0 ? $"{(d.attachE0 ? "✓" : "○")} E0 · Kuliah" : $"E0 ({state.e0Progress}/2)",
+                state.hasE0 ? (Action)(() => engine.UpdateCvDraft(d.claim1, d.claim2, !d.attachE0, d.attachE1, d.attachE2)) : null);
             StyleEvidenceChip(tog1, root.Q<Label>(className: "togglee1_label-vars"), state.hasE1, state.hasE1 && d.attachE1,
                 state.hasE1 ? $"{(d.attachE1 ? "✓" : "○")} E1 · UI" : $"E1 ({state.e1Progress}/2)",
                 state.hasE1 ? (Action)(() => engine.UpdateCvDraft(d.claim1, d.claim2, !d.attachE1, d.attachE2)) : null);
@@ -1350,9 +1352,11 @@ namespace SELA.UI.Toolkit
 
             if (pEvList != null)
             {
-                var lines = new List<string> { "✓ E0 · Proyek Kuliah Dasar (Formulir Kampus)" };
+                var lines = new List<string>();
+                if (state.hasE0 && d.attachE0) lines.Add("✓ E0 · Proyek Kuliah Dasar (Formulir Kampus)");
                 if (state.hasE1 && d.attachE1) lines.Add("✓ E1 · Perbandingan Antarmuka (Label & Pesan Error)");
                 if (state.hasE2 && d.attachE2) lines.Add("✓ E2 · Catatan Pengujian Manual (3 Kasus Uji)");
+                if (lines.Count == 0) lines.Add("○ Belum ada bukti terlampir — susun E0/E1/E2 di Papan Bukti.");
                 pEvList.text = string.Join("\n", lines);
             }
 

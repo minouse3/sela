@@ -321,11 +321,38 @@ namespace SELA.Core.Tests
             Assert.IsTrue(res.Executed);
             Assert.AreEqual(9, engine.State.currentHour); // 1 jam
             Assert.AreEqual(3, engine.State.energy);      // +2
-            Assert.AreEqual(2, engine.State.pressure);    // -2
+            Assert.AreEqual(3, engine.State.pressure);    // -1
             Assert.IsTrue(engine.State.showeredToday);
 
             // Cannot shower twice on same day
             Assert.IsFalse(engine.ExecuteActivity(new ActivityRequest(ActivityType.Shower)).Executed);
+        }
+
+        [Test]
+        public void GrindingE0_RequiresTwoStagesAndAutoAttachesToCv()
+        {
+            Assert.IsFalse(engine.State.hasE0);
+            Assert.AreEqual(0, engine.State.e0Progress);
+            Assert.IsFalse(engine.State.cvDraft.attachE0);
+            Assert.AreEqual("Belum ada", engine.State.EvidenceSummary);
+
+            // Stage 1 (08->10): E0 progress 1/2, +1 pressure
+            var s1 = engine.ExecuteActivity(new ActivityRequest(ActivityType.PrepareCollegeProject));
+            Assert.IsTrue(s1.Executed);
+            Assert.IsFalse(engine.State.hasE0);
+            Assert.AreEqual(1, engine.State.e0Progress);
+            Assert.AreEqual(2, engine.State.pressure);
+
+            // Stage 2 (10->12): E0 complete (2/2), auto-attached to CV, +1 pressure
+            var s2 = engine.ExecuteActivity(new ActivityRequest(ActivityType.PrepareCollegeProject));
+            Assert.IsTrue(s2.Executed);
+            Assert.IsTrue(engine.State.hasE0);
+            Assert.AreEqual(2, engine.State.e0Progress);
+            Assert.IsTrue(engine.State.cvDraft.attachE0);
+            Assert.AreEqual("E0", engine.State.EvidenceSummary);
+
+            // Cannot grind E0 again once finished
+            Assert.IsFalse(engine.ExecuteActivity(new ActivityRequest(ActivityType.PrepareCollegeProject)).Executed);
         }
 
         [Test]

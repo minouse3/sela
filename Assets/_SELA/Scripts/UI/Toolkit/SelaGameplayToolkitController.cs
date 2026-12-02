@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using SELA.Core;
 using SELA.Narrative;
@@ -132,6 +134,10 @@ namespace SELA.UI.Toolkit
 
         CoreLoopDebugUI debugUi;
         Coroutine toastRoutine;
+        Coroutine endingTransitionRoutine;
+        Coroutine sceneFadeRoutine;
+        VisualElement endingTransitionOverlay;
+        bool endingTransitionSkipRequested;
         string lastPanelKey;
         string lastSleepKey;
         string lastConfirmKey;
@@ -281,7 +287,31 @@ namespace SELA.UI.Toolkit
                 workEmailItemUxml,
                 laptopInterviewUxml,
                 PlayClick);
-            endingView = new SelaEndingToolkitView(panelLayer, decisionUxml, riskModalUxml, epilogueUxml, reflectionUxml, PlayClick);
+            endingView = new SelaEndingToolkitView(
+                panelLayer,
+                decisionUxml,
+                riskModalUxml,
+                epilogueUxml,
+                reflectionUxml,
+                PlayClick,
+                onDecisionConfirmed: StartDramaticEndingTransition,
+                onStartNewGame: () => StartFadeToBlackAndLoadScene(() =>
+                {
+                    endingView?.SetShowingReflection(false);
+                    GameSettings.PendingBootMode = BootLoadMode.NewGame;
+                    Time.timeScale = 1f;
+                    PlayerInteractor.Blocked = false;
+                    SceneManager.LoadScene(GameLoopController.MainGameplaySceneName);
+                }),
+                onReturnToMainMenu: () => StartFadeToBlackAndLoadScene(() =>
+                {
+                    endingView?.SetShowingReflection(false);
+                    Time.timeScale = 1f;
+                    PlayerInteractor.Blocked = false;
+                    UnityEngine.Cursor.lockState = CursorLockMode.None;
+                    UnityEngine.Cursor.visible = true;
+                    SceneManager.LoadScene("MainMenu");
+                }));
         }
 
         VisualElement MakeLayer(string name, bool ignorePicking)
@@ -316,6 +346,12 @@ namespace SELA.UI.Toolkit
         {
             var kb = Keyboard.current;
             if (kb == null || !kb.escapeKey.wasPressedThisFrame) return;
+
+            if (endingTransitionRoutine != null)
+            {
+                endingTransitionSkipRequested = true;
+                return;
+            }
 
             if (PauseMenuController.IsPaused)
             {
@@ -462,10 +498,13 @@ namespace SELA.UI.Toolkit
                 if (hasPrompt && prompt != lastRenderedPrompt)
                 {
                     lastRenderedPrompt = prompt;
+                    Color promptTextColor = hudIsRiftVariant
+                        ? SelaFigmaUiRuntime.CardPaper
+                        : SelaFigmaUiRuntime.InkDark;
                     SelaFigmaUiRuntime.PopulateRichKeybindRow(
                         hudInteractPrompt,
                         prompt,
-                        SelaFigmaUiRuntime.InkDark,
+                        promptTextColor,
                         fontSize: 14f,
                         boldText: true,
                         compactKeyCap: false);
@@ -661,6 +700,15 @@ namespace SELA.UI.Toolkit
                 hudInteractPrompt.style.paddingTop = 7;
                 hudInteractPrompt.style.paddingBottom = 7;
                 hudInteractPrompt.pickingMode = PickingMode.Ignore;
+                if (isRift)
+                {
+                    hudInteractPrompt.style.backgroundColor = new Color(0.10f, 0.13f, 0.12f, 0.94f);
+                    Color riftBorder = new Color(0.85f, 0.79f, 0.67f, 0.88f);
+                    hudInteractPrompt.style.borderTopColor = riftBorder;
+                    hudInteractPrompt.style.borderRightColor = riftBorder;
+                    hudInteractPrompt.style.borderBottomColor = riftBorder;
+                    hudInteractPrompt.style.borderLeftColor = riftBorder;
+                }
             }
         }
 
@@ -1414,6 +1462,289 @@ namespace SELA.UI.Toolkit
             yield return new WaitForSecondsRealtime(2.4f);
             toastLabel.style.display = DisplayStyle.None;
             toastRoutine = null;
+        }
+
+        void StartDramaticEndingTransition(OfferChoice choice, EndingType ending, string epilogueTitle)
+        {
+            if (modalLayer == null) return;
+            if (endingTransitionRoutine != null)
+            {
+                StopCoroutine(endingTransitionRoutine);
+                endingTransitionRoutine = null;
+            }
+            if (endingTransitionOverlay != null)
+            {
+                endingTransitionOverlay.RemoveFromHierarchy();
+                endingTransitionOverlay = null;
+            }
+            endingTransitionSkipRequested = false;
+            endingTransitionRoutine = StartCoroutine(DramaticEndingTransitionCoroutine(choice, ending, epilogueTitle));
+        }
+
+        IEnumerator DramaticEndingTransitionCoroutine(OfferChoice choice, EndingType ending, string epilogueTitle)
+        {
+            bool risky = choice == OfferChoice.AksesPrima || ending == EndingType.KontrakYangMengunci;
+            Color bgCol = risky ? new Color(0.055f, 0.045f, 0.052f, 1f) : new Color(0.055f, 0.068f, 0.062f, 1f);
+            Color accentCol = choice switch
+            {
+                OfferChoice.StudioLajur => new Color(0.45f, 0.62f, 0.54f, 1f),
+                OfferChoice.KoperasiPijar => new Color(0.48f, 0.60f, 0.50f, 1f),
+                OfferChoice.AksesPrima => new Color(0.75f, 0.30f, 0.27f, 1f),
+                _ => new Color(0.77f, 0.45f, 0.31f, 1f)
+            };
+
+            string beatLine = choice switch
+            {
+                OfferChoice.StudioLajur => "Tanda tangan selesai. Pintu Kamar 07 terasa sedikit lebih ringan malam ini.",
+                OfferChoice.KoperasiPijar => "Email balasan terkirim. Ritme baru dimulai tanpa harus tergesa.",
+                OfferChoice.AksesPrima => "Kontrak dikunci. Lampu kamar terasa jauh lebih redup dari kemarin.",
+                _ => "Tas sudah terlipat rapi. Tiket bus pagi ada di saku jaket."
+            };
+
+            string beatSub = choice switch
+            {
+                OfferChoice.StudioLajur => "STUDIO LAJUR  ·  LANGKAH YANG DIPILIH DENGAN SADAR",
+                OfferChoice.KoperasiPijar => "KOPERASI PIJAR  ·  RUANG AMAN UNTUK TUMBUH PELAN",
+                OfferChoice.AksesPrima => "AKSES PRIMA  ·  GAJI BESAR, DENGAN HARGA YANG MENUNGGU",
+                _ => "PULANG  ·  JEDA YANG JUJUR SEBELUM MELANGKAH LAGI"
+            };
+
+            // Build full-screen cinematic curtain on modalLayer above the Epilogue screen
+            var overlay = new VisualElement { name = "EndingDramaticTransition" };
+            overlay.style.position = Position.Absolute;
+            overlay.style.left = 0; overlay.style.top = 0; overlay.style.right = 0; overlay.style.bottom = 0;
+            overlay.style.backgroundColor = bgCol;
+            overlay.style.alignItems = Align.Center;
+            overlay.style.justifyContent = Justify.Center;
+            overlay.style.opacity = 0f;
+            overlay.pickingMode = PickingMode.Position;
+            overlay.RegisterCallback<ClickEvent>(_ => endingTransitionSkipRequested = true);
+
+            var centerCol = new VisualElement();
+            centerCol.style.width = 760;
+            centerCol.style.alignItems = Align.Center;
+            centerCol.style.justifyContent = Justify.Center;
+            centerCol.pickingMode = PickingMode.Ignore;
+            overlay.Add(centerCol);
+
+            var topBar = new VisualElement();
+            topBar.style.height = 3;
+            topBar.style.width = 0;
+            topBar.style.backgroundColor = accentCol;
+            topBar.style.marginBottom = 26;
+            topBar.style.borderTopLeftRadius = 2; topBar.style.borderTopRightRadius = 2;
+            topBar.style.borderBottomLeftRadius = 2; topBar.style.borderBottomRightRadius = 2;
+            topBar.pickingMode = PickingMode.Ignore;
+            centerCol.Add(topBar);
+
+            var kickerLbl = new Label(risky ? "KEPUTUSAN DIKUNCI" : "SELA  ·  MALAM HARI 7");
+            kickerLbl.style.fontSize = 12;
+            kickerLbl.style.letterSpacing = 3.5f;
+            kickerLbl.style.color = accentCol;
+            kickerLbl.style.unityFontStyleAndWeight = FontStyle.Bold;
+            kickerLbl.style.unityTextAlign = TextAnchor.MiddleCenter;
+            kickerLbl.style.marginBottom = 16;
+            kickerLbl.style.opacity = 0f;
+            kickerLbl.pickingMode = PickingMode.Ignore;
+            centerCol.Add(kickerLbl);
+
+            var mainLbl = new Label(beatLine);
+            mainLbl.style.fontSize = 24;
+            mainLbl.style.color = new Color(0.96f, 0.93f, 0.87f, 1f);
+            mainLbl.style.unityTextAlign = TextAnchor.MiddleCenter;
+            mainLbl.style.whiteSpace = WhiteSpace.Normal;
+            mainLbl.style.marginBottom = 14;
+            mainLbl.style.opacity = 0f;
+            mainLbl.pickingMode = PickingMode.Ignore;
+            centerCol.Add(mainLbl);
+
+            var subLbl = new Label(beatSub);
+            subLbl.style.fontSize = 12;
+            subLbl.style.letterSpacing = 2.0f;
+            subLbl.style.color = new Color(0.73f, 0.69f, 0.61f, 1f);
+            subLbl.style.unityTextAlign = TextAnchor.MiddleCenter;
+            subLbl.style.whiteSpace = WhiteSpace.Normal;
+            subLbl.style.opacity = 0f;
+            subLbl.pickingMode = PickingMode.Ignore;
+            centerCol.Add(subLbl);
+
+            var bottomBar = new VisualElement();
+            bottomBar.style.height = 1;
+            bottomBar.style.width = 0;
+            bottomBar.style.backgroundColor = new Color(accentCol.r, accentCol.g, accentCol.b, 0.45f);
+            bottomBar.style.marginTop = 26;
+            bottomBar.pickingMode = PickingMode.Ignore;
+            centerCol.Add(bottomBar);
+
+            var hintLbl = new Label("Klik atau tekan [Spasi] untuk lanjut");
+            hintLbl.style.position = Position.Absolute;
+            hintLbl.style.right = 28;
+            hintLbl.style.bottom = 22;
+            hintLbl.style.fontSize = 11;
+            hintLbl.style.color = new Color(0.66f, 0.63f, 0.56f, 0.72f);
+            hintLbl.style.opacity = 0f;
+            hintLbl.pickingMode = PickingMode.Ignore;
+            overlay.Add(hintLbl);
+
+            endingTransitionOverlay = overlay;
+            modalLayer.Add(overlay);
+            overlay.BringToFront();
+
+            // Audio cue + gentle BGM ducking for dramatic weight
+            AudioSource bgmSrc = GameObject.Find("BGM_Game")?.GetComponent<AudioSource>();
+            float originalBgmVol = bgmSrc != null ? bgmSrc.volume : 0.55f;
+            if (SFXManager.instance != null && SFXManager.instance.door != null)
+                SFXManager.instance.PlaySFX(SFXManager.instance.door);
+
+            bool fast = GameSettings.ReduceMotion;
+
+            // Phase 1: Fade curtain in + duck BGM
+            float fadeInDur = fast ? 0.25f : 0.85f;
+            float t = 0f;
+            while (t < fadeInDur)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / fadeInDur));
+                overlay.style.opacity = k;
+                if (bgmSrc != null) bgmSrc.volume = Mathf.Lerp(originalBgmVol, originalBgmVol * 0.22f, k);
+                yield return null;
+            }
+            overlay.style.opacity = 1f;
+
+            // Phase 2: Reveal decision beat
+            float beatRevealDur = fast ? 0.2f : 0.75f;
+            t = 0f;
+            while (t < beatRevealDur)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / beatRevealDur));
+                topBar.style.width = Mathf.Lerp(0f, 96f, k);
+                bottomBar.style.width = Mathf.Lerp(0f, 180f, k);
+                kickerLbl.style.opacity = k;
+                mainLbl.style.opacity = k;
+                subLbl.style.opacity = k * 0.9f;
+                yield return null;
+            }
+            hintLbl.style.opacity = 0.8f;
+
+            // Hold beat 1 (skippable via click or Space/Enter)
+            float hold1 = fast ? 0.55f : 2.15f;
+            t = 0f;
+            while (t < hold1 && !endingTransitionSkipRequested)
+            {
+                t += Time.unscaledDeltaTime;
+                var kb = Keyboard.current;
+                if (kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame))
+                    endingTransitionSkipRequested = true;
+                yield return null;
+            }
+
+            // Phase 3: Cross-fade text to "HARI 8 · PAGI" + Epilogue Title
+            if (!endingTransitionSkipRequested)
+            {
+                float textFadeDur = fast ? 0.15f : 0.45f;
+                t = 0f;
+                while (t < textFadeDur)
+                {
+                    t += Time.unscaledDeltaTime;
+                    float k = 1f - Mathf.Clamp01(t / textFadeDur);
+                    kickerLbl.style.opacity = k;
+                    mainLbl.style.opacity = k;
+                    subLbl.style.opacity = k;
+                    yield return null;
+                }
+
+                kickerLbl.text = "HARI 8  ·  PAGI";
+                mainLbl.text = string.IsNullOrWhiteSpace(epilogueTitle) ? "Surat Pagi" : epilogueTitle;
+                mainLbl.style.fontSize = 32;
+                mainLbl.style.unityFontStyleAndWeight = FontStyle.Bold;
+                subLbl.text = risky ? "SURAT PENUTUP KAMAR 07" : "PAGI BARU DI KAMAR 07";
+
+                t = 0f;
+                while (t < textFadeDur)
+                {
+                    t += Time.unscaledDeltaTime;
+                    float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / textFadeDur));
+                    kickerLbl.style.opacity = k;
+                    mainLbl.style.opacity = k;
+                    subLbl.style.opacity = k * 0.85f;
+                    topBar.style.width = Mathf.Lerp(96f, 140f, k);
+                    yield return null;
+                }
+
+                float hold2 = fast ? 0.50f : 1.75f;
+                t = 0f;
+                while (t < hold2 && !endingTransitionSkipRequested)
+                {
+                    t += Time.unscaledDeltaTime;
+                    var kb = Keyboard.current;
+                    if (kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame))
+                        endingTransitionSkipRequested = true;
+                    yield return null;
+                }
+            }
+
+            // Phase 4: Dissolve curtain to reveal Day 8 Epilogue + swell BGM back in
+            float fadeOutDur = fast ? 0.25f : 1.05f;
+            overlay.pickingMode = PickingMode.Ignore;
+            t = 0f;
+            while (t < fadeOutDur)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / fadeOutDur));
+                overlay.style.opacity = 1f - k;
+                if (bgmSrc != null) bgmSrc.volume = Mathf.Lerp(originalBgmVol * 0.22f, originalBgmVol, k);
+                yield return null;
+            }
+
+            if (bgmSrc != null) bgmSrc.volume = originalBgmVol;
+            overlay.RemoveFromHierarchy();
+            if (endingTransitionOverlay == overlay) endingTransitionOverlay = null;
+            endingTransitionRoutine = null;
+        }
+
+        void StartFadeToBlackAndLoadScene(Action loadSceneAction)
+        {
+            if (sceneFadeRoutine != null) return;
+            if (modalLayer == null)
+            {
+                loadSceneAction?.Invoke();
+                return;
+            }
+            sceneFadeRoutine = StartCoroutine(FadeToBlackAndLoadSceneCoroutine(loadSceneAction));
+        }
+
+        IEnumerator FadeToBlackAndLoadSceneCoroutine(Action loadSceneAction)
+        {
+            var curtain = new VisualElement { name = "ReflectionFadeToBlack" };
+            curtain.style.position = Position.Absolute;
+            curtain.style.left = 0; curtain.style.top = 0; curtain.style.right = 0; curtain.style.bottom = 0;
+            curtain.style.backgroundColor = Color.black;
+            curtain.style.opacity = 0f;
+            curtain.pickingMode = PickingMode.Position;
+            modalLayer.Add(curtain);
+            curtain.BringToFront();
+
+            AudioSource bgmSrc = GameObject.Find("BGM_Game")?.GetComponent<AudioSource>();
+            float startVol = bgmSrc != null ? bgmSrc.volume : 0.55f;
+
+            float duration = GameSettings.ReduceMotion ? 0.22f : 0.85f;
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
+                curtain.style.opacity = k;
+                if (bgmSrc != null) bgmSrc.volume = Mathf.Lerp(startVol, 0f, k);
+                yield return null;
+            }
+
+            curtain.style.opacity = 1f;
+            if (bgmSrc != null) bgmSrc.volume = 0f;
+            yield return new WaitForSecondsRealtime(GameSettings.ReduceMotion ? 0.05f : 0.18f);
+
+            sceneFadeRoutine = null;
+            loadSceneAction?.Invoke();
         }
 
         void PlayClick()

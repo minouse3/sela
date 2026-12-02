@@ -12,9 +12,15 @@ public class PoseToggle : MonoBehaviour
     public AnimationCurve curve = AnimationCurve.EaseInOut(0, 0, 1, 1);
     public bool startOpen = false;
 
+    [Header("Kunci (Tidak Bisa Dibuka)")]
+    public bool isLocked = false;
+    public AudioClip lockedSound;
+    public string lockedThought = "Pintu keluar terkunci. Semua urusan minggu ini masih di dalam kos.";
+
     public bool IsOpen { get; private set; }
     float t;                               // 0 = tertutup, 1 = terbuka
     Coroutine co;
+    float lastLockedFeedbackTime = -10f;
 
     void Reset()
     {
@@ -26,8 +32,9 @@ public class PoseToggle : MonoBehaviour
     void Awake()
     {
         if (!target) target = transform;
-        IsOpen = startOpen;
-        t = startOpen ? 1f : 0f;
+        bool openAtStart = startOpen && !isLocked;
+        IsOpen = openAtStart;
+        t = openAtStart ? 1f : 0f;
         Apply(t);
     }
 
@@ -37,6 +44,22 @@ public class PoseToggle : MonoBehaviour
 
     public void Set(bool open)
     {
+        if (isLocked && open)
+        {
+            IsOpen = false;
+            if (Time.unscaledTime - lastLockedFeedbackTime > 1.2f)
+            {
+                lastLockedFeedbackTime = Time.unscaledTime;
+                if (SFXManager.instance != null && lockedSound != null)
+                    SFXManager.instance.PlaySFX(lockedSound);
+                if (!string.IsNullOrWhiteSpace(lockedThought))
+                {
+                    var ui = FindFirstObjectByType<CoreLoopDebugUI>();
+                    if (ui != null) ui.ShowNoticeThought(lockedThought);
+                }
+            }
+            return;
+        }
         IsOpen = open;
         if (co != null) StopCoroutine(co);
         co = StartCoroutine(Run(open ? 1f : 0f));

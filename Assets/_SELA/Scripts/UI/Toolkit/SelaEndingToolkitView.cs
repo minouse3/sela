@@ -21,6 +21,9 @@ namespace SELA.UI.Toolkit
         readonly VisualTreeAsset epilogueUxml;
         readonly VisualTreeAsset reflectionUxml;
         readonly Action playClick;
+        readonly Action<OfferChoice, EndingType, string> onDecisionConfirmed;
+        readonly Action onStartNewGame;
+        readonly Action onReturnToMainMenu;
 
         VisualElement activeContainer;
         VisualElement riskModalContainer;
@@ -39,7 +42,10 @@ namespace SELA.UI.Toolkit
             VisualTreeAsset riskModalUxml,
             VisualTreeAsset epilogueUxml,
             VisualTreeAsset reflectionUxml,
-            Action playClick)
+            Action playClick,
+            Action<OfferChoice, EndingType, string> onDecisionConfirmed = null,
+            Action onStartNewGame = null,
+            Action onReturnToMainMenu = null)
         {
             this.host = host;
             this.decisionUxml = decisionUxml;
@@ -47,6 +53,9 @@ namespace SELA.UI.Toolkit
             this.epilogueUxml = epilogueUxml;
             this.reflectionUxml = reflectionUxml;
             this.playClick = playClick;
+            this.onDecisionConfirmed = onDecisionConfirmed;
+            this.onStartNewGame = onStartNewGame;
+            this.onReturnToMainMenu = onReturnToMainMenu;
         }
 
         public void Hide()
@@ -232,7 +241,7 @@ namespace SELA.UI.Toolkit
                         }
                         else
                         {
-                            engine.ConfirmFinalDecision();
+                            CommitDecisionWithTransition(engine, state);
                         }
                     }, playClick);
                 }
@@ -261,7 +270,7 @@ namespace SELA.UI.Toolkit
                         showingRiskModal = false;
                         HideRiskModal();
                         engine.SetDecisionNote(DecisionNoteType.RiskyOfferAcknowledged);
-                        engine.ConfirmFinalDecision();
+                        CommitDecisionWithTransition(engine, state);
                     }, playClick);
 
                     // Space out warning header + 3 numbered warning rows cleanly
@@ -283,6 +292,13 @@ namespace SELA.UI.Toolkit
             {
                 HideRiskModal();
             }
+        }
+
+        void CommitDecisionWithTransition(GameLoopEngine engine, GameState state)
+        {
+            if (engine == null || state == null) return;
+            if (engine.ConfirmFinalDecision())
+                onDecisionConfirmed?.Invoke(state.offerChoice, state.ending, NarrativeContent.GetEpilogueTitle(state));
         }
 
         void BindDecisionOption(VisualElement row, bool available, bool selected, bool isRisky, string subtitleText, string badgeText, Action onSelect)
@@ -433,7 +449,7 @@ namespace SELA.UI.Toolkit
 
                 var c1Labels = cardsRow[1].Query<Label>().ToList();
                 var c1Badge = cardsRow[1].Q<Label>("text-0");
-                if (c1Badge != null) c1Badge.text = state.EvidenceSummary.Replace(", ", " · ") + " AKTIF";
+                if (c1Badge != null) c1Badge.text = evCount > 0 ? state.EvidenceSummary.Replace(", ", " · ") + " AKTIF" : "BELUM ADA BUKTI";
                 if (c1Labels.Count >= 3) c1Labels[2].text = $"{evCount} / 3";
 
                 var c2Labels = cardsRow[2].Query<Label>().ToList();
@@ -467,28 +483,42 @@ namespace SELA.UI.Toolkit
             FitRoomPlate(root);
 
             var btnEpilog = SelaFigmaUiRuntime.FindButtonContaining(root, "Epilog");
-            if (btnEpilog != null) btnEpilog.text = "← Epilog";
             var btnReview = SelaFigmaUiRuntime.FindButtonContaining(root, "Tinjau");
             var btnNew = SelaFigmaUiRuntime.FindButtonContaining(root, "Mulai Baru");
             var btnMenu = SelaFigmaUiRuntime.FindButtonContaining(root, "Menu Utama");
 
-            if (btnEpilog != null && btnEpilog.parent != null) SelaFigmaUiRuntime.ApplyGap(btnEpilog.parent, 12f, isRow: true);
-            if (btnNew != null && btnNew.parent != null) SelaFigmaUiRuntime.ApplyGap(btnNew.parent, 12f, isRow: true);
+            // Hide "Epilog" and "Tinjau Keputusan" on Reflection screen; center remaining actions cleanly
+            if (btnEpilog != null) btnEpilog.style.display = DisplayStyle.None;
+            if (btnReview != null) btnReview.style.display = DisplayStyle.None;
+            if (btnEpilog != null && btnEpilog.parent != null)
+                btnEpilog.parent.style.display = DisplayStyle.None;
 
-            SelaFigmaUiRuntime.BindButton(btnEpilog, () => showingReflection = false, playClick);
-            SelaFigmaUiRuntime.BindButton(btnReview, () =>
+            if (btnNew != null && btnNew.parent != null)
             {
-                showingReflection = false;
-                engine.ReviewPreviousDecision();
-            }, playClick);
+                SelaFigmaUiRuntime.ApplyGap(btnNew.parent, 14f, isRow: true);
+                if (btnNew.parent.parent != null)
+                    btnNew.parent.parent.style.justifyContent = Justify.Center;
+            }
+
             SelaFigmaUiRuntime.BindButton(btnNew, () =>
             {
+                if (onStartNewGame != null)
+                {
+                    onStartNewGame.Invoke();
+                    return;
+                }
                 showingReflection = false;
                 GameSettings.PendingBootMode = BootLoadMode.NewGame;
                 SceneManager.LoadScene(GameLoopController.MainGameplaySceneName);
             }, playClick);
+
             SelaFigmaUiRuntime.BindButton(btnMenu, () =>
             {
+                if (onReturnToMainMenu != null)
+                {
+                    onReturnToMainMenu.Invoke();
+                    return;
+                }
                 showingReflection = false;
                 Time.timeScale = 1f;
                 PlayerInteractor.Blocked = false;

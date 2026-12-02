@@ -162,6 +162,15 @@ namespace SELA.Core
 
             switch (request.Type)
             {
+                case ActivityType.PrepareCollegeProject:
+                    bool e0Done = State.AdvanceEvidence(EvidenceId.E0);
+                    if (e0Done && State.cvDraft != null) State.cvDraft.attachE0 = true;
+                    State.isDeskTidy = false;
+                    extraNotes += e0Done
+                        ? " Bukti E0 siap (2/2)."
+                        : $" Progres E0 {State.e0Progress}/{GameState.EvidenceStepsRequired}.";
+                    break;
+
                 case ActivityType.ImproveUiExample:
                     bool e1Done = State.AdvanceEvidence(EvidenceId.E1);
                     State.isDeskTidy = false;
@@ -516,6 +525,16 @@ namespace SELA.Core
             if (State.phase != GamePhase.FreeRoam || !State.MarkPhoneMessagesRead(contact, throughDay))
                 return false;
 
+            // Reading Ibu's ticket reminders or Pak Hendi's rent reminders from Day 2+ adds +1 Tekanan
+            // (capped at 4 so phone reading builds tension without abruptly interrupting the phone UI).
+            if (throughDay >= 2 &&
+                (contact == PhoneContact.Mother || contact == PhoneContact.Landlord) &&
+                State.pressure < 4)
+            {
+                State.pressure += 1;
+                State.ClampStats();
+            }
+
             AutosaveIfStable();
             NotifyStateChanged();
             return true;
@@ -541,8 +560,14 @@ namespace SELA.Core
 
         public void UpdateCvDraft(ClaimChoice claim1, ClaimChoice claim2, bool attachE1, bool attachE2)
         {
+            UpdateCvDraft(claim1, claim2, State.cvDraft != null && State.cvDraft.attachE0, attachE1, attachE2);
+        }
+
+        public void UpdateCvDraft(ClaimChoice claim1, ClaimChoice claim2, bool attachE0, bool attachE1, bool attachE2)
+        {
             State.cvDraft.claim1 = claim1;
             State.cvDraft.claim2 = claim2;
+            State.cvDraft.attachE0 = attachE0 && State.hasE0;
             State.cvDraft.attachE1 = attachE1 && State.hasE1;
             State.cvDraft.attachE2 = attachE2 && State.hasE2;
             AutosaveIfStable();

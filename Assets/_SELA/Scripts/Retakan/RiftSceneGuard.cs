@@ -25,6 +25,7 @@ public static class RiftSceneGuard
         DisableAll<SleepMenuController>();
         DisableAll<SeatInteraction>();
         DisableAll<RoomStateVisualizer>();
+        DisableAll<EnvironmentTimeController>();
 
         var interactables = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         for (int i = 0; i < interactables.Length; i++)
@@ -55,10 +56,13 @@ public static class RiftSceneGuard
             }
         }
 
-        // Ensure darkened vision (URP post-processing + dimmed scene lighting & dark fog) is active in every Retakan scene
+        // Ensure darkened vision (URP post-processing + dimmed scene lighting & dark fog)
+        // and violent lamp flickering are active in every Retakan scene
         if (riftController != null && Object.FindFirstObjectByType<PressureAtmosphereController>() == null)
             riftController.gameObject.AddComponent<PressureAtmosphereController>();
         ApplyRiftDarkening();
+        if (riftController != null && Object.FindFirstObjectByType<RiftLampFlickerController>() == null)
+            riftController.gameObject.AddComponent<RiftLampFlickerController>();
 
         PlayerInteractor.Blocked = false;
         FirstPersonController.SetCursorLocked(true);

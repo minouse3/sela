@@ -109,13 +109,61 @@ namespace SELA.UI.Toolkit
                 if (cvBadge != null) cvBadge.text = $"CV: {state.EvidenceSummary.Replace(", ", " · ")}";
             }
 
-            // E0 card (always attached)
+            // E0 card (grindable 2 stages, attachable to CV once complete)
             var cardE0 = root.Q(className: "card-e0-vars");
             if (cardE0 != null)
             {
-                SelaFigmaUiRuntime.ApplyGap(cardE0, 10f, isRow: false);
+                cardE0.style.height = StyleKeyword.Auto;
+                SelaFigmaUiRuntime.ApplyGap(cardE0, 6f, isRow: false);
+                var stamp0 = cardE0.Q(className: "sela-craft-inkstamp-safe")?.Q<Label>("text-0") ?? cardE0.Q<Label>("text-0");
+                var desc0 = cardE0.Q<Label>(className: "perbaikan-formulir-pendaftaran-kampus-backend-dibantu-arman-vars");
+                var chip0 = cardE0.Q(className: "sela-chip-statdelta-energyup")?.Q<Label>("text-0");
                 var btn0 = cardE0.Q<Button>();
-                if (btn0 != null) btn0.SetEnabled(false);
+
+                if (state.hasE0)
+                {
+                    if (stamp0 != null) stamp0.text = state.cvDraft.attachE0 ? "DI CV" : "SELESAI";
+                    if (chip0 != null) chip0.text = "E0 SIAP (2/2)";
+                    if (desc0 != null) desc0.text = "Dokumentasi formulir pendaftaran kampus sudah rapi dan siap dilampirkan.";
+                    if (btn0 != null)
+                    {
+                        btn0.RemoveFromClassList("sela-button-subtle");
+                        btn0.RemoveFromClassList("sela-button-disabled");
+                        btn0.RemoveFromClassList("sela-button-primary");
+                        btn0.RemoveFromClassList("sela-button-secondary");
+                        btn0.AddToClassList(state.cvDraft.attachE0 ? "sela-button-secondary" : "sela-button-primary");
+                        btn0.SetEnabled(true);
+                        btn0.text = state.cvDraft.attachE0 ? "Lepas dari CV" : "Pasang di CV";
+                        SelaFigmaUiRuntime.BindButton(btn0, () =>
+                        {
+                            engine.UpdateCvDraft(state.cvDraft.claim1, state.cvDraft.claim2, !state.cvDraft.attachE0, state.cvDraft.attachE1, state.cvDraft.attachE2);
+                        }, playClick);
+                    }
+                }
+                else
+                {
+                    var req0 = new ActivityRequest(ActivityType.PrepareCollegeProject);
+                    var prev0 = engine.GetPreview(req0);
+                    if (stamp0 != null) stamp0.text = state.e0Progress == 0 ? "BELUM SELESAI" : "1 DARI 2";
+                    if (chip0 != null) chip0.text = "2 JAM · -1 TENAGA · +1 TEKANAN";
+                    if (desc0 != null)
+                        desc0.text = prev0.Availability.IsAvailable
+                            ? "Kumpulkan & susun dokumentasi formulir proyek kuliah bersama Arman."
+                            : prev0.Availability.Reason;
+                    if (btn0 != null)
+                    {
+                        btn0.RemoveFromClassList("sela-button-subtle");
+                        btn0.RemoveFromClassList("sela-button-disabled");
+                        btn0.RemoveFromClassList("sela-button-primary");
+                        btn0.RemoveFromClassList("sela-button-secondary");
+                        btn0.AddToClassList(prev0.Availability.IsAvailable ? "sela-button-primary" : "sela-button-disabled");
+                        btn0.SetEnabled(prev0.Availability.IsAvailable);
+                        btn0.text = prev0.Availability.IsAvailable
+                            ? (state.e0Progress == 0 ? "Mulai Susun (2 jam)" : "Selesaikan (2 jam)")
+                            : "Belum Tersedia";
+                        SelaFigmaUiRuntime.BindButton(btn0, () => ui.ToolkitRequestActivity(req0), playClick);
+                    }
+                }
             }
 
             // E1 card
@@ -304,6 +352,12 @@ namespace SELA.UI.Toolkit
             var objLbl = root.Q<Label>(className: "hadiri-interview-studio-lajur-pukul-13-00-di-laptop-vars");
             if (objLbl != null) objLbl.text = ComputeCurrentObjective(state);
 
+            var e0Row = root.Q(className: "e0-proyek-kuliah-dasar-vars");
+            if (e0Row != null)
+            {
+                var b = e0Row.Q<Label>("text-0");
+                if (b != null) b.text = state.hasE0 ? (state.cvDraft.attachE0 ? "Terpasang" : "Selesai") : $"{state.e0Progress}/2";
+            }
             var e1Row = root.Q(className: "e1-perbandingan-antarmuka-vars");
             if (e1Row != null)
             {
@@ -497,6 +551,8 @@ namespace SELA.UI.Toolkit
                 return "Periksa kartu proyek di Papan Bukti.";
             if (state.day == 1 && !state.openedLaptopOnce)
                 return "Buka Laptop di meja untuk melihat lowongan.";
+            if (!state.hasE0)
+                return $"Susun bukti E0 di Papan Bukti ({state.e0Progress}/2).";
             if (!state.hasE1)
                 return $"Rapikan bukti E1 di Papan Bukti ({state.e1Progress}/2).";
             if (state.day >= 4 && state.day < 7)

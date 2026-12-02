@@ -70,8 +70,9 @@ namespace SELA.Core
         CallDita = 6,          // Temui Dita (2 jam)
         SitWithoutScreen = 7,  // Duduk tanpa layar (1 jam)
         TidyDesk = 8,          // Rapikan meja (1 jam, 1x/hari)
-        Shower = 9,            // Mandi di kamar mandi (1 jam, 1x/hari, +2 Tenaga / -3 Tekanan)
-        FinalPrep = 10         // Kemas barang & siapkan jawaban (2 jam, Hari 4+ / Hari 7 -> Keputusan Akhir)
+        Shower = 9,            // Mandi di kamar mandi (1 jam, 1x/hari)
+        FinalPrep = 10,        // Kemas barang & siapkan jawaban (2 jam, Hari 4+ / Hari 7 -> Keputusan Akhir)
+        PrepareCollegeProject = 11 // Susun dokumentasi proyek kuliah -> E0 (2 jam, 2 tahap)
     }
 
     public enum DecisionNoteType
