@@ -35,12 +35,13 @@ public class AdeganRetakan2Scene : MonoBehaviour
         if (suaraWhooshMasuk != null && SFXManager.instance != null)
             SFXManager.instance.PlaySFX(suaraWhooshMasuk);
 
-        if (riftAudioSource != null && bgmRetakan != null && !GameSettings.LowAtmosphere)
-        {
-            riftAudioSource.clip = bgmRetakan;
-            riftAudioSource.loop = true;
-            riftAudioSource.Play();
-        }
+        if (riftAudioSource != null && bgmRetakan != null)
+    {
+        riftAudioSource.clip = bgmRetakan;
+        riftAudioSource.loop = true;
+        riftAudioSource.volume = GameSettings.LowAtmosphere ? 0.35f : 1f;
+        riftAudioSource.Play();
+    }
 
         StartCoroutine(FadeInAndShowOpening());
     }
