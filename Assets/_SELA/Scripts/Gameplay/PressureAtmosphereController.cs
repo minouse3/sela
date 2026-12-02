@@ -137,6 +137,8 @@ namespace SELA.Gameplay
             // Enable override states cleanly on our runtime clones
             vignette.active = true;
             vignette.intensity.overrideState = true;
+            vignette.smoothness.overrideState = true;
+            vignette.color.overrideState = true;
             whiteBalance.active = true;
             whiteBalance.temperature.overrideState = true;
             colorAdjustments.active = true;
@@ -149,18 +151,49 @@ namespace SELA.Gameplay
             chromaticAberration.active = true;
             chromaticAberration.intensity.overrideState = true;
 
-            // Initialize cleanly at warm Tekanan 0 values before first blend
-            vignette.intensity.value = WarmVignette;
-            whiteBalance.temperature.value = WarmTemperature;
-            colorAdjustments.saturation.value = WarmSaturation;
-            colorAdjustments.postExposure.value = WarmPostExposure;
-            colorAdjustments.contrast.value = WarmContrast;
-            lensDistortion.intensity.value = 0f;
-            lensDistortion.scale.value = 1f;
-            chromaticAberration.intensity.value = 0f;
+            // Initialize cleanly: snap straight to darkened Retakan vision if inside a Rift scene,
+            // otherwise start warm at Tekanan 0 baseline.
+            if (IsRiftActive())
+            {
+                vignette.color.value = new Color(0.03f, 0.04f, 0.06f, 1f);
+                vignette.smoothness.value = 0.45f;
+                vignette.intensity.value = GameSettings.LowAtmosphere ? 0.52f : 0.72f;
+                whiteBalance.temperature.value = -38f;
+                colorAdjustments.saturation.value = GameSettings.LowAtmosphere ? -38f : -68f;
+                colorAdjustments.postExposure.value = GameSettings.LowAtmosphere ? -0.75f : -1.25f;
+                colorAdjustments.contrast.value = 30f;
+                lensDistortion.intensity.value = (GameSettings.LowAtmosphere || GameSettings.ReduceMotion) ? -0.04f : -0.12f;
+                lensDistortion.scale.value = 1.02f;
+                chromaticAberration.intensity.value = GameSettings.LowAtmosphere ? 0f : 0.24f;
+            }
+            else
+            {
+                vignette.color.value = Color.black;
+                vignette.smoothness.value = 0.35f;
+                vignette.intensity.value = WarmVignette;
+                whiteBalance.temperature.value = WarmTemperature;
+                colorAdjustments.saturation.value = WarmSaturation;
+                colorAdjustments.postExposure.value = WarmPostExposure;
+                colorAdjustments.contrast.value = WarmContrast;
+                lensDistortion.intensity.value = 0f;
+                lensDistortion.scale.value = 1f;
+                chromaticAberration.intensity.value = 0f;
+            }
 
             globalVolume.profile = runtimeProfile;
             initialized = true;
+        }
+
+        static bool IsRiftActive()
+        {
+            var ctrl = GameLoopController.Instance;
+            if (ctrl != null)
+            {
+                return ctrl.IsInRiftScene || ctrl.IsLoadingRiftScene ||
+                       (ctrl.State != null && ctrl.State.phase == GamePhase.InRift);
+            }
+            return GameLoopController.InferRiftIndexFromSceneName(
+                UnityEngine.SceneManagement.SceneManager.GetActiveScene().name) > 0;
         }
 
         void Update()
@@ -170,33 +203,69 @@ namespace SELA.Gameplay
             if (ctrl != null && ctrl.State != null)
                 pressure = Mathf.Clamp(ctrl.State.pressure, GameState.MinPressure, GameState.MaxPressure);
 
-            // Normalized 0..1 progression from Tekanan 0 (bright & warm) -> Tekanan 6 (heavy gloom)
-            float t = GameSettings.LowAtmosphere ? 0f : (pressure / (float)GameState.MaxPressure);
-            // Smooth curve so Tekanan 0 is crystal bright/warm, 1-2 shift gently, and 3-6 grow progressively heavier
-            float gloomCurve = Mathf.Pow(t, 1.18f);
-
-            float targetVignette = Mathf.Lerp(WarmVignette, 0.52f, gloomCurve);
-            float targetTemp = Mathf.Lerp(WarmTemperature, -34f, gloomCurve);
-            float targetSat = Mathf.Lerp(WarmSaturation, -56f, gloomCurve);
-            float targetExposure = Mathf.Lerp(WarmPostExposure, -0.48f, gloomCurve);
-            float targetContrast = Mathf.Lerp(WarmContrast, 26f, gloomCurve);
-
-            // Vertigo/queasy optical warp kicks in progressively from Tekanan 2 -> 6
-            float opticalT = GameSettings.LowAtmosphere ? 0f : Mathf.InverseLerp(1.5f, 6f, pressure);
+            bool inRift = IsRiftActive();
             float pulse = Mathf.Sin(Time.unscaledTime * 1.45f) * 0.5f + 0.5f;
-            float targetDistortion = GameSettings.ReduceMotion
-                ? -0.05f * opticalT
-                : -(0.04f + 0.16f * opticalT + 0.04f * opticalT * pulse);
-            if (opticalT <= 0.001f) targetDistortion = 0f;
-            float targetScale = 1f + Mathf.Abs(targetDistortion) * 0.18f;
-            float targetChromatic = 0.28f * opticalT * opticalT;
 
-            float step = GameSettings.ReduceMotion ? 1f : Mathf.Clamp01(Time.unscaledDeltaTime * blendSpeed);
+            float targetVignette;
+            float targetSmoothness;
+            Color targetVignetteColor;
+            float targetTemp;
+            float targetSat;
+            float targetExposure;
+            float targetContrast;
+            float targetDistortion;
+            float targetChromatic;
+
+            if (inRift)
+            {
+                // Darkened, closing-in tunnel vision during Retakan 1-3 (and onset transition)
+                float breathe = GameSettings.ReduceMotion ? 0f : (Mathf.Sin(Time.unscaledTime * 1.15f) * 0.035f);
+                targetVignette = GameSettings.LowAtmosphere ? 0.52f : (0.72f + breathe);
+                targetSmoothness = 0.45f;
+                targetVignetteColor = new Color(0.03f, 0.04f, 0.06f, 1f);
+                targetTemp = -38f;
+                targetSat = GameSettings.LowAtmosphere ? -38f : -68f;
+                targetExposure = GameSettings.LowAtmosphere ? -0.75f : -1.25f;
+                targetContrast = 30f;
+                targetDistortion = (GameSettings.LowAtmosphere || GameSettings.ReduceMotion)
+                    ? -0.04f
+                    : -(0.12f + 0.04f * pulse);
+                targetChromatic = GameSettings.LowAtmosphere ? 0f : 0.24f;
+            }
+            else
+            {
+                // Normalized 0..1 progression from Tekanan 0 (bright & warm) -> Tekanan 6 (heavy gloom)
+                float t = GameSettings.LowAtmosphere ? 0f : (pressure / (float)GameState.MaxPressure);
+                float gloomCurve = Mathf.Pow(t, 1.18f);
+
+                targetVignette = Mathf.Lerp(WarmVignette, 0.52f, gloomCurve);
+                targetSmoothness = 0.35f;
+                targetVignetteColor = Color.black;
+                targetTemp = Mathf.Lerp(WarmTemperature, -34f, gloomCurve);
+                targetSat = Mathf.Lerp(WarmSaturation, -56f, gloomCurve);
+                targetExposure = Mathf.Lerp(WarmPostExposure, -0.48f, gloomCurve);
+                targetContrast = Mathf.Lerp(WarmContrast, 26f, gloomCurve);
+
+                // Vertigo/queasy optical warp kicks in progressively from Tekanan 2 -> 6
+                float opticalT = GameSettings.LowAtmosphere ? 0f : Mathf.InverseLerp(1.5f, 6f, pressure);
+                targetDistortion = GameSettings.ReduceMotion
+                    ? -0.05f * opticalT
+                    : -(0.04f + 0.16f * opticalT + 0.04f * opticalT * pulse);
+                if (opticalT <= 0.001f) targetDistortion = 0f;
+                targetChromatic = 0.28f * opticalT * opticalT;
+            }
+
+            float targetScale = 1f + Mathf.Abs(targetDistortion) * 0.18f;
+            float step = GameSettings.ReduceMotion ? 1f : Mathf.Clamp01(Time.unscaledDeltaTime * (inRift ? blendSpeed * 1.4f : blendSpeed));
 
             if (initialized)
             {
                 if (vignette != null)
+                {
                     vignette.intensity.value = Mathf.Lerp(vignette.intensity.value, targetVignette, step);
+                    vignette.smoothness.value = Mathf.Lerp(vignette.smoothness.value, targetSmoothness, step);
+                    vignette.color.value = Color.Lerp(vignette.color.value, targetVignetteColor, step);
+                }
                 if (whiteBalance != null)
                     whiteBalance.temperature.value = Mathf.Lerp(whiteBalance.temperature.value, targetTemp, step);
                 if (colorAdjustments != null)
@@ -214,7 +283,7 @@ namespace SELA.Gameplay
                     chromaticAberration.intensity.value = Mathf.Lerp(chromaticAberration.intensity.value, targetChromatic, step);
             }
 
-            UpdateCameraSway(pressure);
+            UpdateCameraSway(inRift ? Mathf.Max(pressure, 4) : pressure);
         }
 
         void UpdateCameraSway(int pressure)

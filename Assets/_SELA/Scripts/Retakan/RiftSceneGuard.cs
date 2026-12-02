@@ -55,8 +55,38 @@ public static class RiftSceneGuard
             }
         }
 
+        // Ensure darkened vision (URP post-processing + dimmed scene lighting & dark fog) is active in every Retakan scene
+        if (riftController != null && Object.FindFirstObjectByType<PressureAtmosphereController>() == null)
+            riftController.gameObject.AddComponent<PressureAtmosphereController>();
+        ApplyRiftDarkening();
+
         PlayerInteractor.Blocked = false;
         FirstPersonController.SetCursorLocked(true);
+    }
+
+    static void ApplyRiftDarkening()
+    {
+        float dimFactor = GameSettings.LowAtmosphere ? 0.65f : 0.42f;
+        RenderSettings.ambientIntensity = dimFactor;
+        RenderSettings.ambientSkyColor *= dimFactor;
+        RenderSettings.ambientEquatorColor *= dimFactor;
+        RenderSettings.ambientGroundColor *= dimFactor;
+
+        RenderSettings.fog = true;
+        RenderSettings.fogMode = FogMode.ExponentialSquared;
+        RenderSettings.fogColor = new Color(0.05f, 0.06f, 0.08f, 1f);
+        RenderSettings.fogDensity = GameSettings.LowAtmosphere ? 0.024f : 0.045f;
+
+        var lights = Object.FindObjectsByType<Light>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        for (int i = 0; i < lights.Length; i++)
+        {
+            var l = lights[i];
+            if (l == null || !l.enabled) continue;
+            float mult = l.type == LightType.Directional
+                ? (GameSettings.LowAtmosphere ? 0.55f : 0.35f)
+                : (GameSettings.LowAtmosphere ? 0.72f : 0.50f);
+            l.intensity *= mult;
+        }
     }
 
     static bool IsBoundToController(Interactable interactable, MonoBehaviour controller)

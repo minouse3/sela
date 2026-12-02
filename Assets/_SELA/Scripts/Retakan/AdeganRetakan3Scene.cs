@@ -28,17 +28,43 @@ public class AdeganRetakan3Scene : MonoBehaviour
         blackTex = RiftSceneGuard.CreateBackdropTexture();
         RiftSceneGuard.Apply(this);
 
+        if (riftAudioSource == null)
+            riftAudioSource = GetComponent<AudioSource>();
+
         if (suaraWhooshMasuk != null && SFXManager.instance != null)
             SFXManager.instance.PlaySFX(suaraWhooshMasuk);
 
-        if (riftAudioSource != null && bgmRetakan != null && !GameSettings.LowAtmosphere)
-        {
-            riftAudioSource.clip = bgmRetakan;
-            riftAudioSource.loop = true;
-            riftAudioSource.Play();
-        }
-
+        StartRiftBgm();
+        StartCoroutine(EnsureRiftBgmNextFrame());
         StartCoroutine(FadeInAndShowOpening());
+    }
+
+    IEnumerator EnsureRiftBgmNextFrame()
+    {
+        yield return null;
+        StartRiftBgm();
+    }
+
+    void StartRiftBgm()
+    {
+        if (riftAudioSource == null) return;
+        if (GameSettings.LowAtmosphere)
+        {
+            if (riftAudioSource.isPlaying) riftAudioSource.Stop();
+            return;
+        }
+        AudioClip clip = bgmRetakan != null ? bgmRetakan : riftAudioSource.clip;
+        if (clip == null) return;
+        if (clip.loadState == AudioDataLoadState.Unloaded)
+            clip.LoadAudioData();
+        riftAudioSource.enabled = true;
+        riftAudioSource.mute = false;
+        riftAudioSource.spatialBlend = 0f;
+        if (riftAudioSource.volume <= 0.01f) riftAudioSource.volume = 0.75f;
+        riftAudioSource.clip = clip;
+        riftAudioSource.loop = true;
+        if (!riftAudioSource.isPlaying)
+            riftAudioSource.Play();
     }
 
     IEnumerator FadeInAndShowOpening()

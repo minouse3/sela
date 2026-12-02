@@ -21,6 +21,10 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] float jumpHeight = 0.6f;  
     [SerializeField] float jumpDelay = 0.15f; 
 
+    [Header("Retakan")]
+    [SerializeField] [Range(0.2f, 1f)] float riftSpeedMultiplier = 0.52f;
+    [SerializeField] bool allowRunInRift = false;
+
     [Header("Animasi SELA")]
     [SerializeField] SELAAnimDriver driver;
 
@@ -43,6 +47,20 @@ public class FirstPersonController : MonoBehaviour
     int conversationViewRestoredFrame = -1;
 
     public bool IsSeated => isSeated;
+    public bool IsMovementSlowedByRift
+    {
+        get
+        {
+            var ctrl = GameLoopController.Instance;
+            if (ctrl != null)
+            {
+                return ctrl.IsInRiftScene || ctrl.IsLoadingRiftScene ||
+                       (ctrl.State != null && ctrl.State.phase == SELA.Core.GamePhase.InRift);
+            }
+            return GameLoopController.InferRiftIndexFromSceneName(
+                UnityEngine.SceneManagement.SceneManager.GetActiveScene().name) > 0;
+        }
+    }
     internal bool ConversationViewActive { get; private set; }
 
     internal void SetConversationView(bool active)
@@ -146,6 +164,8 @@ public class FirstPersonController : MonoBehaviour
             playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
 
+        bool inRift = IsMovementSlowedByRift;
+
         // Input WASD
         Vector2 input = Vector2.zero;
         isRunning = false;
@@ -163,7 +183,7 @@ public class FirstPersonController : MonoBehaviour
                 if (driver) driver.SetCrouch(isCrouching);
             }
 
-            if (keyboard.leftShiftKey.isPressed && input.sqrMagnitude > 0.01f && !isCrouching)
+            if (keyboard.leftShiftKey.isPressed && input.sqrMagnitude > 0.01f && !isCrouching && (!inRift || allowRunInRift))
                 isRunning = true;
         }
 
@@ -171,8 +191,8 @@ public class FirstPersonController : MonoBehaviour
         ungroundedTime = controller.isGrounded ? 0f : ungroundedTime + Time.deltaTime;
         if (driver) driver.SetGrounded(ungroundedTime < 0.15f);
 
-        // Lompat (Spasi)
-        if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame && controller.isGrounded && !isCrouching && !jumping
+        // Lompat (Spasi) — dinonaktifkan saat Retakan agar langkah terasa berat
+        if (!inRift && keyboard != null && keyboard.spaceKey.wasPressedThisFrame && controller.isGrounded && !isCrouching && !jumping
             && !isSeated && !PlayerInteractor.Blocked && !PauseMenuController.IsPaused
             && (flyCamera == null || !flyCamera.IsFlying)
             && Cursor.lockState == CursorLockMode.Locked)
@@ -185,6 +205,7 @@ public class FirstPersonController : MonoBehaviour
 
         float currentSpeed = isRunning ? runSpeed : walkSpeed;
         if (isCrouching) currentSpeed = walkSpeed * 0.5f;
+        if (inRift) currentSpeed *= Mathf.Clamp(riftSpeedMultiplier, 0.2f, 1f);
 
         Vector3 movement = (transform.right * input.x + transform.forward * input.y) * currentSpeed;
         movement.y = verticalVelocity;
